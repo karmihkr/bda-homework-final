@@ -1,0 +1,38 @@
+{
+  "protocol_sha256": "9f235d8942061bd05505022aad353082cb6efb917530b7b64c408c4f0f12dd9c",
+  "selection_file_hashes": [
+    "f109aa3158bcb3f4a6cd5e1b6cbcffc1afe62f975f870e602903bafd150a9825",
+    "bd27c7c1f53ad194136a7cafb5b283506fb4f464988c1f1ead8453764fbc6a84",
+    "a0ac43290388916b714fdcfd97c9c0c0afe67faa134ba057b5c555a11fac9aae",
+    "c5bb6597bfeb859d7d77b7e8174a0f0efbc1c5f0bcfbe11959ff4f55475b5329",
+    "1cae77d3093f989e47ca4b2e83bd23e1951cabd6caa47828114861ef341882d8",
+    "08571afbdeeafc454c86d779ce39b691bfb9696b19216fa8d7881730db3e7b2d"
+  ],
+  "outer_mean_auc": 0.5029468596799157,
+  "outer_std_auc": 0.008990524057780428,
+  "outer_mean_auc_95pct_week_resampling": [
+    0.49676156241139713,
+    0.5099095019068501
+  ],
+  "paired_mean_gain_vs_lr_95pct": [
+    -0.006239465978588275,
+    0.0004820814266638292
+  ],
+  "outer_mean_ap": 0.036451694938332106,
+  "mean_ap_to_prevalence_ratio": 1.0203491920776233,
+  "highest_inner_validation_auc": 0.5207046136016994,
+  "robust_success": false,
+  "independent_holdout": false,
+  "pipeline_changed": false,
+  "uncertainty_limitation": "six weekly folds are few and training sets overlap; percentile intervals descriptive, not independent future confirmation",
+  "fixed_capacity20_totals": {
+    "TP": 201,
+    "FP": 4967,
+    "FN": 9069
+  },
+  "baseline_lr_capacity20_totals": {
+    "TP": 190,
+    "FP": 4978,
+    "FN": 9080
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "fold": {
+    "id": 4,
+    "train_cutoffs": [
+      "2025-10-08 00:00:00+00:00",
+      "2025-10-15 00:00:00+00:00",
+      "2025-10-22 00:00:00+00:00",
+      "2025-10-29 00:00:00+00:00",
+      "2025-11-05 00:00:00+00:00"
+    ],
+    "validation_cutoff": "2025-11-19 00:00:00+00:00",
+    "outer_cutoff": "2025-12-03 00:00:00+00:00"
+  },
+  "winner": {
+    "fold": 4,
+    "candidate": "lr_peers",
+    "group": "peers",
+    "fit_seconds": 0.33769295800084365,
+    "validation": {
+      "threshold": 0.5,
+      "n": 44132,
+      "positives": 1416,
+      "TP": 757,
+      "TN": 20611,
+      "FP": 22105,
+      "FN": 659,
+      "precision": 0.03311171376082583,
+      "total_alerts": 22862,
+      "false_alerts": 22105,
+      "recall": 0.5346045197740112,
+      "f1": 0.06236098525413955,
+      "accuracy": 0.48418381219976436,
+      "roc_auc": 0.5154295576142628,
+      "average_precision": 0.03421570026656055,
+      "alerts_per_1000": 518.0367986948247,
+      "false_alerts_per_1000": 500.88371249886706,
+      "prevalence": 0.03208556149732621,
+      "confusion_matrix": [
+        [
+          20611,
+          22105
+        ],
+        [
+          659,
+          757
+        ]
+      ]
+    },
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(C=0.1, class_weight='balanced', max_iter=1500,\n                   random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=1500,\n                   random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 0.1,
+      "logisticregression__class_weight": "balanced",
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    }
+  },
+  "thresholds": {
+    "10": 0.5280849014142156,
+    "20": 0.5238598600606189,
+    "50": 0.5172026350242002
+  },
+  "protocol_sha256": "9f235d8942061bd05505022aad353082cb6efb917530b7b64c408c4f0f12dd9c",
+  "selection_splits": [
+    "train",
+    "inner_validation"
+  ],
+  "outer_used": false
+}

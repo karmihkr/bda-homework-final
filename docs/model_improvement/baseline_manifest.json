@@ -1,0 +1,220 @@
+{
+  "dataset_sha256": "d165e58c35c5574668e806ceb44c314078b9bc9974121b674e75fd4bc99a0418",
+  "dvc": "outs:\n- md5: 3339ab51ff0fdbc7bd669713991a498b\n  size: 30804561\n  hash: md5\n  path: features.parquet\n",
+  "full_schema": {
+    "node_id": "string",
+    "mean_load": "float64",
+    "max_load": "float64",
+    "std_load": "float64",
+    "mean_latency": "float64",
+    "max_latency": "float64",
+    "std_latency": "float64",
+    "mean_error_rate": "float64",
+    "max_error_rate": "float64",
+    "error_count": "int64",
+    "warning_count": "int64",
+    "measurement_count": "int64",
+    "hist_min": "datetime64[ns, UTC]",
+    "hist_max": "datetime64[ns, UTC]",
+    "observed_days": "int64",
+    "error_rate_slope": "float64",
+    "days_since_error": "float64",
+    "days_since_measurement": "float64",
+    "future_events": "int64",
+    "label_min": "datetime64[ns, UTC]",
+    "label_max": "datetime64[ns, UTC]",
+    "future_measurements": "int64",
+    "target": "int8",
+    "cutoff": "datetime64[ns, UTC]",
+    "history_start": "datetime64[ns, UTC]",
+    "label_end": "datetime64[ns, UTC]",
+    "node_code": "object",
+    "row_id": "object",
+    "split": "object"
+  },
+  "predictors": [
+    "mean_load",
+    "max_load",
+    "std_load",
+    "mean_latency",
+    "max_latency",
+    "std_latency",
+    "mean_error_rate",
+    "max_error_rate",
+    "error_rate_slope",
+    "error_count",
+    "warning_count",
+    "measurement_count",
+    "days_since_error",
+    "days_since_measurement",
+    "observed_days"
+  ],
+  "configuration": {
+    "project_name": "telemetry-future-warning-risk",
+    "random_state": 42,
+    "history_window_days": 7,
+    "prediction_horizon_days": 7,
+    "split_days": {
+      "train": [
+        7,
+        14,
+        21,
+        28,
+        35
+      ],
+      "validation": [
+        49,
+        56
+      ],
+      "test": [
+        70,
+        77
+      ]
+    },
+    "features": [
+      "mean_load",
+      "max_load",
+      "std_load",
+      "mean_latency",
+      "max_latency",
+      "std_latency",
+      "mean_error_rate",
+      "max_error_rate",
+      "error_rate_slope",
+      "error_count",
+      "warning_count",
+      "measurement_count",
+      "days_since_error",
+      "days_since_measurement",
+      "observed_days"
+    ],
+    "search_count": 2,
+    "xgboost_search_space": {
+      "n_estimators": [
+        60,
+        120,
+        200
+      ],
+      "max_depth": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "learning_rate": [
+        0.025,
+        0.06,
+        0.15
+      ],
+      "subsample": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "min_child_weight": [
+        5,
+        20,
+        80
+      ],
+      "reg_alpha": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "reg_lambda": [
+        1.0,
+        10.0,
+        40.0
+      ]
+    },
+    "baseline_xgboost": {
+      "n_estimators": 120,
+      "max_depth": 3,
+      "learning_rate": 0.06,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 20,
+      "reg_alpha": 1.0,
+      "reg_lambda": 10.0
+    },
+    "logistic_regression": {
+      "max_iter": 1500,
+      "class_weight": "balanced"
+    },
+    "xgboost_runtime": {
+      "n_jobs": 4,
+      "tree_method": "hist"
+    },
+    "alert_policy": {
+      "max_alerts_per_1000": 20.0,
+      "desired_recall": 0.6,
+      "criterion": "Максимальная полнота при <=20 тревог на 1000; затем меньше FP, затем больший порог",
+      "status": "Гипотетическая ёмкость; при недостижении полноты — только теневой пилот"
+    },
+    "cooldown_days": 14,
+    "shap_sample_size": 1600,
+    "paths": {
+      "dataset": "dataset",
+      "output": "processed/telemetry_failure"
+    }
+  },
+  "seed": 42,
+  "splits": [
+    {
+      "split": "train",
+      "first_cutoff": "2025-10-08 00:00:00+00:00",
+      "last_cutoff": "2025-11-05 00:00:00+00:00",
+      "history_start": "2025-10-01 00:00:00+00:00",
+      "label_end": "2025-11-12 00:00:00+00:00",
+      "observations": 215388,
+      "positives": 5594,
+      "positive_rate": 0.025971734729882817,
+      "nodes": 45000,
+      "no_future_measurements": 9266,
+      "unseen_nodes": 0
+    },
+    {
+      "split": "validation",
+      "first_cutoff": "2025-11-19 00:00:00+00:00",
+      "last_cutoff": "2025-11-26 00:00:00+00:00",
+      "history_start": "2025-11-12 00:00:00+00:00",
+      "label_end": "2025-12-03 00:00:00+00:00",
+      "observations": 88253,
+      "positives": 2417,
+      "positive_rate": 0.027387170974357812,
+      "nodes": 44988,
+      "no_future_measurements": 3276,
+      "unseen_nodes": 0
+    },
+    {
+      "split": "test",
+      "first_cutoff": "2025-12-10 00:00:00+00:00",
+      "last_cutoff": "2025-12-17 00:00:00+00:00",
+      "history_start": "2025-12-03 00:00:00+00:00",
+      "label_end": "2025-12-24 00:00:00+00:00",
+      "observations": 84981,
+      "positives": 2068,
+      "positive_rate": 0.02433485131970676,
+      "nodes": 44854,
+      "no_future_measurements": 4285,
+      "unseen_nodes": 0
+    }
+  ],
+  "environment": {
+    "python": "3.12.15",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4",
+      "pyarrow": "24.0.0"
+    }
+  },
+  "protocol_sha256": "8b42c3459f5fabaf2465bcdaef2fed3640249e9eb75e134ed8d77dddd5cd0bdb"
+}

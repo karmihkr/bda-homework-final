@@ -1,0 +1,8 @@
+{
+  "data/features.parquet": "d165e58c35c5574668e806ceb44c314078b9bc9974121b674e75fd4bc99a0418",
+  "data/features.parquet.dvc": "8b3aa55806475cc9ac8184502830260b02f0a5da3d70252cf746bc1ed656d1cb",
+  "docs/reference/evaluation.json": "22d3ecd06609a7dad5c98ba4ed4b40c8af087abb3ec4e351add8d97752310d05",
+  "processed/telemetry_failure/test_predictions.parquet": "9ecca65584a69b5135dbc1c24a46573bc1263a06753ba1b56f600a5b368d4139",
+  "processed/telemetry_failure/xgb_tuned.joblib": "af2da8a4b686e250f492991a95fb539068945aa6c723e97303457d6b16936636",
+  "outputs/compose-full/evaluation.json": "4bd51233c67b35dcb37a2a0ad741ecef2bfb6b38a9b0894927eaa22e6741fb13"
+}

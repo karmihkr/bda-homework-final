@@ -1,0 +1,252 @@
+{
+  "shape_load_median": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 19021,
+    "train_target_correlation": -0.00441223971363281
+  },
+  "shape_load_min": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 7821,
+    "train_target_correlation": -0.003166686778626424
+  },
+  "shape_load_last": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 8809,
+    "train_target_correlation": -0.003963800963995203
+  },
+  "shape_load_range": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 22885,
+    "train_target_correlation": 0.00029833846613799267
+  },
+  "shape_load_slope": {
+    "missing_train_fraction": 0.1394042379334039,
+    "train_nunique": 185353,
+    "train_target_correlation": 0.01002870975055075
+  },
+  "short_load_mean3": {
+    "missing_train_fraction": 0.2644390588147901,
+    "train_nunique": 30832,
+    "train_target_correlation": -0.004302285161320169
+  },
+  "short_load_mean1": {
+    "missing_train_fraction": 0.6902520103255521,
+    "train_nunique": 13181,
+    "train_target_correlation": -0.00482954431526849
+  },
+  "short_load_delta3_7": {
+    "missing_train_fraction": 0.2644390588147901,
+    "train_nunique": 85560,
+    "train_target_correlation": -0.0026670390909239246
+  },
+  "short_load_volatility_delta": {
+    "missing_train_fraction": 0.6370642747042546,
+    "train_nunique": 66560,
+    "train_target_correlation": 0.0004406059669878676
+  },
+  "long_load_mean30": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 116949,
+    "train_target_correlation": -0.004773799516522595
+  },
+  "long_load_std30": {
+    "missing_train_fraction": 0.031023083922966925,
+    "train_nunique": 205279,
+    "train_target_correlation": -0.0021954525580116404
+  },
+  "long_load_relative7_30": {
+    "missing_train_fraction": 0.031037012275521386,
+    "train_nunique": 169334,
+    "train_target_correlation": -0.0007419747116912987
+  },
+  "shape_latency_median": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 1338,
+    "train_target_correlation": 0.003078871660752249
+  },
+  "shape_latency_min": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 544,
+    "train_target_correlation": -0.0014214896808186434
+  },
+  "shape_latency_last": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 675,
+    "train_target_correlation": 0.0032673889514749717
+  },
+  "shape_latency_range": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 1696,
+    "train_target_correlation": 0.003833879432344616
+  },
+  "shape_latency_slope": {
+    "missing_train_fraction": 0.1394042379334039,
+    "train_nunique": 185235,
+    "train_target_correlation": 0.004598832934209065
+  },
+  "short_latency_mean3": {
+    "missing_train_fraction": 0.2644390588147901,
+    "train_nunique": 3695,
+    "train_target_correlation": 0.003761828019784582
+  },
+  "short_latency_mean1": {
+    "missing_train_fraction": 0.6902520103255521,
+    "train_nunique": 1644,
+    "train_target_correlation": -0.00036918527037155605
+  },
+  "short_latency_delta3_7": {
+    "missing_train_fraction": 0.2644390588147901,
+    "train_nunique": 23480,
+    "train_target_correlation": 0.0046830235604090045
+  },
+  "short_latency_volatility_delta": {
+    "missing_train_fraction": 0.6370642747042546,
+    "train_nunique": 65924,
+    "train_target_correlation": -0.005901446914628499
+  },
+  "long_latency_mean30": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 20167,
+    "train_target_correlation": 0.003217313449594039
+  },
+  "long_latency_std30": {
+    "missing_train_fraction": 0.031023083922966925,
+    "train_nunique": 190431,
+    "train_target_correlation": 0.006554401439959241
+  },
+  "long_latency_relative7_30": {
+    "missing_train_fraction": 0.031269151484762385,
+    "train_nunique": 169209,
+    "train_target_correlation": 0.00031916451720514046
+  },
+  "shape_error_median": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 5700,
+    "train_target_correlation": -0.0002663418857902592
+  },
+  "shape_error_min": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 2039,
+    "train_target_correlation": -2.8770258560369418e-05
+  },
+  "shape_error_last": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 2805,
+    "train_target_correlation": 0.002799647909827694
+  },
+  "shape_error_range": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 7545,
+    "train_target_correlation": 0.0008392953439203661
+  },
+  "short_error_mean3": {
+    "missing_train_fraction": 0.2644390588147901,
+    "train_nunique": 12188,
+    "train_target_correlation": -0.00024363772568476095
+  },
+  "short_error_mean1": {
+    "missing_train_fraction": 0.6902520103255521,
+    "train_nunique": 5210,
+    "train_target_correlation": 0.0003634334464119546
+  },
+  "short_error_delta3_7": {
+    "missing_train_fraction": 0.2644390588147901,
+    "train_nunique": 54199,
+    "train_target_correlation": 0.00031465521465565333
+  },
+  "short_error_volatility_delta": {
+    "missing_train_fraction": 0.6370642747042546,
+    "train_nunique": 66506,
+    "train_target_correlation": -0.006180957009843341
+  },
+  "long_error_mean30": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 60137,
+    "train_target_correlation": 0.0005005188802994535
+  },
+  "long_error_std30": {
+    "missing_train_fraction": 0.031023083922966925,
+    "train_nunique": 200408,
+    "train_target_correlation": 0.0017112929046460745
+  },
+  "long_error_relative7_30": {
+    "missing_train_fraction": 0.031069511764815125,
+    "train_nunique": 169300,
+    "train_target_correlation": 0.00019970899106107708
+  },
+  "activity_count1": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 6,
+    "train_target_correlation": 0.0008228975153221495
+  },
+  "activity_warn_rate1": {
+    "missing_train_fraction": 0.6902520103255521,
+    "train_nunique": 6,
+    "train_target_correlation": -0.0009270885211087057
+  },
+  "activity_count3": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 9,
+    "train_target_correlation": -0.0022454243590242316
+  },
+  "activity_warn_rate3": {
+    "missing_train_fraction": 0.2644390588147901,
+    "train_nunique": 12,
+    "train_target_correlation": 0.0006326547363040706
+  },
+  "activity_count30": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 32,
+    "train_target_correlation": 0.005219164791731159
+  },
+  "activity_warn_rate30": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 49,
+    "train_target_correlation": 0.0008177877646017364
+  },
+  "activity_gap_mean": {
+    "missing_train_fraction": 0.1393995951492191,
+    "train_nunique": 172200,
+    "train_target_correlation": -0.0025388243712520806
+  },
+  "activity_gap_max": {
+    "missing_train_fraction": 0.1393995951492191,
+    "train_nunique": 146153,
+    "train_target_correlation": -0.0020033520072719746
+  },
+  "activity_high_fraction": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 18,
+    "train_target_correlation": 0.0009247030612769256
+  },
+  "activity_consecutive_high_pairs": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 2,
+    "train_target_correlation": 0.00020837446862988392
+  },
+  "activity_days_since_warn30": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 15393,
+    "train_target_correlation": 0.0006074132256763573
+  },
+  "activity_available1": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 2,
+    "train_target_correlation": 0.000963975408911805
+  },
+  "activity_available3": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 2,
+    "train_target_correlation": -0.0023647087414226183
+  },
+  "interaction_error_latency": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 191132,
+    "train_target_correlation": 0.0011214318273704588
+  },
+  "interaction_error_load": {
+    "missing_train_fraction": 0.0,
+    "train_nunique": 213566,
+    "train_target_correlation": -0.0017189811368059393
+  }
+}

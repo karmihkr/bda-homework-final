@@ -1,0 +1,274 @@
+{
+  "source_profile": {
+    "files": 90,
+    "physical_lines": 1849246,
+    "accepted": 1849246,
+    "rejected": 0,
+    "usable_records": 1849246,
+    "nodes": 45000,
+    "schema": [
+      "ts",
+      "node_id",
+      "level",
+      "load_pct",
+      "active_sessions",
+      "error_rate",
+      "latency_ms",
+      "temperature_c",
+      "message"
+    ],
+    "exact_duplicates": 0,
+    "duplicate_node_times": 6,
+    "start": "2025-10-01 00:00:04+00:00",
+    "end": "2025-12-29 23:59:55+00:00",
+    "timezone": "UTC (допущение для наивных дат)",
+    "normalization": {
+      "missing_columns": [],
+      "timestamp_column": "ts",
+      "source_timezone": "UTC",
+      "node_pattern": "ND[0-9]{6}",
+      "missing_node_id": 0,
+      "invalid_node_id": 0,
+      "numeric": {
+        "load_pct": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        },
+        "latency_ms": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        },
+        "error_rate": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        }
+      },
+      "missing_timestamp": 0,
+      "invalid_timestamp": 0
+    },
+    "levels": {
+      "info": 1831239,
+      "warn": 15310,
+      "error": 2697
+    },
+    "level_messages": [
+      {
+        "level": "ERROR",
+        "message": "port flap detected, sessions dropped",
+        "count": 2697
+      },
+      {
+        "level": "INFO",
+        "message": "periodic counters collected",
+        "count": 1831239
+      },
+      {
+        "level": "WARN",
+        "message": "error rate above threshold",
+        "count": 15310
+      }
+    ],
+    "error_days": [
+      "2025-12-06 00:00:00+00:00"
+    ],
+    "late_files": 3,
+    "late_rows": 70079,
+    "label_search": {
+      "reference_files": [
+        "reference/aggregates_daily.csv",
+        "reference/churn_truth.csv",
+        "reference/defect_ledger.csv",
+        "reference/nodes_scd2_truth.csv",
+        "reference/passport.json",
+        "reference/subscribers_scd2_truth.csv"
+      ],
+      "ticket_schema": [
+        "ticket_id",
+        "created_ts",
+        "closed_ts",
+        "subscriber_key",
+        "channel",
+        "category",
+        "text",
+        "resolution_code",
+        "retention_contact"
+      ],
+      "independent_network_incidents": false,
+      "reason": "В reference нет журнала сетевых инцидентов; tickets привязаны к абонентам, не к узлам. passport.broken_day_index — сценарий генератора, не операционный журнал; не используется в X/y."
+    }
+  },
+  "coverage_end_exclusive": "2025-12-30 00:00:00+00:00",
+  "future_days_after_original_labels": 6,
+  "independent_holdout": false,
+  "late_delivery_limitation": "no ingest_ts; event-time correctness only",
+  "confirmed_incidents": false,
+  "feature_statistics": {
+    "memory": {
+      "memory_smoothed_risk60": {
+        "missing_fraction": 0.0,
+        "nunique": 1103
+      },
+      "memory_event_rate60": {
+        "missing_fraction": 0.0,
+        "nunique": 108
+      },
+      "memory_measurements60": {
+        "missing_fraction": 0.0,
+        "nunique": 52
+      },
+      "memory_density_acceleration": {
+        "missing_fraction": 0.0,
+        "nunique": 28
+      },
+      "memory_warn_acceleration": {
+        "missing_fraction": 0.0,
+        "nunique": 201
+      },
+      "memory_event_rate14": {
+        "missing_fraction": 0.0,
+        "nunique": 34
+      },
+      "memory_measurements14": {
+        "missing_fraction": 0.0,
+        "nunique": 22
+      },
+      "memory_days_since_warn60": {
+        "missing_fraction": 0.0,
+        "nunique": 65133
+      },
+      "memory_recurrence60": {
+        "missing_fraction": 0.0,
+        "nunique": 20
+      },
+      "memory_gap_cv60": {
+        "missing_fraction": 0.03819741131048451,
+        "nunique": 455880
+      }
+    },
+    "ema": {
+      "ema_load_pct_h2": {
+        "missing_fraction": 0.0,
+        "nunique": 471952
+      },
+      "ema_load_pct_h7": {
+        "missing_fraction": 0.0,
+        "nunique": 471958
+      },
+      "ema_load_pct_h21": {
+        "missing_fraction": 0.0,
+        "nunique": 471917
+      },
+      "ema_load_pct_fast_slow": {
+        "missing_fraction": 0.0,
+        "nunique": 467315
+      },
+      "ema_load_pct_last_deviation": {
+        "missing_fraction": 0.0,
+        "nunique": 467314
+      },
+      "ema_latency_ms_h2": {
+        "missing_fraction": 0.0,
+        "nunique": 467982
+      },
+      "ema_latency_ms_h7": {
+        "missing_fraction": 0.0,
+        "nunique": 467989
+      },
+      "ema_latency_ms_h21": {
+        "missing_fraction": 0.0,
+        "nunique": 468013
+      },
+      "ema_latency_ms_fast_slow": {
+        "missing_fraction": 0.0,
+        "nunique": 467258
+      },
+      "ema_latency_ms_last_deviation": {
+        "missing_fraction": 0.0,
+        "nunique": 467258
+      },
+      "ema_error_rate_h2": {
+        "missing_fraction": 0.0,
+        "nunique": 469199
+      },
+      "ema_error_rate_h7": {
+        "missing_fraction": 0.0,
+        "nunique": 469199
+      },
+      "ema_error_rate_h21": {
+        "missing_fraction": 0.0,
+        "nunique": 469204
+      },
+      "ema_error_rate_fast_slow": {
+        "missing_fraction": 0.0,
+        "nunique": 467319
+      },
+      "ema_error_rate_last_deviation": {
+        "missing_fraction": 0.0,
+        "nunique": 467316
+      },
+      "ema_warn_h2": {
+        "missing_fraction": 0.0,
+        "nunique": 65543
+      },
+      "ema_warn_h7": {
+        "missing_fraction": 0.0,
+        "nunique": 65543
+      },
+      "ema_warn_h21": {
+        "missing_fraction": 0.0,
+        "nunique": 65543
+      },
+      "ema_warn_fast_slow": {
+        "missing_fraction": 0.0,
+        "nunique": 65542
+      },
+      "ema_warn_last_deviation": {
+        "missing_fraction": 0.0,
+        "nunique": 65542
+      }
+    },
+    "peers": {
+      "peer_load_pct_relative": {
+        "missing_fraction": 0.0,
+        "nunique": 468478
+      },
+      "peer_latency_ms_relative": {
+        "missing_fraction": 0.0,
+        "nunique": 409592
+      },
+      "peer_error_rate_relative": {
+        "missing_fraction": 0.0,
+        "nunique": 453861
+      },
+      "peer_event_rate": {
+        "missing_fraction": 0.0,
+        "nunique": 974
+      },
+      "peer_type_BS": {
+        "missing_fraction": 0.0,
+        "nunique": 2
+      },
+      "peer_type_OLT": {
+        "missing_fraction": 0.0,
+        "nunique": 2
+      },
+      "peer_type_SW": {
+        "missing_fraction": 0.0,
+        "nunique": 2
+      },
+      "peer_type_CORE": {
+        "missing_fraction": 0.0,
+        "nunique": 2
+      }
+    }
+  }
+}

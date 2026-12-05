@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "deterministic_replay": "PASS",
+  "records": 110592,
+  "nodes": 1000,
+  "incidents": 360,
+  "scenarios": {
+    "gradual": 185,
+    "sudden": 89,
+    "background": 86
+  },
+  "incident_weeks": 19,
+  "missing_fraction": 0.12228571428571433,
+  "false_warning_observations": 2682,
+  "baseline_node_load_std": 14.72322532731167
+}

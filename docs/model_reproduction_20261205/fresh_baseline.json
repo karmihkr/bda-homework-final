@@ -1,0 +1,375 @@
+{
+  "test": {
+    "threshold": 0.030437888577580452,
+    "n": 84981,
+    "positives": 2068,
+    "TP": 67,
+    "TN": 80352,
+    "FP": 2561,
+    "FN": 2001,
+    "precision": 0.025494672754946726,
+    "total_alerts": 2628,
+    "false_alerts": 2561,
+    "recall": 0.03239845261121857,
+    "f1": 0.028534923339011926,
+    "accuracy": 0.9463174121274167,
+    "roc_auc": 0.4850721040798258,
+    "average_precision": 0.023563869902813356,
+    "alerts_per_1000": 30.924559607441665,
+    "false_alerts_per_1000": 30.136148080159096,
+    "prevalence": 0.02433485131970676,
+    "confusion_matrix": [
+      [
+        80352,
+        2561
+      ],
+      [
+        2001,
+        67
+      ]
+    ]
+  },
+  "validation": {
+    "LogisticRegression": {
+      "threshold": 0.5,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 1317,
+      "TN": 39046,
+      "FP": 46790,
+      "FN": 1100,
+      "precision": 0.027376473278317087,
+      "total_alerts": 48107,
+      "false_alerts": 46790,
+      "recall": 0.5448903599503516,
+      "f1": 0.05213363945847518,
+      "accuracy": 0.4573555573181648,
+      "roc_auc": 0.5019853073289081,
+      "average_precision": 0.027966375281638575,
+      "alerts_per_1000": 545.1032826079567,
+      "false_alerts_per_1000": 530.180277157717
+    },
+    "XGBoost baseline": {
+      "threshold": 0.5,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 1037,
+      "TN": 48627,
+      "FP": 37209,
+      "FN": 1380,
+      "precision": 0.027113946556502642,
+      "total_alerts": 38246,
+      "false_alerts": 37209,
+      "recall": 0.4290442697558957,
+      "f1": 0.05100459877529941,
+      "accuracy": 0.5627457423543676,
+      "roc_auc": 0.5005816915817355,
+      "average_precision": 0.027548392664108953,
+      "alerts_per_1000": 433.36770421402105,
+      "false_alerts_per_1000": 421.6173954426478
+    },
+    "XGBoost tuned": {
+      "threshold": 0.5,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.506657002028847,
+      "average_precision": 0.02813373873147563,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    }
+  },
+  "params": {
+    "LogisticRegression": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(class_weight='balanced', max_iter=1500, random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(class_weight='balanced', max_iter=1500, random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 1.0,
+      "logisticregression__class_weight": "balanced",
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    },
+    "XGBoost baseline": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "xgbclassifier",
+          "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.06, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=3,\n              max_leaves=None, min_child_weight=20, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=120,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+      "xgbclassifier": "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.06, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=3,\n              max_leaves=None, min_child_weight=20, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=120,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)",
+      "simpleimputer__add_indicator": false,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "xgbclassifier__objective": "binary:logistic",
+      "xgbclassifier__base_score": null,
+      "xgbclassifier__booster": null,
+      "xgbclassifier__callbacks": null,
+      "xgbclassifier__colsample_bylevel": null,
+      "xgbclassifier__colsample_bynode": null,
+      "xgbclassifier__colsample_bytree": 0.85,
+      "xgbclassifier__device": null,
+      "xgbclassifier__early_stopping_rounds": null,
+      "xgbclassifier__enable_categorical": false,
+      "xgbclassifier__eval_metric": "logloss",
+      "xgbclassifier__feature_types": null,
+      "xgbclassifier__gamma": null,
+      "xgbclassifier__grow_policy": null,
+      "xgbclassifier__importance_type": null,
+      "xgbclassifier__interaction_constraints": null,
+      "xgbclassifier__learning_rate": 0.06,
+      "xgbclassifier__max_bin": null,
+      "xgbclassifier__max_cat_threshold": null,
+      "xgbclassifier__max_cat_to_onehot": null,
+      "xgbclassifier__max_delta_step": null,
+      "xgbclassifier__max_depth": 3,
+      "xgbclassifier__max_leaves": null,
+      "xgbclassifier__min_child_weight": 20,
+      "xgbclassifier__missing": null,
+      "xgbclassifier__monotone_constraints": null,
+      "xgbclassifier__multi_strategy": null,
+      "xgbclassifier__n_estimators": 120,
+      "xgbclassifier__n_jobs": 4,
+      "xgbclassifier__num_parallel_tree": null,
+      "xgbclassifier__random_state": 42,
+      "xgbclassifier__reg_alpha": 1.0,
+      "xgbclassifier__reg_lambda": 10.0,
+      "xgbclassifier__sampling_method": null,
+      "xgbclassifier__scale_pos_weight": 37.503396496245976,
+      "xgbclassifier__subsample": 0.85,
+      "xgbclassifier__tree_method": "hist",
+      "xgbclassifier__validate_parameters": null,
+      "xgbclassifier__verbosity": 0
+    },
+    "XGBoost tuned": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "xgbclassifier",
+          "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.15, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=2,\n              max_leaves=None, min_child_weight=80, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=60,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+      "xgbclassifier": "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.15, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=2,\n              max_leaves=None, min_child_weight=80, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=60,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)",
+      "simpleimputer__add_indicator": false,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "xgbclassifier__objective": "binary:logistic",
+      "xgbclassifier__base_score": null,
+      "xgbclassifier__booster": null,
+      "xgbclassifier__callbacks": null,
+      "xgbclassifier__colsample_bylevel": null,
+      "xgbclassifier__colsample_bynode": null,
+      "xgbclassifier__colsample_bytree": 0.85,
+      "xgbclassifier__device": null,
+      "xgbclassifier__early_stopping_rounds": null,
+      "xgbclassifier__enable_categorical": false,
+      "xgbclassifier__eval_metric": "logloss",
+      "xgbclassifier__feature_types": null,
+      "xgbclassifier__gamma": null,
+      "xgbclassifier__grow_policy": null,
+      "xgbclassifier__importance_type": null,
+      "xgbclassifier__interaction_constraints": null,
+      "xgbclassifier__learning_rate": 0.15,
+      "xgbclassifier__max_bin": null,
+      "xgbclassifier__max_cat_threshold": null,
+      "xgbclassifier__max_cat_to_onehot": null,
+      "xgbclassifier__max_delta_step": null,
+      "xgbclassifier__max_depth": 2,
+      "xgbclassifier__max_leaves": null,
+      "xgbclassifier__min_child_weight": 80,
+      "xgbclassifier__missing": null,
+      "xgbclassifier__monotone_constraints": null,
+      "xgbclassifier__multi_strategy": null,
+      "xgbclassifier__n_estimators": 60,
+      "xgbclassifier__n_jobs": 4,
+      "xgbclassifier__num_parallel_tree": null,
+      "xgbclassifier__random_state": 42,
+      "xgbclassifier__reg_alpha": 0.0,
+      "xgbclassifier__reg_lambda": 1.0,
+      "xgbclassifier__sampling_method": null,
+      "xgbclassifier__scale_pos_weight": 1.0,
+      "xgbclassifier__subsample": 0.65,
+      "xgbclassifier__tree_method": "hist",
+      "xgbclassifier__validate_parameters": null,
+      "xgbclassifier__verbosity": 0
+    }
+  },
+  "search": {
+    "space": {
+      "n_estimators": [
+        60,
+        120,
+        200
+      ],
+      "max_depth": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "learning_rate": [
+        0.025,
+        0.06,
+        0.15
+      ],
+      "subsample": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "min_child_weight": [
+        5,
+        20,
+        80
+      ],
+      "reg_alpha": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "reg_lambda": [
+        1.0,
+        10.0,
+        40.0
+      ],
+      "scale_pos_weight": [
+        1.0,
+        6.124001673435922,
+        37.503396496245976
+      ]
+    },
+    "attempts": 2,
+    "seed": 42,
+    "metric": "validation_average_precision",
+    "strategy": "Фиксированный chronological holdout; train не расширяется validation; refit=False внутри поиска",
+    "selection_splits": [
+      "train",
+      "validation"
+    ],
+    "test_used": false,
+    "search_seconds": 0.7576339580000422,
+    "sum_candidate_fit_seconds": 0.6980947499996546,
+    "refit_in_search": false,
+    "best": {
+      "attempt": 2,
+      "params": {
+        "subsample": 0.65,
+        "scale_pos_weight": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "n_estimators": 60,
+        "min_child_weight": 80,
+        "max_depth": 2,
+        "learning_rate": 0.15,
+        "colsample_bytree": 0.85
+      },
+      "fit_seconds": 0.35496799999964423,
+      "validation_ap": 0.02813373873147563,
+      "validation_roc_auc": 0.506657002028847
+    }
+  },
+  "threshold": {
+    "threshold": 0.030437888577580452,
+    "policy": {
+      "max_alerts_per_1000": 20.0,
+      "desired_recall": 0.6,
+      "criterion": "Максимальная полнота при <=20 тревог на 1000; затем меньше FP, затем больший порог",
+      "status": "Гипотетическая ёмкость; при недостижении полноты — только теневой пилот"
+    },
+    "desired_recall_reached": false,
+    "selection_split": "validation",
+    "test_used": false,
+    "model_training_split": "train",
+    "validation": {
+      "threshold": 0.030437888577580452,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 58,
+      "TN": 84158,
+      "FP": 1678,
+      "FN": 2359,
+      "precision": 0.03341013824884793,
+      "total_alerts": 1736,
+      "false_alerts": 1678,
+      "recall": 0.02399669011170873,
+      "f1": 0.02793161569949434,
+      "accuracy": 0.9542565125264864,
+      "roc_auc": 0.506657002028847,
+      "average_precision": 0.02813373873147563,
+      "alerts_per_1000": 19.670719408971934,
+      "false_alerts_per_1000": 19.013517954063886
+    },
+    "f1_threshold": 0.023008616641163826
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit"
+}

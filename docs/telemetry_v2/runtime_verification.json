@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "project": "bda-v2-integration",
+  "before": {
+    "counts": [
+      4,
+      15,
+      29040
+    ],
+    "http": 200,
+    "max_score_difference": 2.9802322387695312e-08
+  },
+  "after": {
+    "counts": [
+      4,
+      15,
+      29040
+    ],
+    "http": 200,
+    "max_score_difference": 2.9802322387695312e-08
+  },
+  "idempotency": "PASS",
+  "postgresql_original_and_v2": "PASS: 1 original +3 v2 runs,15 metrics,29040 predictions",
+  "BI_AppTest": "PASS: both views rendered from actual PostgreSQL",
+  "default_original_smoke": "PASS: original demo240 predictions",
+  "isolation": "separate Compose project and PostgreSQL volume; original volumes preserved"
+}

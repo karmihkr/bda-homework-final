@@ -1,0 +1,7 @@
+{
+  "shuffle_repeats": 12,
+  "seed_formula": "seed*100+repeat",
+  "evaluation": "validation ONLY; no test retuning",
+  "purpose": "investigate single-shuffle variability; does not change generator, selected model or thresholds",
+  "uncertainty": "100 paired node-cluster bootstrap samples of saved test predictions; descriptive, only8 test dates"
+}

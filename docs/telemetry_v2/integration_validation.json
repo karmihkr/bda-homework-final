@@ -1,0 +1,19 @@
+{
+  "models_verified": true,
+  "pytest_passed": true,
+  "pytest_count": 38,
+  "pytest_result": "38 passed, 1256 warnings in 6.63s",
+  "data_checksum_verified": true,
+  "negative_control_repeats": 96,
+  "scope": "Separate synthetic scenario, not production validation",
+  "runtime": "PASS",
+  "native_powerpoint": "BLOCKED: -1712/-9074",
+  "presentation_pdf": "PASS:6 pages; ReportLab common layout",
+  "dvc_local_restore": "PASS",
+  "remote_push": "NOT RUN",
+  "negative_control_report": "negative_control_report.md",
+  "preserved_original_pipeline_data_models": "PASS",
+  "git_index_preserved": "PASS",
+  "secrets_scan": "PASS",
+  "runtime_cleanup": "isolated stack stopped; volume retained"
+}

@@ -1,0 +1,6 @@
+{
+  "experiments/telemetry_v2/run.py": "6220e452db15004a97cafc184238944d7977ce2b089b35ae330c5dcdf0f3e3ef",
+  "experiments/telemetry_v2/__init__.py": "a0d454c80588a9d03546acb638730884a157f0cd4b3793057455b5d5838f0e7e",
+  "experiments/telemetry_v2/features.py": "72693f2a9ce3d00c48033ed3eee56857c9a828d3e3ac3b2046103726309fcf55",
+  "experiments/telemetry_v2/simulator.py": "40f940c905d917f0c2e6b2be80c712e0048499615a93183cca71bde6a60527e5"
+}

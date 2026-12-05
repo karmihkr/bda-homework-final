@@ -1,0 +1,254 @@
+[
+  {
+    "horizon": 1,
+    "target": "warn",
+    "positives": {
+      "train": 844,
+      "validation": 347,
+      "test": 297
+    },
+    "selection": "fixed LR C=0.1; no horizon/model selection",
+    "status": "EVALUATED AS SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5602217307817212,
+      "n": 88253,
+      "positives": 347,
+      "TP": 7,
+      "TN": 86310,
+      "FP": 1596,
+      "FN": 340,
+      "precision": 0.004366812227074236,
+      "total_alerts": 1603,
+      "false_alerts": 1596,
+      "recall": 0.020172910662824207,
+      "f1": 0.0071794871794871795,
+      "accuracy": 0.978063068677552,
+      "roc_auc": 0.5471424775128213,
+      "average_precision": 0.004549330182260667,
+      "alerts_per_1000": 18.163688486510374,
+      "false_alerts_per_1000": 18.08437106953871,
+      "prevalence": 0.003931877669880911,
+      "confusion_matrix": [
+        [
+          86310,
+          1596
+        ],
+        [
+          340,
+          7
+        ]
+      ]
+    },
+    "test": {
+      "threshold": 0.5602217307817212,
+      "n": 84981,
+      "positives": 297,
+      "TP": 7,
+      "TN": 81433,
+      "FP": 3251,
+      "FN": 290,
+      "precision": 0.002148557397176182,
+      "total_alerts": 3258,
+      "false_alerts": 3251,
+      "recall": 0.02356902356902357,
+      "f1": 0.003938115330520394,
+      "accuracy": 0.9583318624163049,
+      "roc_auc": 0.46988845201022233,
+      "average_precision": 0.003132125020236157,
+      "alerts_per_1000": 38.33798143114343,
+      "false_alerts_per_1000": 38.25561007754675,
+      "prevalence": 0.0034948988597451195,
+      "confusion_matrix": [
+        [
+          81433,
+          3251
+        ],
+        [
+          290,
+          7
+        ]
+      ]
+    },
+    "threshold": 0.5602217307817212
+  },
+  {
+    "horizon": 1,
+    "target": "error",
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "selection": "fixed LR C=0.1; no horizon/model selection",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "Less than 20 positives in at least one chronological split"
+  },
+  {
+    "horizon": 3,
+    "target": "warn",
+    "positives": {
+      "train": 2567,
+      "validation": 1115,
+      "test": 955
+    },
+    "selection": "fixed LR C=0.1; no horizon/model selection",
+    "status": "EVALUATED AS SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5369797464695177,
+      "n": 88253,
+      "positives": 1115,
+      "TP": 22,
+      "TN": 85491,
+      "FP": 1647,
+      "FN": 1093,
+      "precision": 0.013181545835829839,
+      "total_alerts": 1669,
+      "false_alerts": 1647,
+      "recall": 0.019730941704035873,
+      "f1": 0.015804597701149427,
+      "accuracy": 0.9689528967853784,
+      "roc_auc": 0.5029230167044965,
+      "average_precision": 0.012896113670012744,
+      "alerts_per_1000": 18.911538417957463,
+      "false_alerts_per_1000": 18.6622551074751,
+      "prevalence": 0.012634131417628862,
+      "confusion_matrix": [
+        [
+          85491,
+          1647
+        ],
+        [
+          1093,
+          22
+        ]
+      ]
+    },
+    "test": {
+      "threshold": 0.5369797464695177,
+      "n": 84981,
+      "positives": 955,
+      "TP": 12,
+      "TN": 83065,
+      "FP": 961,
+      "FN": 943,
+      "precision": 0.012332990750256937,
+      "total_alerts": 973,
+      "false_alerts": 961,
+      "recall": 0.012565445026178011,
+      "f1": 0.012448132780082987,
+      "accuracy": 0.9775949918217013,
+      "roc_auc": 0.4923288266670887,
+      "average_precision": 0.011120080081614163,
+      "alerts_per_1000": 11.449618149939397,
+      "false_alerts_per_1000": 11.308410115202221,
+      "prevalence": 0.011237806097833633,
+      "confusion_matrix": [
+        [
+          83065,
+          961
+        ],
+        [
+          943,
+          12
+        ]
+      ]
+    },
+    "threshold": 0.5369797464695177
+  },
+  {
+    "horizon": 3,
+    "target": "error",
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "selection": "fixed LR C=0.1; no horizon/model selection",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "Less than 20 positives in at least one chronological split"
+  },
+  {
+    "horizon": 7,
+    "target": "warn",
+    "positives": {
+      "train": 5594,
+      "validation": 2417,
+      "test": 2068
+    },
+    "selection": "fixed LR C=0.1; no horizon/model selection",
+    "status": "EVALUATED AS SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5210586738831877,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 54,
+      "TN": 84126,
+      "FP": 1710,
+      "FN": 2363,
+      "precision": 0.030612244897959183,
+      "total_alerts": 1764,
+      "false_alerts": 1710,
+      "recall": 0.022341745966073644,
+      "f1": 0.025831140875388663,
+      "accuracy": 0.9538485943820607,
+      "roc_auc": 0.5019898574805737,
+      "average_precision": 0.027965292176009893,
+      "alerts_per_1000": 19.987989076858575,
+      "false_alerts_per_1000": 19.37611186022005,
+      "prevalence": 0.027387170974357812,
+      "confusion_matrix": [
+        [
+          84126,
+          1710
+        ],
+        [
+          2363,
+          54
+        ]
+      ]
+    },
+    "test": {
+      "threshold": 0.5210586738831877,
+      "n": 84981,
+      "positives": 2068,
+      "TP": 96,
+      "TN": 78508,
+      "FP": 4405,
+      "FN": 1972,
+      "precision": 0.021328593645856476,
+      "total_alerts": 4501,
+      "false_alerts": 4405,
+      "recall": 0.04642166344294004,
+      "f1": 0.02922819302785812,
+      "accuracy": 0.9249596968734187,
+      "roc_auc": 0.5019184192533289,
+      "average_precision": 0.024205933758726664,
+      "alerts_per_1000": 52.9647803626693,
+      "false_alerts_per_1000": 51.83511608477189,
+      "prevalence": 0.02433485131970676,
+      "confusion_matrix": [
+        [
+          78508,
+          4405
+        ],
+        [
+          1972,
+          96
+        ]
+      ]
+    },
+    "threshold": 0.5210586738831877
+  },
+  {
+    "horizon": 7,
+    "target": "error",
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "selection": "fixed LR C=0.1; no horizon/model selection",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "Less than 20 positives in at least one chronological split"
+  }
+]

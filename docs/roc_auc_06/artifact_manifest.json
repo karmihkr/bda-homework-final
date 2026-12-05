@@ -1,0 +1,9 @@
+{
+  "artifacts/roc_auc_06_v1/fold_2.joblib": "2668809044be65b4ec0ca51aaf00ed55f348dcbb6732471dcc3c5bc1f9268882",
+  "artifacts/roc_auc_06_v1/outer_predictions.parquet": "26efc2418ca24370fbf567f28a04c4dc1fdfd8544bac2d615b599f80706e6d64",
+  "artifacts/roc_auc_06_v1/fold_4.joblib": "03a0d6649b97d741c048104182e6ed3542187efd931103dc4983b8d7e41d9d95",
+  "artifacts/roc_auc_06_v1/fold_6.joblib": "a9725f6e2a4af54cf76b82e9cedf36c164770bdb3aae73867b9254b2d4b5557a",
+  "artifacts/roc_auc_06_v1/fold_3.joblib": "12e35eec908d521298e0c60faf5d0e9b0d696405949eb8fbca4a3ac2870ed7e8",
+  "artifacts/roc_auc_06_v1/fold_1.joblib": "e79fefa613431c69e788f312a81883f7587ac90cb9709cba5e52dd22eff928ae",
+  "artifacts/roc_auc_06_v1/fold_5.joblib": "03acb179357ff33ab12c2527cc7dc2b5c77f6bc41bb5af57039525d5f3f702a3"
+}

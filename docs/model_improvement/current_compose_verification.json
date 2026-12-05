@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "project": "bda-revalidation-20261205",
+  "image_build": "PASS",
+  "demo_pipeline_exit_code": 0,
+  "full_pipeline_exit_code": 0,
+  "demo_before_repeat": [
+    1,
+    3,
+    240
+  ],
+  "demo_after_repeat": [
+    1,
+    3,
+    240
+  ],
+  "counts_after_full_repeat": [
+    2,
+    6,
+    85221
+  ],
+  "dashboard_preview_rows": 500,
+  "dashboard_full_test_rows": 84981,
+  "http_status": 200,
+  "full_baseline_reference_match": "PASS: all metrics at corresponding thresholds; reference test_metrics uses 0.5, threshold.test uses validation-selected threshold",
+  "database_volume": "isolated; original volumes untouched",
+  "dvc_restore": "PASS: local cache only, identical SHA-256",
+  "dvc_google_drive_network": "NOT RUN",
+  "approval_retry": "One automatic approval review timed out; permitted retry succeeded."
+}

@@ -1,0 +1,33 @@
+{
+  "metrics": {
+    "threshold": 0.5210586738831877,
+    "n": 215388,
+    "positives": 5594,
+    "TP": 155,
+    "TN": 204908,
+    "FP": 4886,
+    "FN": 5439,
+    "precision": 0.0307478674866098,
+    "total_alerts": 5041,
+    "false_alerts": 4886,
+    "recall": 0.027708258848766536,
+    "f1": 0.02914903620122238,
+    "accuracy": 0.952063253291734,
+    "roc_auc": 0.5123128461452195,
+    "average_precision": 0.027281150737408638,
+    "alerts_per_1000": 23.404275075677383,
+    "false_alerts_per_1000": 22.68464352703029,
+    "prevalence": 0.025971734729882817,
+    "confusion_matrix": [
+      [
+        204908,
+        4886
+      ],
+      [
+        5439,
+        155
+      ]
+    ]
+  },
+  "meaning": "Training diagnostic only; not a claim about generalization"
+}

@@ -1,0 +1,636 @@
+{
+  "source_profile": {
+    "files": 90,
+    "physical_lines": 1849246,
+    "accepted": 1849246,
+    "rejected": 0,
+    "usable_records": 1849246,
+    "nodes": 45000,
+    "schema": [
+      "ts",
+      "node_id",
+      "level",
+      "load_pct",
+      "active_sessions",
+      "error_rate",
+      "latency_ms",
+      "temperature_c",
+      "message"
+    ],
+    "exact_duplicates": 0,
+    "duplicate_node_times": 6,
+    "start": "2025-10-01 00:00:04+00:00",
+    "end": "2025-12-29 23:59:55+00:00",
+    "timezone": "UTC (допущение для наивных дат)",
+    "normalization": {
+      "missing_columns": [],
+      "timestamp_column": "ts",
+      "source_timezone": "UTC",
+      "node_pattern": "ND[0-9]{6}",
+      "missing_node_id": 0,
+      "invalid_node_id": 0,
+      "numeric": {
+        "load_pct": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        },
+        "latency_ms": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        },
+        "error_rate": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        }
+      },
+      "missing_timestamp": 0,
+      "invalid_timestamp": 0
+    },
+    "levels": {
+      "info": 1831239,
+      "warn": 15310,
+      "error": 2697
+    },
+    "level_messages": [
+      {
+        "level": "ERROR",
+        "message": "port flap detected, sessions dropped",
+        "count": 2697
+      },
+      {
+        "level": "INFO",
+        "message": "periodic counters collected",
+        "count": 1831239
+      },
+      {
+        "level": "WARN",
+        "message": "error rate above threshold",
+        "count": 15310
+      }
+    ],
+    "error_days": [
+      "2025-12-06 00:00:00+00:00"
+    ],
+    "late_files": 3,
+    "late_rows": 70079,
+    "label_search": {
+      "reference_files": [
+        "reference/aggregates_daily.csv",
+        "reference/churn_truth.csv",
+        "reference/defect_ledger.csv",
+        "reference/nodes_scd2_truth.csv",
+        "reference/passport.json",
+        "reference/subscribers_scd2_truth.csv"
+      ],
+      "ticket_schema": [
+        "ticket_id",
+        "created_ts",
+        "closed_ts",
+        "subscriber_key",
+        "channel",
+        "category",
+        "text",
+        "resolution_code",
+        "retention_contact"
+      ],
+      "independent_network_incidents": false,
+      "reason": "В reference нет журнала сетевых инцидентов; tickets привязаны к абонентам, не к узлам. passport.broken_day_index — сценарий генератора, не операционный журнал; не используется в X/y."
+    }
+  },
+  "future_unseen_start": "2025-12-24 00:00:00+00:00",
+  "source_end_exclusive": "2025-12-30 00:00:00+00:00",
+  "remaining_future_days": 6,
+  "untouched_7day_holdout_available": false,
+  "previous_test_inspected": true,
+  "confirmed_incidents_available": false,
+  "error_days": [
+    "2025-12-06 00:00:00+00:00"
+  ],
+  "features": {
+    "mean_load": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 61116,
+        "dominant_fraction": 0.00024142477761063754,
+        "mean": 37.506243886283706,
+        "std": 11.454075751005115,
+        "target_correlation": -0.003857698041042811
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 43888,
+        "dominant_fraction": 0.0002492833104823632,
+        "mean": 37.474432379264215,
+        "std": 10.276909592595969,
+        "target_correlation": 0.0030545228915527783
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 36818,
+        "dominant_fraction": 0.00024711406079005896,
+        "mean": 37.525989307359275,
+        "std": 11.881569875684265,
+        "target_correlation": 0.0022265597627891087
+      },
+      "val_standardized_mean_shift": -0.002777308943211689,
+      "test_standardized_mean_shift": 0.0017238772909142607
+    },
+    "max_load": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 8931,
+        "dominant_fraction": 0.0003435660296766765,
+        "mean": 52.06488286255501,
+        "std": 16.37067405317075,
+        "target_correlation": -0.0023055084693745626
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 8048,
+        "dominant_fraction": 0.00043058026356044556,
+        "mean": 54.637176526577,
+        "std": 15.49225469426646,
+        "target_correlation": 0.004008596713959568
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 8322,
+        "dominant_fraction": 0.00041185676798343156,
+        "mean": 51.0129228886457,
+        "std": 16.588594654632974,
+        "target_correlation": 0.0008644606463726825
+      },
+      "val_standardized_mean_shift": 0.15712814607800327,
+      "test_standardized_mean_shift": -0.0642588063565754
+    },
+    "std_load": {
+      "train": {
+        "missing_fraction": 0.1393995951492191,
+        "nunique": 155377,
+        "dominant_fraction": 0.1393995951492191,
+        "mean": 15.949829274596947,
+        "std": 7.918813348232434,
+        "target_correlation": 8.321353999345551e-05
+      },
+      "validation": {
+        "missing_fraction": 0.0778443792279016,
+        "nunique": 76870,
+        "dominant_fraction": 0.0778443792279016,
+        "mean": 16.22753496034494,
+        "std": 7.282715654988668,
+        "target_correlation": 0.005242100421095778
+      },
+      "test": {
+        "missing_fraction": 0.17109706875654557,
+        "nunique": 61602,
+        "dominant_fraction": 0.17109706875654557,
+        "mean": 15.770269075712605,
+        "std": 8.135580901405408,
+        "target_correlation": 0.0030389597319414466
+      },
+      "val_standardized_mean_shift": 0.0350691036062846,
+      "test_standardized_mean_shift": -0.022675139694310648
+    },
+    "mean_latency": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 7429,
+        "dominant_fraction": 0.0031710215982320277,
+        "mean": 20.002765751302995,
+        "std": 5.463436503774154,
+        "target_correlation": 0.0022404556255042375
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 6886,
+        "dominant_fraction": 0.0030707171427600197,
+        "mean": 19.993207727533402,
+        "std": 4.8999253894391055,
+        "target_correlation": 0.0008768518291300731
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 8056,
+        "dominant_fraction": 0.0032360174627269625,
+        "mean": 21.09366744689002,
+        "std": 10.11169763922474,
+        "target_correlation": -0.002798314664941973
+      },
+      "val_standardized_mean_shift": -0.0017494527049028556,
+      "test_standardized_mean_shift": 0.19967317179094654
+    },
+    "max_latency": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 750,
+        "dominant_fraction": 0.0049584935093877095,
+        "mean": 27.050147640537077,
+        "std": 9.7107160411795,
+        "target_correlation": 0.0032539397265380823
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 701,
+        "dominant_fraction": 0.005121638924455826,
+        "mean": 28.412237544332772,
+        "std": 9.665289824787296,
+        "target_correlation": 0.002833188628838824
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 3291,
+        "dominant_fraction": 0.004918746543344983,
+        "mean": 29.394671477722696,
+        "std": 21.981119025573303,
+        "target_correlation": -0.005235475381433309
+      },
+      "val_standardized_mean_shift": 0.1402666804404107,
+      "test_standardized_mean_shift": 0.24143676194869398
+    },
+    "std_latency": {
+      "train": {
+        "missing_fraction": 0.1393995951492191,
+        "nunique": 107824,
+        "dominant_fraction": 0.1393995951492191,
+        "mean": 7.172718435972787,
+        "std": 4.567891181516265,
+        "target_correlation": 0.004798952144883902
+      },
+      "validation": {
+        "missing_fraction": 0.0778443792279016,
+        "nunique": 62464,
+        "dominant_fraction": 0.0778443792279016,
+        "mean": 7.303839450880945,
+        "std": 4.2810356375029555,
+        "target_correlation": 0.005122722280680735
+      },
+      "test": {
+        "missing_fraction": 0.17109706875654557,
+        "nunique": 45506,
+        "dominant_fraction": 0.17109706875654557,
+        "mean": 8.745868968112209,
+        "std": 11.845249748480489,
+        "target_correlation": -0.005390114262898332
+      },
+      "val_standardized_mean_shift": 0.028704934005155825,
+      "test_standardized_mean_shift": 0.34439317173427725
+    },
+    "mean_error_rate": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 24748,
+        "dominant_fraction": 0.0007149887644622727,
+        "mean": 0.00459008730431701,
+        "std": 0.0026697287191814836,
+        "target_correlation": 0.0005153187731032523
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 20607,
+        "dominant_fraction": 0.0007138567527449492,
+        "mean": 0.004589918855744616,
+        "std": 0.0024065574809323904,
+        "target_correlation": 0.0031062801961713473
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 18769,
+        "dominant_fraction": 0.0008354808721949612,
+        "mean": 0.007013041910013554,
+        "std": 0.01774883260872446,
+        "target_correlation": -0.004324352203341621
+      },
+      "val_standardized_mean_shift": -6.309576369442045e-05,
+      "test_standardized_mean_shift": 0.9075658467798939
+    },
+    "max_error_rate": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 3275,
+        "dominant_fraction": 0.001077125930878229,
+        "mean": 0.008037963814140063,
+        "std": 0.005051640240895834,
+        "target_correlation": 0.0008490290737209526
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 3002,
+        "dominant_fraction": 0.0011784301950075351,
+        "mean": 0.008745722411702718,
+        "std": 0.0050936611968853684,
+        "target_correlation": 0.0044305888253581786
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 5397,
+        "dominant_fraction": 0.0012355703039502947,
+        "mean": 0.01461311446087949,
+        "std": 0.04271573379142114,
+        "target_correlation": -0.0053608327416474625
+      },
+      "val_standardized_mean_shift": 0.14010471130405444,
+      "test_standardized_mean_shift": 1.3015872732800586
+    },
+    "error_rate_slope": {
+      "train": {
+        "missing_fraction": 0.1394042379334039,
+        "nunique": 185328,
+        "dominant_fraction": 0.1394042379334039,
+        "mean": -6.362722376632835e-06,
+        "std": 0.11618743550135416,
+        "target_correlation": -0.0032322094978969648
+      },
+      "validation": {
+        "missing_fraction": 0.0778443792279016,
+        "nunique": 81379,
+        "dominant_fraction": 0.0778443792279016,
+        "mean": -0.00011771673033054,
+        "std": 0.04473627296469854,
+        "target_correlation": 0.0032781205257260576
+      },
+      "test": {
+        "missing_fraction": 0.17109706875654557,
+        "nunique": 70429,
+        "dominant_fraction": 0.17109706875654557,
+        "mean": -0.0030051409000718026,
+        "std": 0.7191726748751033,
+        "target_correlation": 0.00032121277535991985
+      },
+      "val_standardized_mean_shift": -0.0009583997398118779,
+      "test_standardized_mean_shift": -0.025809831887202806
+    },
+    "error_count": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 1,
+        "dominant_fraction": 1.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "target_correlation": null
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 1,
+        "dominant_fraction": 1.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "target_correlation": null
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 4,
+        "dominant_fraction": 0.969275485108436,
+        "mean": 0.03173650580718043,
+        "std": 0.18110973789329823,
+        "target_correlation": -0.006591185681457759
+      },
+      "val_standardized_mean_shift": null,
+      "test_standardized_mean_shift": null
+    },
+    "warning_count": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 3,
+        "dominant_fraction": 0.9727329284825524,
+        "mean": 0.02766170817315728,
+        "std": 0.16639092500903946,
+        "target_correlation": 4.568378298720223e-05
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 3,
+        "dominant_fraction": 0.9668679818249805,
+        "mean": 0.03367590903425379,
+        "std": 0.18338485479185157,
+        "target_correlation": 0.006286564691575168
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 3,
+        "dominant_fraction": 0.9750179451877479,
+        "mean": 0.025146797519445523,
+        "std": 0.1576204741096983,
+        "target_correlation": 0.0029053307829611757
+      },
+      "val_standardized_mean_shift": 0.03614500526858529,
+      "test_standardized_mean_shift": -0.015114470056435653
+    },
+    "measurement_count": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 15,
+        "dominant_fraction": 0.23076494512229093,
+        "mean": 3.3164846695266217,
+        "std": 1.7024135828024438,
+        "target_correlation": 0.001261728867817928
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 16,
+        "dominant_fraction": 0.20249736552865058,
+        "mean": 4.0162940636578925,
+        "std": 1.915670370760848,
+        "target_correlation": 0.0010008961522153452
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 13,
+        "dominant_fraction": 0.2425718690060131,
+        "mean": 3.06985090784999,
+        "std": 1.6041740865666034,
+        "target_correlation": -0.002877881007896895
+      },
+      "val_standardized_mean_shift": 0.41106896772949447,
+      "test_standardized_mean_shift": -0.1448729992336135
+    },
+    "days_since_error": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 1,
+        "dominant_fraction": 1.0,
+        "mean": 8.0,
+        "std": 0.0,
+        "target_correlation": null
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 1,
+        "dominant_fraction": 1.0,
+        "mean": 8.0,
+        "std": 0.0,
+        "target_correlation": null
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 2570,
+        "dominant_fraction": 0.969275485108436,
+        "mean": 7.861352125905485,
+        "std": 0.7804071926638121,
+        "target_correlation": 0.005879434591069023
+      },
+      "val_standardized_mean_shift": null,
+      "test_standardized_mean_shift": null
+    },
+    "days_since_measurement": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 168866,
+        "dominant_fraction": 3.249948929373967e-05,
+        "mean": 2.123013957821337,
+        "std": 1.6408597557405433,
+        "target_correlation": 0.0010577029686064234
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 78903,
+        "dominant_fraction": 5.665529783690073e-05,
+        "mean": 2.015170916836947,
+        "std": 1.4591986719971792,
+        "target_correlation": -0.00029000884625470706
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 76823,
+        "dominant_fraction": 5.8836681140490226e-05,
+        "mean": 2.163191384119849,
+        "std": 1.6874724133948382,
+        "target_correlation": 0.005774624825035544
+      },
+      "val_standardized_mean_shift": -0.0657234968479795,
+      "test_standardized_mean_shift": 0.02448559430990451
+    },
+    "observed_days": {
+      "train": {
+        "missing_fraction": 0.0,
+        "nunique": 7,
+        "dominant_fraction": 0.3037959403495088,
+        "mean": 2.6482348134529317,
+        "std": 1.17755271035298,
+        "target_correlation": 0.0016057082800578749
+      },
+      "validation": {
+        "missing_fraction": 0.0,
+        "nunique": 7,
+        "dominant_fraction": 0.30503212355387355,
+        "mean": 3.0367579572365813,
+        "std": 1.2314837044188796,
+        "target_correlation": -4.7581074407224133e-05
+      },
+      "test": {
+        "missing_fraction": 0.0,
+        "nunique": 7,
+        "dominant_fraction": 0.32258975535707984,
+        "mean": 2.4973111636718794,
+        "std": 1.1410143777879782,
+        "target_correlation": -0.0039113911380196245
+      },
+      "val_standardized_mean_shift": 0.3299411910547826,
+      "test_standardized_mean_shift": -0.12816721362376363
+    }
+  },
+  "splits": {
+    "train": {
+      "rows": 215388,
+      "prevalence": 0.025971734729882817,
+      "nodes": 45000,
+      "no_future_measurements": 9266,
+      "one_history_measurement": 30025,
+      "history_ERROR_nodes": 0
+    },
+    "validation": {
+      "rows": 88253,
+      "prevalence": 0.027387170974357812,
+      "nodes": 44988,
+      "no_future_measurements": 3276,
+      "one_history_measurement": 6870,
+      "history_ERROR_nodes": 0
+    },
+    "test": {
+      "rows": 84981,
+      "prevalence": 0.02433485131970676,
+      "nodes": 44854,
+      "no_future_measurements": 4285,
+      "one_history_measurement": 14540,
+      "history_ERROR_nodes": 2611
+    }
+  },
+  "node_drift": {
+    "validation": {
+      "unseen_nodes": 0,
+      "max_absolute_node_observation_share_change": 1.801933494994034e-05
+    },
+    "test": {
+      "unseen_nodes": 0,
+      "max_absolute_node_observation_share_change": 1.889188827137614e-05
+    }
+  },
+  "window_dependence": {
+    "label_windows_within_split_nonoverlap": true,
+    "train_label_end_le_validation_history_start": true,
+    "validation_label_end_le_test_history_start": true,
+    "same_nodes_repeated": true,
+    "long_baseline_train_validation_history_overlaps": true,
+    "long_history_explanation": "Past observations can recur as features, never future rows; labels stay disjoint. No iid-row uncertainty claims."
+  },
+  "shap_top": [
+    {
+      "feature": "max_latency",
+      "name": "Максимальная задержка",
+      "mean_abs_shap": 0.0180861167609691
+    },
+    {
+      "feature": "days_since_measurement",
+      "name": "Давность измерения",
+      "mean_abs_shap": 0.0150698255747556
+    },
+    {
+      "feature": "mean_load",
+      "name": "Средняя загрузка",
+      "mean_abs_shap": 0.0138460025191307
+    },
+    {
+      "feature": "std_load",
+      "name": "Изменчивость загрузки",
+      "mean_abs_shap": 0.0134002836421132
+    },
+    {
+      "feature": "error_rate_slope",
+      "name": "Тренд доли ошибок",
+      "mean_abs_shap": 0.0114184729754924
+    },
+    {
+      "feature": "std_latency",
+      "name": "Изменчивость задержки",
+      "mean_abs_shap": 0.0095938285812735
+    },
+    {
+      "feature": "mean_latency",
+      "name": "Средняя задержка",
+      "mean_abs_shap": 0.0064868400804698
+    },
+    {
+      "feature": "max_error_rate",
+      "name": "Максимальная доля ошибок",
+      "mean_abs_shap": 0.0063650542870163
+    },
+    {
+      "feature": "mean_error_rate",
+      "name": "Средняя доля ошибок",
+      "mean_abs_shap": 0.0052678002975881
+    },
+    {
+      "feature": "max_load",
+      "name": "Максимальная загрузка",
+      "mean_abs_shap": 0.0029822003562003
+    }
+  ]
+}

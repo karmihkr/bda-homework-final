@@ -1,0 +1,50 @@
+{
+  "files": 90,
+  "rows": 1849246,
+  "manifest_matches": 90,
+  "byte_exact_generator_replays": 90,
+  "passport": {
+    "broken_day_index": 66,
+    "drift_start_fraction": 0.6666666666666666,
+    "generator_version": "1.0.0",
+    "leakage_field": "tickets.retention_contact",
+    "leakage_note": "Признак проставляется постфактум и почти совпадает с оттоком; прямое включение в модель даёт неправдоподобно высокое качество.",
+    "level": "S",
+    "missing_day_indices": [
+      37,
+      49,
+      71
+    ],
+    "new_tariff": "T51",
+    "nodes": 45000,
+    "period_days": 90,
+    "period_start": "2025-10-01",
+    "regions": 90,
+    "rows": {
+      "cdr": 9292986,
+      "telemetry": 1849246,
+      "tickets": 138781
+    },
+    "seed": 20260827,
+    "skew_profile": {
+      "subscribers_above_1pct": 7,
+      "top_0_1pct_subscriber_share": 0.3519,
+      "top_1pct_node_share": 0.45,
+      "top_2_region_share": 0.3
+    },
+    "spike_days": [
+      26,
+      43,
+      49
+    ],
+    "subscribers": 200000,
+    "subscribers_seen": 198598,
+    "tariffs": 51
+  },
+  "code_sha256": {
+    "generator/tdg/facts.py": "0b5289b0c4a889cb6db62333c73fbff901c0c653193b0dceec7182bc031fdfa3",
+    "generator/tdg/__main__.py": "0194ce49e03c5179d3f78c9ef40861928e19d2dfbf3500cedc8d7c081dbdf0f1",
+    "generator/tdg/config.py": "d173dedc3371f70ef2591aeb09bff7c6392bd0cbdd07f2fe9ed804f4412736f1",
+    "telemetry_hw.py": "89923d40c2b79ab3274e22faea6644b215e53b611c6d73e3855eb4c5045cd2d8"
+  }
+}

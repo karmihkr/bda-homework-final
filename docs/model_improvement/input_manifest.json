@@ -1,0 +1,737 @@
+[
+  {
+    "path": "late_delivery/telemetry/dt=2025-11-07/telemetry.jsonl",
+    "sha256": "bb4582ca2de4d4f1d239baefc1aa33e596e182215b7efc741bb61953563128a7",
+    "bytes": 4227115,
+    "physical_lines": 20347,
+    "accepted": 20347,
+    "rejected": 0
+  },
+  {
+    "path": "late_delivery/telemetry/dt=2025-11-19/telemetry.jsonl",
+    "sha256": "f02951ecc0c0897ae37d37187bb34010462091156b07c27edd24a70f83873754",
+    "bytes": 5943044,
+    "physical_lines": 28606,
+    "accepted": 28606,
+    "rejected": 0
+  },
+  {
+    "path": "late_delivery/telemetry/dt=2025-12-11/telemetry.jsonl",
+    "sha256": "2d8ed7b5227b1ecd61f58ae36f4f9f7efbd348a76cf89b4271ff07cd553e61c3",
+    "bytes": 4388921,
+    "physical_lines": 21126,
+    "accepted": 21126,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-01/telemetry.jsonl",
+    "sha256": "4528af8d9996050f964e4c2a59e43ce165d92175dbca718ac18c5df1172aeb5c",
+    "bytes": 4353466,
+    "physical_lines": 20955,
+    "accepted": 20955,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-02/telemetry.jsonl",
+    "sha256": "ddab935f683bb33cd8bf250ef501914441bfcfa009a941c749a7134c7c8371a1",
+    "bytes": 4484737,
+    "physical_lines": 21587,
+    "accepted": 21587,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-03/telemetry.jsonl",
+    "sha256": "ac4d7316a83589daa17d4c70e8040db18c5badfab16098dcec2a3b602977f8ca",
+    "bytes": 4397296,
+    "physical_lines": 21166,
+    "accepted": 21166,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-04/telemetry.jsonl",
+    "sha256": "4a87f3c59e5ccd5f9dfee6fbbfc0a79735e0b4e953c3169a18a1d6877a29a545",
+    "bytes": 4359759,
+    "physical_lines": 20986,
+    "accepted": 20986,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-05/telemetry.jsonl",
+    "sha256": "4494d7edc6a8d7c41d559bc05e9975032aa7c1dffc0ce7ffd92d4c26a14842c0",
+    "bytes": 4730400,
+    "physical_lines": 22770,
+    "accepted": 22770,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-06/telemetry.jsonl",
+    "sha256": "429f646fe184b4bbac3f7f614fb8b60c6ab3f53dc5a8ff124b61f7c0fd91d884",
+    "bytes": 3486555,
+    "physical_lines": 16783,
+    "accepted": 16783,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-07/telemetry.jsonl",
+    "sha256": "5f0983b93645d08cd61939e1c58c8a391b7d549e14fee3cd8c1bc46523986ff4",
+    "bytes": 3019968,
+    "physical_lines": 14537,
+    "accepted": 14537,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-08/telemetry.jsonl",
+    "sha256": "b88f0ab01907f8237f0e2c1c33abc8729121d91fc9c68f7640cc8b85207b7669",
+    "bytes": 3890310,
+    "physical_lines": 18726,
+    "accepted": 18726,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-09/telemetry.jsonl",
+    "sha256": "96e09f0e13886cd4fbf5e48bbdef56fa4af56d5a74f774234cf164a1c2285cd1",
+    "bytes": 4136608,
+    "physical_lines": 19910,
+    "accepted": 19910,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-10/telemetry.jsonl",
+    "sha256": "089e28d244e34e0bd19b4ee25849c941946b5f1b4eeb330b54780cba915a6776",
+    "bytes": 4342524,
+    "physical_lines": 20903,
+    "accepted": 20903,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-11/telemetry.jsonl",
+    "sha256": "787c86e21c824674b1c410f8e2618ccb9b78d01ea4936baff41561664e44cb01",
+    "bytes": 4561060,
+    "physical_lines": 21954,
+    "accepted": 21954,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-12/telemetry.jsonl",
+    "sha256": "9339706551a03e6e92f34410e354cdea47bcea3009df038aa5e6f6000822dce0",
+    "bytes": 4569615,
+    "physical_lines": 21996,
+    "accepted": 21996,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-13/telemetry.jsonl",
+    "sha256": "e08271db879ed8f93b1e4908f4c76d51a84d0861df10fbc637516b0962621df2",
+    "bytes": 3109430,
+    "physical_lines": 14968,
+    "accepted": 14968,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-14/telemetry.jsonl",
+    "sha256": "4ad5d38149ddc827d8bf17a803d82818702ec0ab7911f7570aa72bde79df9c83",
+    "bytes": 3204995,
+    "physical_lines": 15426,
+    "accepted": 15426,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-15/telemetry.jsonl",
+    "sha256": "43ad459306118ceee764a700a3b20ace80a67b0a121beabdc31b4ca6b6a52c15",
+    "bytes": 4083616,
+    "physical_lines": 19656,
+    "accepted": 19656,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-16/telemetry.jsonl",
+    "sha256": "c34cd471a3900600c8ebc466e1055d6b573abdd953d12d3ecdec2cc470c53ff0",
+    "bytes": 4475836,
+    "physical_lines": 21544,
+    "accepted": 21544,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-17/telemetry.jsonl",
+    "sha256": "7e9c428cdad3dedff5bba3706e5248e94e3967cdddc0498c6ac99c0b74441646",
+    "bytes": 4502589,
+    "physical_lines": 21673,
+    "accepted": 21673,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-18/telemetry.jsonl",
+    "sha256": "4449d1d4adff05bd2be0dbafd0913780e3a6226a1d7a6d1dcee9eb258461eab0",
+    "bytes": 4427200,
+    "physical_lines": 21310,
+    "accepted": 21310,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-19/telemetry.jsonl",
+    "sha256": "1e4dc4912a63ff275d6a999ee1e68298fd8fd9154c68c5b8fa911a23d3927fa5",
+    "bytes": 4780508,
+    "physical_lines": 23010,
+    "accepted": 23010,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-20/telemetry.jsonl",
+    "sha256": "0d97d5732556fc94246bb438cdd17540e71c92c1e5c232de2dfd8cb8603b1756",
+    "bytes": 3360434,
+    "physical_lines": 16175,
+    "accepted": 16175,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-21/telemetry.jsonl",
+    "sha256": "0cb6c987fc443586049288c89480979f1142dd830f2a24afa515aed193a4e61e",
+    "bytes": 2965116,
+    "physical_lines": 14273,
+    "accepted": 14273,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-22/telemetry.jsonl",
+    "sha256": "bba4ae0b90983121fb39d21c91ca429d3abaa41b0d97a744bee28ee558384d0d",
+    "bytes": 4042452,
+    "physical_lines": 19458,
+    "accepted": 19458,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-23/telemetry.jsonl",
+    "sha256": "ea22a51ada284bd228fd08ba2b1e1c33af6081a4613b40f941c6fb0b17acf1cd",
+    "bytes": 4430199,
+    "physical_lines": 21324,
+    "accepted": 21324,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-24/telemetry.jsonl",
+    "sha256": "6ba5719be7527eaddb5ccbd234c1c7d8b0b097f8630b5c00d68f311387d2bd65",
+    "bytes": 4022198,
+    "physical_lines": 19360,
+    "accepted": 19360,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-25/telemetry.jsonl",
+    "sha256": "2d7c602fc87757a532b8f3383a18a7d036065c92870175993164900a6e75352f",
+    "bytes": 4173306,
+    "physical_lines": 20088,
+    "accepted": 20088,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-26/telemetry.jsonl",
+    "sha256": "57ad2902e89d89c3c50f14a2548ef653057d61fddb31628481947b0326023e48",
+    "bytes": 4099634,
+    "physical_lines": 19733,
+    "accepted": 19733,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-27/telemetry.jsonl",
+    "sha256": "42d358c1c5c4c3788150835e41e9d328947da1f24d92f38f8182523f6d9da2da",
+    "bytes": 5040334,
+    "physical_lines": 24261,
+    "accepted": 24261,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-28/telemetry.jsonl",
+    "sha256": "a89272889e64a23489860058e247c7b5fba36f0dbf4fd4becd9281c57fc4bdce",
+    "bytes": 4095059,
+    "physical_lines": 19711,
+    "accepted": 19711,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-29/telemetry.jsonl",
+    "sha256": "3955c56cda9063a4e4da8641c3f5ed542d78378a1947c39bbd9aed07d262e033",
+    "bytes": 5675040,
+    "physical_lines": 27316,
+    "accepted": 27316,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-30/telemetry.jsonl",
+    "sha256": "239c44423297474966c46faf22120b901ddebfa766c2f56a77004697bb1ad33c",
+    "bytes": 6441678,
+    "physical_lines": 31006,
+    "accepted": 31006,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-10-31/telemetry.jsonl",
+    "sha256": "af40b33b1081410a0138624f156a87132eba1afdf2baf2760bce93c885842568",
+    "bytes": 5774366,
+    "physical_lines": 27795,
+    "accepted": 27795,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-01/telemetry.jsonl",
+    "sha256": "ff1bfa84f481ff5fd3befe50c3c0a97e01c0f7c0309f5d46db2001bd2ce97532",
+    "bytes": 4506960,
+    "physical_lines": 21694,
+    "accepted": 21694,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-02/telemetry.jsonl",
+    "sha256": "40b958c61e51318ea3a4173bb0073315912dca7273347be6312f66bf2beb73f7",
+    "bytes": 4332143,
+    "physical_lines": 20853,
+    "accepted": 20853,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-03/telemetry.jsonl",
+    "sha256": "23c852c66c3215d5e1de2c5915d6fea3dbfc6ecb64fe11e5eb0b0bc816618358",
+    "bytes": 3335024,
+    "physical_lines": 16054,
+    "accepted": 16054,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-04/telemetry.jsonl",
+    "sha256": "70689e5a3d0df382c1fd190f8f12442ac73963cca317e10034f00a36ae8a732c",
+    "bytes": 3193149,
+    "physical_lines": 15370,
+    "accepted": 15370,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-05/telemetry.jsonl",
+    "sha256": "0aec66358e831fb35c60f918cfcc1c1cb74abb13263743bee415f0cee97f7a08",
+    "bytes": 4227505,
+    "physical_lines": 20349,
+    "accepted": 20349,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-06/telemetry.jsonl",
+    "sha256": "25ffa770b1f431fed25ec4b144b43fa047e1bf496692b62338124b1e4f91394a",
+    "bytes": 4321922,
+    "physical_lines": 20803,
+    "accepted": 20803,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-08/telemetry.jsonl",
+    "sha256": "451b1eb41f7bb9ec31fbdf51e584b8746ccfd39545a266641d1d8048236895c6",
+    "bytes": 4217965,
+    "physical_lines": 20303,
+    "accepted": 20303,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-09/telemetry.jsonl",
+    "sha256": "887dd710da1bc34d6c090c95f230c6197d589027f988ee658261837743a223eb",
+    "bytes": 4494923,
+    "physical_lines": 21636,
+    "accepted": 21636,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-10/telemetry.jsonl",
+    "sha256": "3d91808cb5f9f5529f0fbad4b28e823de8d100f35232b103bb0c2fb076bcff70",
+    "bytes": 3557070,
+    "physical_lines": 17122,
+    "accepted": 17122,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-11/telemetry.jsonl",
+    "sha256": "1457a33c60c8e91f86904a6cd36729b369f1021a5fe3a4087e1c3332bac17147",
+    "bytes": 3178329,
+    "physical_lines": 15299,
+    "accepted": 15299,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-12/telemetry.jsonl",
+    "sha256": "0444236bff0000d46598f980c658826cf525791b0217b6d73656cb48561bd546",
+    "bytes": 4169350,
+    "physical_lines": 20069,
+    "accepted": 20069,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-13/telemetry.jsonl",
+    "sha256": "36dce7e879fc71cb109824dce12b3eedfa23dad50e3a7fde7b8744b360ca4409",
+    "bytes": 5793167,
+    "physical_lines": 27885,
+    "accepted": 27885,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-14/telemetry.jsonl",
+    "sha256": "6383c399efad91041ed573a568afe3a4c4fb81254dd357c4ecbf9b11dd941f90",
+    "bytes": 6597520,
+    "physical_lines": 31757,
+    "accepted": 31757,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-15/telemetry.jsonl",
+    "sha256": "90fa14588a13241223bc0a721e30df5747d83a74d9e18dab629fb4fc10a2db15",
+    "bytes": 6412863,
+    "physical_lines": 30868,
+    "accepted": 30868,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-16/telemetry.jsonl",
+    "sha256": "10e9158eb39e64698d9c7f003fcc2009c601dfeee71d9ab2fee1965e19d5aa39",
+    "bytes": 5961851,
+    "physical_lines": 28697,
+    "accepted": 28697,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-17/telemetry.jsonl",
+    "sha256": "ea6058128a78ac58ddeeee295e1e104e84767317c849f23573e9963aa4d1b489",
+    "bytes": 4965108,
+    "physical_lines": 23899,
+    "accepted": 23899,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-18/telemetry.jsonl",
+    "sha256": "e02f1ab666027c83b2d7ce56c5e3e625ae13fc598bfbb3e6b4e13b615996b729",
+    "bytes": 3056167,
+    "physical_lines": 14711,
+    "accepted": 14711,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-20/telemetry.jsonl",
+    "sha256": "f808469a0a0b624b3deeeb8ab24627e81c976e9019fc283783c464b635e7b4e2",
+    "bytes": 6294778,
+    "physical_lines": 30299,
+    "accepted": 30299,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-21/telemetry.jsonl",
+    "sha256": "c7a49ed68ab501e2acafe0f4133fd96a77cea3b0c32ed22c359cf50923277b79",
+    "bytes": 5860934,
+    "physical_lines": 28211,
+    "accepted": 28211,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-22/telemetry.jsonl",
+    "sha256": "c87f4fd198164e2a05cad64c2d59ab25f80a8854a5d121ed205da96764660358",
+    "bytes": 5884398,
+    "physical_lines": 28324,
+    "accepted": 28324,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-23/telemetry.jsonl",
+    "sha256": "ab4ce85dd5be75a001b4345af494455c5557a3465b30217ff1bdcb092f0297d0",
+    "bytes": 6373122,
+    "physical_lines": 30677,
+    "accepted": 30677,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-24/telemetry.jsonl",
+    "sha256": "80e7248dac910480d3770b8ba53a82043469ce36d15e92648292c93650995712",
+    "bytes": 3232226,
+    "physical_lines": 15558,
+    "accepted": 15558,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-25/telemetry.jsonl",
+    "sha256": "27ac22fb3681225b9d613122c4013bf78361c7bca543d49ca45e861ce652db6e",
+    "bytes": 3093333,
+    "physical_lines": 14889,
+    "accepted": 14889,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-26/telemetry.jsonl",
+    "sha256": "53eee4439fc1fa93da508ad423f5fc826e75051c7f75a3562028d506712d8a68",
+    "bytes": 3833681,
+    "physical_lines": 18453,
+    "accepted": 18453,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-27/telemetry.jsonl",
+    "sha256": "20f36e2b15cf0d8977bbff70dd9c7faf9064cb71e2153bcd5d773316dc2e328a",
+    "bytes": 3885748,
+    "physical_lines": 18704,
+    "accepted": 18704,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-28/telemetry.jsonl",
+    "sha256": "2d95f7cb2c42652c361b56eb128169741256a756f774e44d8f40353d1c430256",
+    "bytes": 4085008,
+    "physical_lines": 19663,
+    "accepted": 19663,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-29/telemetry.jsonl",
+    "sha256": "ce85279913fb8d527ab18f8041ab66cf403084bc7885d8bed18b09a9e0ee5e35",
+    "bytes": 4242633,
+    "physical_lines": 20422,
+    "accepted": 20422,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-11-30/telemetry.jsonl",
+    "sha256": "459124b1e643b1a3ee9f1a27111ef7be0ef508b530b9038bc469920d7d90756c",
+    "bytes": 4665646,
+    "physical_lines": 22458,
+    "accepted": 22458,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-01/telemetry.jsonl",
+    "sha256": "28dcf2025d0ead81e29732ac2587d5640a36dc3ede4dc8ed423c4be345eaa6d4",
+    "bytes": 3352967,
+    "physical_lines": 16139,
+    "accepted": 16139,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-02/telemetry.jsonl",
+    "sha256": "0bd00eeb3abe878072fb5829854514cefb5a6e86c1411745a4a13311cd1701f9",
+    "bytes": 2856971,
+    "physical_lines": 13752,
+    "accepted": 13752,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-03/telemetry.jsonl",
+    "sha256": "623b08c9a46e4a626ae587e6dab0e3802019549276beb07c92915968a6d5a0d0",
+    "bytes": 4030542,
+    "physical_lines": 19401,
+    "accepted": 19401,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-04/telemetry.jsonl",
+    "sha256": "cf32bba1e96f018467daf39ee0d543c59921f21a094234e0f50e38cfe38c7496",
+    "bytes": 4132281,
+    "physical_lines": 19891,
+    "accepted": 19891,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-05/telemetry.jsonl",
+    "sha256": "4c4cd812692bf19f1c4402fded54f6ce1d4f0235450f4fada14a2746ded2da07",
+    "bytes": 4245945,
+    "physical_lines": 20437,
+    "accepted": 20437,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-06/telemetry.jsonl",
+    "sha256": "3753c5199ec47557c0df41b3135e58d4f1cea5ef7e8b8cb518551d668db76f17",
+    "bytes": 2012558,
+    "physical_lines": 9434,
+    "accepted": 9434,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-07/telemetry.jsonl",
+    "sha256": "e1c6d8c90062b34dd9e343b6b5cab32451955e426f940dfd23bafcdb8454b376",
+    "bytes": 4655989,
+    "physical_lines": 22411,
+    "accepted": 22411,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-08/telemetry.jsonl",
+    "sha256": "6276edc1d21edc787c8f0a6f33e56cdbd94446b3c7721b9e542af2a58b96663e",
+    "bytes": 3439913,
+    "physical_lines": 16558,
+    "accepted": 16558,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-09/telemetry.jsonl",
+    "sha256": "1ffed4dfe11919347c903b53c88e64e7b41a27a3138e8c9e2a160c1c8f936369",
+    "bytes": 3173075,
+    "physical_lines": 15273,
+    "accepted": 15273,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-10/telemetry.jsonl",
+    "sha256": "56445a799bf6750bfb13a1322441873f82c56dbf09b058420f0bb7acd888b6ab",
+    "bytes": 4026370,
+    "physical_lines": 19381,
+    "accepted": 19381,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-12/telemetry.jsonl",
+    "sha256": "d61797f842aaf7e3d6046052c0540199bcea4841870adb0dd81a553dc2c3a655",
+    "bytes": 4436387,
+    "physical_lines": 21354,
+    "accepted": 21354,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-13/telemetry.jsonl",
+    "sha256": "70c85993b3980fe471d501caad8f33f3e11098ff430a465b921decb9a6c9661f",
+    "bytes": 4254989,
+    "physical_lines": 20481,
+    "accepted": 20481,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-14/telemetry.jsonl",
+    "sha256": "cdf50a2c60e40a4b0849dbc9707c6ff90e69a5786681738f3dd20bb2efa557f2",
+    "bytes": 4743247,
+    "physical_lines": 22832,
+    "accepted": 22832,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-15/telemetry.jsonl",
+    "sha256": "aabcd1743b7ed850d3802fa5d3960c1ce7c53cd2b3b9b1109a07157807b82fb6",
+    "bytes": 3500958,
+    "physical_lines": 16852,
+    "accepted": 16852,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-16/telemetry.jsonl",
+    "sha256": "070fa4633acdec812641cc8e3107b2353b115972108b15c4e25ffb7bfe5003b3",
+    "bytes": 3209320,
+    "physical_lines": 15448,
+    "accepted": 15448,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-17/telemetry.jsonl",
+    "sha256": "e6c8fc876530ab2803849d457926e1fe3f19ed935008349c161ea34d80bf99b4",
+    "bytes": 4074889,
+    "physical_lines": 19614,
+    "accepted": 19614,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-18/telemetry.jsonl",
+    "sha256": "78da8e4d648bcb9e303e4576bd3cd3a0cc3cdf38c6ad2d7c31be435d86a24264",
+    "bytes": 3907920,
+    "physical_lines": 18811,
+    "accepted": 18811,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-19/telemetry.jsonl",
+    "sha256": "b6e22347d4ccfe3cd35601331bfa681655ff82295e1c19a6db67d7507b4354f5",
+    "bytes": 4396323,
+    "physical_lines": 21161,
+    "accepted": 21161,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-20/telemetry.jsonl",
+    "sha256": "f1b7c4eecc553e908421c49bbc8a7863c52268cb4c82faa75a9e5bbdd8b172ba",
+    "bytes": 4424919,
+    "physical_lines": 21299,
+    "accepted": 21299,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-21/telemetry.jsonl",
+    "sha256": "e975a7e15cb5b834d0a357a566fba0c69127d1ba3f194261773cc97b83018b4c",
+    "bytes": 4464420,
+    "physical_lines": 21489,
+    "accepted": 21489,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-22/telemetry.jsonl",
+    "sha256": "fba5fcca12e824a54b9f093eaa39179d81d2c6438df19a5af2e388294478387d",
+    "bytes": 3325849,
+    "physical_lines": 16009,
+    "accepted": 16009,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-23/telemetry.jsonl",
+    "sha256": "855f0c170d567643621bc60ec53fb6bc1e7ae0487d326258c59fdd2c1b91886f",
+    "bytes": 3070467,
+    "physical_lines": 14779,
+    "accepted": 14779,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-24/telemetry.jsonl",
+    "sha256": "7d9d9aa1ebb8d403e9f5ada618e0c281a15148a97042c2b808f318df5cbc95cf",
+    "bytes": 4312745,
+    "physical_lines": 20759,
+    "accepted": 20759,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-25/telemetry.jsonl",
+    "sha256": "8f9131a70852ebe9ba225fc0b315244a590fca30a604c83f01ac34b354c960eb",
+    "bytes": 4248094,
+    "physical_lines": 20448,
+    "accepted": 20448,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-26/telemetry.jsonl",
+    "sha256": "f080915cc73d5e75256c988e24aa2f4d9235e4e388c96e03b7707994a0e18b8c",
+    "bytes": 4429529,
+    "physical_lines": 21321,
+    "accepted": 21321,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-27/telemetry.jsonl",
+    "sha256": "13eaa8ac15292ac1f2f67ba75500fbc80aba025425b7cf539c197ab2dc5b9f4b",
+    "bytes": 4321799,
+    "physical_lines": 20802,
+    "accepted": 20802,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-28/telemetry.jsonl",
+    "sha256": "c04fb65d258936115096aafb1e6b1f1e0572d601e3013d07bf288b79cb2204aa",
+    "bytes": 4300398,
+    "physical_lines": 20700,
+    "accepted": 20700,
+    "rejected": 0
+  },
+  {
+    "path": "raw/telemetry/dt=2025-12-29/telemetry.jsonl",
+    "sha256": "25ef407a6b4f76607a2bff9b419ab0d351e3b4b8aafb1f2226616e59ba1fcf23",
+    "bytes": 3520231,
+    "physical_lines": 16944,
+    "accepted": 16944,
+    "rejected": 0
+  },
+  {
+    "path": "reference/passport.json",
+    "sha256": "c8d63a4c6880d87fd2ee39fe7d3789c8fa08b6e89bfb118a7a54566be18d70b8",
+    "bytes": 980
+  },
+  {
+    "path": "facts.py",
+    "sha256": "0b5289b0c4a889cb6db62333c73fbff901c0c653193b0dceec7182bc031fdfa3",
+    "bytes": 14296
+  },
+  {
+    "path": "README.md",
+    "sha256": "bf10c353dde4574fe8a93ce9c15094c8341aa7a6320d7310bdbb4c5d1cf635e1",
+    "bytes": 11796
+  }
+]

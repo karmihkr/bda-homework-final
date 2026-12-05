@@ -395,3 +395,65 @@ joblib/UBJ и SHAP, финальный — отдельные joblib/UBJ, evalua
 Все изменения подготовлены **локально, без staging, commit и push**.
 Автор лично проверяет и публикует проект по [пошаговой инструкции](docs/manual_publish.md).
 Единственная ссылка для сдачи: **https://github.com/karmihkr/bda-homework-final**.
+
+
+## Проверка гипотез улучшения модели — 05.12.2026
+
+[Подробный отчёт](docs/model_improvement_report.md) содержит воспроизведённый baseline, 10 новых конфигураций, 50 past-only признаков, отдельные горизонты WARN/ERROR, операционные бюджеты и ограничения временного holdout. Новые признаки не помогли; выбранный по validation кандидат LR не даёт убедительного преимущества над уже имевшейся LR и увеличивает ложные тревоги относительно tuned XGBoost. Основной pipeline и DVC Parquet сохранены.
+
+Протокол/параметры/результаты: [docs/model_improvement/](docs/model_improvement/). Новые модели и реальные validation/test-score: [artifacts/model_improvement_v1/](artifacts/model_improvement_v1/). Результаты не следует называть оценкой на новом независимом test: после старого периода доступны только шесть будущих суток.
+
+```bash
+.venv/bin/python -m final_bda.model_improvement --run-id model_improvement_v1_repeat
+.venv/bin/python scripts/check_model_improvement.py
+.venv/bin/python scripts/check_model_reproduction.py --run-id model_reproduction_20261205
+.venv/bin/python -m pytest -q
+```
+
+Повторный run-id создаёт отдельные результаты. В `model_reproduction_20261205` повторно обучены все 10 конфигураций: validation-метрики и реальные score совпали точно (max difference 0.0). Это проверка воспроизводимости, а не новый независимый test. Нужны исходные JSONL и исходный DVC Parquet. Основной pipeline запускается прежними командами; новая модель в него не внедрялась. Дополнительный dvc push не требуется: исходные данные и .dvc metadata не изменялись. Облачная публикация не выполнялась.
+
+Презентация сохраняет шесть слайдов; повторяющаяся авторская подпись удалена, имя и группа показаны только на титуле. Слайд 4 сравнивает исходный XGBoost и нового кандидата с фактическими ограничениями. Генератор по умолчанию создаёт PPTX и PDF общего макета; --export-powerpoint требует работающей автоматизации Office. В текущей проверке она отказала также на подлинном шаблоне, поэтому итоговый PDF сформирован ReportLab, а нативный экспорт отмечен BLOCKED.
+
+
+## Дополнительный эксперимент: синтетическая телеметрия v2
+
+Version B — отдельный имитационный сценарий деградации и стохастических инцидентов. Цель: onset симулированного инцидента за следующие7 суток. Исходный WARN/ERROR benchmark и его почти случайные результаты сохранены; AUC v2 не является улучшением на прежних данных.
+
+Выбранные только по validation модели, seed71201/71202/71203: test ROC-AUC0.764618/0.734514/0.780178, AP0.197286/0.203283/0.223457. Все3 выбора и пороги сохранены до раскрытия test. Повторные32 label-shuffle контроля на seed дают средние AUC0.480141/0.482262/0.500055. Это диагностика внутри симуляции, не доказательство production-применимости. Полный поиск не повторялся.
+
+[Исследование](docs/telemetry_v2/final_report.md), [отрицательные контроли](docs/telemetry_v2/negative_control_report.md), [валидация](docs/telemetry_v2/validation.md), [конфигурация](experiments/telemetry_v2/config.json).
+
+Канонический набор: `data/telemetry_v2/canonical/`, около69.53MB: telemetry, incidents и features для трёх seed плюс конфигурация и SHA-256 manifest. Отдельный DVC target: `data/telemetry_v2/canonical.dvc`. Исходный `data/features.parquet.dvc` не изменялся. Кэш проверен изолированным восстановлением; новая облачная загрузка ожидает автора.
+
+```bash
+# Автор: загрузка новой версии в существующий remote (агент push НЕ выполнял)
+dvc push data/telemetry_v2/canonical.dvc
+# После авторского push: восстановление на другой машине
+dvc pull data/telemetry_v2/canonical.dvc
+```
+
+Сохранённые модели и прогнозы находятся в `artifacts/telemetry_v2/`. До авторского push новый pull из Google Drive не гарантирован. OAuth-секреты в репозиторий не добавлялись.
+
+Обычный `docker compose up --build` сохраняет исходные db/pipeline/bi. Для optional v2:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.v2.yml --profile v2 up --build -d
+# Повтор только inference v2 без переобучения:
+docker compose -f docker-compose.yml -f docker-compose.v2.yml --profile v2 run --rm --no-deps v2
+```
+
+Откройте http://localhost:8501 и выберите запуск `telemetry_v2` в списке «Запуск». Внутри показаны версия, seed, отдельная цель, AUC/AP, prevalence, операционные метрики, распределение всех test-score и сравнение трёх seed. Выбор `demo`/`full` возвращает исходный benchmark. Для другого порта задайте `BI_PORT=8502` перед Compose-командой. Результаты пишутся под отдельными run_id, повтор не создаёт дублей; схема исходной БД не меняется.
+
+Локальные проверки и отдельное воспроизведение данных:
+
+```bash
+python -m final_bda.pipeline_v2 --url sqlite:///outputs/v2_local.db
+python -m experiments.telemetry_v2.demo --seed 71201
+python -m pytest -q
+# Выберите НЕСУЩЕСТВУЮЩИЙ каталог; команда не обучает модели:
+python -m experiments.telemetry_v2.reproduce_data --seed 71201 --output /tmp/telemetry-v2-reproduction-71201
+```
+
+`reproduce_data` генерирует тот же seed и сверяет значения/dtypes с canonical при его наличии. `run.py` содержит первоначальный поиск и защищает завершённые results.json от перезаписи; повторный поиск для demo не нужен. Исторический `verify.py` проверяет первоначальный локальный outputs и дополнительно делает старые null-рефиты; текущий inference использует canonical и не требует outputs. Интеграционные тесты заново строят features из canonical telemetry/incidents.
+
+Ограничения: симулятор не откалиброван по реальной сети; три seed и8 test-cutoff ограничивают внешнюю устойчивость. Row-shuffle контроль при зависимых узлах/датах не является строгим независимым permutation-тестом. Межплатформенные различия вероятностей отслеживаются: float64 atol1e-12, float32 дополнительно rtol4eps; все AUC/AP и операционные метрики должны совпадать точно. Реального production deployment нет.

@@ -1,0 +1,27 @@
+{
+  "source": "https://docs.google.com/presentation/d/1afuf6hBYEFwksGdNiOcDVUURp9OvRJrA/edit",
+  "filename": "РТК_ИТ_ШАБЛОН_ПРЕЗЕНТАЦИЙ.pptx",
+  "sha256": "63859fe591a72504ea9b8669311f1077e1aeb8c5601a06e1c56a609527764398",
+  "assets": {
+    "rtk_cover.png": "slide 1, shape 3",
+    "rtk_logo_white.png": "slide 1, shape 13",
+    "rtk_mark.png": "slide 2, shape 28"
+  },
+  "style": {
+    "font": "Arial",
+    "text": "25222C",
+    "purple": "7900FF",
+    "orange": "FF4F12",
+    "body": "6D6875"
+  },
+  "layout_use": "Адаптированы заголовки, поля, колонтитулы и палитра просмотренного подлинного шаблона; содержательные схемы перестроены под проект. Обложка и логотипы извлечены без изменения.",
+  "examined_slides": [
+    1,
+    4,
+    5,
+    9,
+    10,
+    12
+  ],
+  "domestic_bi_reference": "https://yandex.cloud/ru/docs/datalens/operations/connection/create-postgresql"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "repeat_run_id": "model_reproduction_20261205",
+  "validation_candidates_retrained": 10,
+  "exact_prediction_max_differences": {
+    "baseline_predictions.parquet": 0.0,
+    "validation_predictions.parquet": 0.0,
+    "test_predictions.parquet": 0.0
+  },
+  "feature_schema_and_enhanced_data_hash": "PASS",
+  "baseline_selected_secondary_and_operational_metrics": "PASS",
+  "meaning": "Fixed-protocol reproducibility check; no new model search or independent holdout claim."
+}

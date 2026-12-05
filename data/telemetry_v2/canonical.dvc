@@ -1,0 +1,6 @@
+outs:
+- md5: 0767f8169ea51700fa03864249f48656.dir
+  size: 69529370
+  nfiles: 11
+  hash: md5
+  path: canonical

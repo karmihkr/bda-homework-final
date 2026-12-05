@@ -1,0 +1,106 @@
+{
+  "fold": {
+    "id": 5,
+    "train_cutoffs": [
+      "2025-10-08 00:00:00+00:00",
+      "2025-10-15 00:00:00+00:00",
+      "2025-10-22 00:00:00+00:00",
+      "2025-10-29 00:00:00+00:00",
+      "2025-11-05 00:00:00+00:00",
+      "2025-11-12 00:00:00+00:00"
+    ],
+    "validation_cutoff": "2025-11-26 00:00:00+00:00",
+    "outer_cutoff": "2025-12-10 00:00:00+00:00"
+  },
+  "winner": {
+    "fold": 5,
+    "candidate": "hgb_original",
+    "group": "original",
+    "fit_seconds": 0.7479532500001369,
+    "validation": {
+      "threshold": 0.5,
+      "n": 44121,
+      "positives": 1001,
+      "TP": 494,
+      "TN": 22610,
+      "FP": 20510,
+      "FN": 507,
+      "precision": 0.023519329651494954,
+      "total_alerts": 21004,
+      "false_alerts": 20510,
+      "recall": 0.4935064935064935,
+      "f1": 0.04489888661667803,
+      "accuracy": 0.5236508692006074,
+      "roc_auc": 0.5074665709985747,
+      "average_precision": 0.023070621499175777,
+      "alerts_per_1000": 476.0544865256907,
+      "false_alerts_per_1000": 464.8580041250198,
+      "prevalence": 0.02268760907504363,
+      "confusion_matrix": [
+        [
+          22610,
+          20510
+        ],
+        [
+          507,
+          494
+        ]
+      ]
+    },
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "histgradientboostingclassifier",
+          "HistGradientBoostingClassifier(class_weight='balanced', early_stopping=False,\n                               l2_regularization=10, learning_rate=0.05,\n                               max_depth=3, max_iter=80, min_samples_leaf=100,\n                               random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "histgradientboostingclassifier": "HistGradientBoostingClassifier(class_weight='balanced', early_stopping=False,\n                               l2_regularization=10, learning_rate=0.05,\n                               max_depth=3, max_iter=80, min_samples_leaf=100,\n                               random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "histgradientboostingclassifier__categorical_features": "from_dtype",
+      "histgradientboostingclassifier__class_weight": "balanced",
+      "histgradientboostingclassifier__early_stopping": false,
+      "histgradientboostingclassifier__interaction_cst": null,
+      "histgradientboostingclassifier__l2_regularization": 10,
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__loss": "log_loss",
+      "histgradientboostingclassifier__max_bins": 255,
+      "histgradientboostingclassifier__max_depth": 3,
+      "histgradientboostingclassifier__max_features": 1.0,
+      "histgradientboostingclassifier__max_iter": 80,
+      "histgradientboostingclassifier__max_leaf_nodes": 31,
+      "histgradientboostingclassifier__min_samples_leaf": 100,
+      "histgradientboostingclassifier__monotonic_cst": null,
+      "histgradientboostingclassifier__n_iter_no_change": 10,
+      "histgradientboostingclassifier__random_state": 42,
+      "histgradientboostingclassifier__scoring": "loss",
+      "histgradientboostingclassifier__tol": 1e-07,
+      "histgradientboostingclassifier__validation_fraction": 0.1,
+      "histgradientboostingclassifier__verbose": 0,
+      "histgradientboostingclassifier__warm_start": false
+    }
+  },
+  "thresholds": {
+    "10": 0.5355696201840171,
+    "20": 0.5286632325181048,
+    "50": 0.520971158144097
+  },
+  "protocol_sha256": "9f235d8942061bd05505022aad353082cb6efb917530b7b64c408c4f0f12dd9c",
+  "selection_splits": [
+    "train",
+    "inner_validation"
+  ],
+  "outer_used": false
+}

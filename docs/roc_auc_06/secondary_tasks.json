@@ -1,0 +1,2828 @@
+[
+  {
+    "fold": 1,
+    "severity": "combined",
+    "horizon": 1,
+    "positives": {
+      "train": 300,
+      "validation": 218,
+      "outer": 155
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.6212096536207916,
+      "n": 43114,
+      "positives": 218,
+      "TP": 4,
+      "TN": 42091,
+      "FP": 805,
+      "FN": 214,
+      "precision": 0.004944375772558714,
+      "total_alerts": 809,
+      "false_alerts": 805,
+      "recall": 0.01834862385321101,
+      "f1": 0.007789678675754625,
+      "accuracy": 0.9763649858514636,
+      "roc_auc": 0.4713971106563688,
+      "average_precision": 0.0046743507603591375,
+      "alerts_per_1000": 18.764206522243356,
+      "false_alerts_per_1000": 18.671429234123487,
+      "prevalence": 0.00505636220253282,
+      "confusion_matrix": [
+        [
+          42091,
+          805
+        ],
+        [
+          214,
+          4
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.6212096536207916,
+      "n": 42825,
+      "positives": 155,
+      "TP": 2,
+      "TN": 41938,
+      "FP": 732,
+      "FN": 153,
+      "precision": 0.0027247956403269754,
+      "total_alerts": 734,
+      "false_alerts": 732,
+      "recall": 0.012903225806451613,
+      "f1": 0.0044994375703037125,
+      "accuracy": 0.9793345008756568,
+      "roc_auc": 0.4873955411749586,
+      "average_precision": 0.003430105404235476,
+      "alerts_per_1000": 17.139521307647403,
+      "false_alerts_per_1000": 17.092819614711033,
+      "prevalence": 0.003619381202568593,
+      "confusion_matrix": [
+        [
+          41938,
+          732
+        ],
+        [
+          153,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 1,
+    "severity": "combined",
+    "horizon": 3,
+    "positives": {
+      "train": 927,
+      "validation": 671,
+      "outer": 615
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5512278684992665,
+      "n": 43114,
+      "positives": 671,
+      "TP": 23,
+      "TN": 41620,
+      "FP": 823,
+      "FN": 648,
+      "precision": 0.027186761229314422,
+      "total_alerts": 846,
+      "false_alerts": 823,
+      "recall": 0.03427719821162444,
+      "f1": 0.03032300593276203,
+      "accuracy": 0.9658811522939185,
+      "roc_auc": 0.4928195974803131,
+      "average_precision": 0.016006881817371085,
+      "alerts_per_1000": 19.622396437352137,
+      "false_alerts_per_1000": 19.088927030662894,
+      "prevalence": 0.0155633900821079,
+      "confusion_matrix": [
+        [
+          41620,
+          823
+        ],
+        [
+          648,
+          23
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5512278684992665,
+      "n": 42825,
+      "positives": 615,
+      "TP": 11,
+      "TN": 41558,
+      "FP": 652,
+      "FN": 604,
+      "precision": 0.016591251885369532,
+      "total_alerts": 663,
+      "false_alerts": 652,
+      "recall": 0.01788617886178862,
+      "f1": 0.017214397496087636,
+      "accuracy": 0.9706713368359603,
+      "roc_auc": 0.5066902421689462,
+      "average_precision": 0.014650991400501308,
+      "alerts_per_1000": 15.481611208406305,
+      "false_alerts_per_1000": 15.224751897256276,
+      "prevalence": 0.01436077057793345,
+      "confusion_matrix": [
+        [
+          41558,
+          652
+        ],
+        [
+          604,
+          11
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 1,
+    "severity": "combined",
+    "horizon": 7,
+    "positives": {
+      "train": 2094,
+      "validation": 1249,
+      "outer": 1416
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5326886523019169,
+      "n": 43114,
+      "positives": 1249,
+      "TP": 27,
+      "TN": 41035,
+      "FP": 830,
+      "FN": 1222,
+      "precision": 0.03150525087514586,
+      "total_alerts": 857,
+      "false_alerts": 830,
+      "recall": 0.021617293835068056,
+      "f1": 0.02564102564102564,
+      "accuracy": 0.9524052511945076,
+      "roc_auc": 0.500349640754046,
+      "average_precision": 0.029247691615050316,
+      "alerts_per_1000": 19.877533979681772,
+      "false_alerts_per_1000": 19.251287284872664,
+      "prevalence": 0.028969708215428863,
+      "confusion_matrix": [
+        [
+          41035,
+          830
+        ],
+        [
+          1222,
+          27
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5326886523019169,
+      "n": 42825,
+      "positives": 1416,
+      "TP": 34,
+      "TN": 40543,
+      "FP": 866,
+      "FN": 1382,
+      "precision": 0.03777777777777778,
+      "total_alerts": 900,
+      "false_alerts": 866,
+      "recall": 0.02401129943502825,
+      "f1": 0.02936096718480138,
+      "accuracy": 0.9475072971395213,
+      "roc_auc": 0.5179652837554215,
+      "average_precision": 0.03518839323414898,
+      "alerts_per_1000": 21.015761821366024,
+      "false_alerts_per_1000": 20.221833041447752,
+      "prevalence": 0.03306479859894921,
+      "confusion_matrix": [
+        [
+          40543,
+          866
+        ],
+        [
+          1382,
+          34
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 1,
+    "severity": "warn",
+    "horizon": 1,
+    "positives": {
+      "train": 300,
+      "validation": 218,
+      "outer": 155
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.6212096536207916,
+      "n": 43114,
+      "positives": 218,
+      "TP": 4,
+      "TN": 42091,
+      "FP": 805,
+      "FN": 214,
+      "precision": 0.004944375772558714,
+      "total_alerts": 809,
+      "false_alerts": 805,
+      "recall": 0.01834862385321101,
+      "f1": 0.007789678675754625,
+      "accuracy": 0.9763649858514636,
+      "roc_auc": 0.4713971106563688,
+      "average_precision": 0.0046743507603591375,
+      "alerts_per_1000": 18.764206522243356,
+      "false_alerts_per_1000": 18.671429234123487,
+      "prevalence": 0.00505636220253282,
+      "confusion_matrix": [
+        [
+          42091,
+          805
+        ],
+        [
+          214,
+          4
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.6212096536207916,
+      "n": 42825,
+      "positives": 155,
+      "TP": 2,
+      "TN": 41938,
+      "FP": 732,
+      "FN": 153,
+      "precision": 0.0027247956403269754,
+      "total_alerts": 734,
+      "false_alerts": 732,
+      "recall": 0.012903225806451613,
+      "f1": 0.0044994375703037125,
+      "accuracy": 0.9793345008756568,
+      "roc_auc": 0.4873955411749586,
+      "average_precision": 0.003430105404235476,
+      "alerts_per_1000": 17.139521307647403,
+      "false_alerts_per_1000": 17.092819614711033,
+      "prevalence": 0.003619381202568593,
+      "confusion_matrix": [
+        [
+          41938,
+          732
+        ],
+        [
+          153,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 1,
+    "severity": "warn",
+    "horizon": 3,
+    "positives": {
+      "train": 927,
+      "validation": 671,
+      "outer": 615
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5512278684992665,
+      "n": 43114,
+      "positives": 671,
+      "TP": 23,
+      "TN": 41620,
+      "FP": 823,
+      "FN": 648,
+      "precision": 0.027186761229314422,
+      "total_alerts": 846,
+      "false_alerts": 823,
+      "recall": 0.03427719821162444,
+      "f1": 0.03032300593276203,
+      "accuracy": 0.9658811522939185,
+      "roc_auc": 0.4928195974803131,
+      "average_precision": 0.016006881817371085,
+      "alerts_per_1000": 19.622396437352137,
+      "false_alerts_per_1000": 19.088927030662894,
+      "prevalence": 0.0155633900821079,
+      "confusion_matrix": [
+        [
+          41620,
+          823
+        ],
+        [
+          648,
+          23
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5512278684992665,
+      "n": 42825,
+      "positives": 615,
+      "TP": 11,
+      "TN": 41558,
+      "FP": 652,
+      "FN": 604,
+      "precision": 0.016591251885369532,
+      "total_alerts": 663,
+      "false_alerts": 652,
+      "recall": 0.01788617886178862,
+      "f1": 0.017214397496087636,
+      "accuracy": 0.9706713368359603,
+      "roc_auc": 0.5066902421689462,
+      "average_precision": 0.014650991400501308,
+      "alerts_per_1000": 15.481611208406305,
+      "false_alerts_per_1000": 15.224751897256276,
+      "prevalence": 0.01436077057793345,
+      "confusion_matrix": [
+        [
+          41558,
+          652
+        ],
+        [
+          604,
+          11
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 1,
+    "severity": "warn",
+    "horizon": 7,
+    "positives": {
+      "train": 2094,
+      "validation": 1249,
+      "outer": 1416
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5326886523019169,
+      "n": 43114,
+      "positives": 1249,
+      "TP": 27,
+      "TN": 41035,
+      "FP": 830,
+      "FN": 1222,
+      "precision": 0.03150525087514586,
+      "total_alerts": 857,
+      "false_alerts": 830,
+      "recall": 0.021617293835068056,
+      "f1": 0.02564102564102564,
+      "accuracy": 0.9524052511945076,
+      "roc_auc": 0.500349640754046,
+      "average_precision": 0.029247691615050316,
+      "alerts_per_1000": 19.877533979681772,
+      "false_alerts_per_1000": 19.251287284872664,
+      "prevalence": 0.028969708215428863,
+      "confusion_matrix": [
+        [
+          41035,
+          830
+        ],
+        [
+          1222,
+          27
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5326886523019169,
+      "n": 42825,
+      "positives": 1416,
+      "TP": 34,
+      "TN": 40543,
+      "FP": 866,
+      "FN": 1382,
+      "precision": 0.03777777777777778,
+      "total_alerts": 900,
+      "false_alerts": 866,
+      "recall": 0.02401129943502825,
+      "f1": 0.02936096718480138,
+      "accuracy": 0.9475072971395213,
+      "roc_auc": 0.5179652837554215,
+      "average_precision": 0.03518839323414898,
+      "alerts_per_1000": 21.015761821366024,
+      "false_alerts_per_1000": 20.221833041447752,
+      "prevalence": 0.03306479859894921,
+      "confusion_matrix": [
+        [
+          40543,
+          866
+        ],
+        [
+          1382,
+          34
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 1,
+    "severity": "error",
+    "horizon": 1,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 1,
+    "severity": "error",
+    "horizon": 3,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 1,
+    "severity": "error",
+    "horizon": 7,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 2,
+    "severity": "combined",
+    "horizon": 1,
+    "positives": {
+      "train": 462,
+      "validation": 164,
+      "outer": 222
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5799497724946575,
+      "n": 43755,
+      "positives": 164,
+      "TP": 2,
+      "TN": 42821,
+      "FP": 770,
+      "FN": 162,
+      "precision": 0.0025906735751295338,
+      "total_alerts": 772,
+      "false_alerts": 770,
+      "recall": 0.012195121951219513,
+      "f1": 0.004273504273504274,
+      "accuracy": 0.9786995771911782,
+      "roc_auc": 0.47950376867903477,
+      "average_precision": 0.003582324637619106,
+      "alerts_per_1000": 17.643697863101362,
+      "false_alerts_per_1000": 17.597988801279854,
+      "prevalence": 0.0037481430693635013,
+      "confusion_matrix": [
+        [
+          42821,
+          770
+        ],
+        [
+          162,
+          2
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5799497724946575,
+      "n": 44132,
+      "positives": 222,
+      "TP": 3,
+      "TN": 43212,
+      "FP": 698,
+      "FN": 219,
+      "precision": 0.0042796005706134095,
+      "total_alerts": 701,
+      "false_alerts": 698,
+      "recall": 0.013513513513513514,
+      "f1": 0.0065005417118093175,
+      "accuracy": 0.9792214266292033,
+      "roc_auc": 0.5240668361369796,
+      "average_precision": 0.005319493523735211,
+      "alerts_per_1000": 15.88416568476389,
+      "false_alerts_per_1000": 15.816187800235657,
+      "prevalence": 0.005030363455089277,
+      "confusion_matrix": [
+        [
+          43212,
+          698
+        ],
+        [
+          219,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 2,
+    "severity": "combined",
+    "horizon": 3,
+    "positives": {
+      "train": 1418,
+      "validation": 478,
+      "outer": 678
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5262972495796457,
+      "n": 43755,
+      "positives": 478,
+      "TP": 11,
+      "TN": 42513,
+      "FP": 764,
+      "FN": 467,
+      "precision": 0.014193548387096775,
+      "total_alerts": 775,
+      "false_alerts": 764,
+      "recall": 0.02301255230125523,
+      "f1": 0.017557861133280128,
+      "accuracy": 0.971866072448863,
+      "roc_auc": 0.4827363921988189,
+      "average_precision": 0.010623024763066723,
+      "alerts_per_1000": 17.712261455833616,
+      "false_alerts_per_1000": 17.460861615815336,
+      "prevalence": 0.010924465775339962,
+      "confusion_matrix": [
+        [
+          42513,
+          764
+        ],
+        [
+          467,
+          11
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5262972495796457,
+      "n": 44132,
+      "positives": 678,
+      "TP": 13,
+      "TN": 42514,
+      "FP": 940,
+      "FN": 665,
+      "precision": 0.013641133263378805,
+      "total_alerts": 953,
+      "false_alerts": 940,
+      "recall": 0.019174041297935103,
+      "f1": 0.01594114040465972,
+      "accuracy": 0.9636318317773951,
+      "roc_auc": 0.5036383030344502,
+      "average_precision": 0.015416875180821465,
+      "alerts_per_1000": 21.5943079851355,
+      "false_alerts_per_1000": 21.299737152179823,
+      "prevalence": 0.015363001903380767,
+      "confusion_matrix": [
+        [
+          42514,
+          940
+        ],
+        [
+          665,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 2,
+    "severity": "combined",
+    "horizon": 7,
+    "positives": {
+      "train": 3259,
+      "validation": 1086,
+      "outer": 1416
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.53316203953711,
+      "n": 43755,
+      "positives": 1086,
+      "TP": 20,
+      "TN": 41830,
+      "FP": 839,
+      "FN": 1066,
+      "precision": 0.023282887077997673,
+      "total_alerts": 859,
+      "false_alerts": 839,
+      "recall": 0.01841620626151013,
+      "f1": 0.02056555269922879,
+      "accuracy": 0.9564621186150154,
+      "roc_auc": 0.5022271960524258,
+      "average_precision": 0.02505998409763643,
+      "alerts_per_1000": 19.632042052336878,
+      "false_alerts_per_1000": 19.174951434121816,
+      "prevalence": 0.02482002056907782,
+      "confusion_matrix": [
+        [
+          41830,
+          839
+        ],
+        [
+          1066,
+          20
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.53316203953711,
+      "n": 44132,
+      "positives": 1416,
+      "TP": 28,
+      "TN": 42004,
+      "FP": 712,
+      "FN": 1388,
+      "precision": 0.03783783783783784,
+      "total_alerts": 740,
+      "false_alerts": 712,
+      "recall": 0.01977401129943503,
+      "f1": 0.025974025974025976,
+      "accuracy": 0.9524154808302365,
+      "roc_auc": 0.5066197459452338,
+      "average_precision": 0.033815186550102,
+      "alerts_per_1000": 16.767878183630927,
+      "false_alerts_per_1000": 16.13341792803408,
+      "prevalence": 0.03208556149732621,
+      "confusion_matrix": [
+        [
+          42004,
+          712
+        ],
+        [
+          1388,
+          28
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 2,
+    "severity": "warn",
+    "horizon": 1,
+    "positives": {
+      "train": 462,
+      "validation": 164,
+      "outer": 222
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5799497724946575,
+      "n": 43755,
+      "positives": 164,
+      "TP": 2,
+      "TN": 42821,
+      "FP": 770,
+      "FN": 162,
+      "precision": 0.0025906735751295338,
+      "total_alerts": 772,
+      "false_alerts": 770,
+      "recall": 0.012195121951219513,
+      "f1": 0.004273504273504274,
+      "accuracy": 0.9786995771911782,
+      "roc_auc": 0.47950376867903477,
+      "average_precision": 0.003582324637619106,
+      "alerts_per_1000": 17.643697863101362,
+      "false_alerts_per_1000": 17.597988801279854,
+      "prevalence": 0.0037481430693635013,
+      "confusion_matrix": [
+        [
+          42821,
+          770
+        ],
+        [
+          162,
+          2
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5799497724946575,
+      "n": 44132,
+      "positives": 222,
+      "TP": 3,
+      "TN": 43212,
+      "FP": 698,
+      "FN": 219,
+      "precision": 0.0042796005706134095,
+      "total_alerts": 701,
+      "false_alerts": 698,
+      "recall": 0.013513513513513514,
+      "f1": 0.0065005417118093175,
+      "accuracy": 0.9792214266292033,
+      "roc_auc": 0.5240668361369796,
+      "average_precision": 0.005319493523735211,
+      "alerts_per_1000": 15.88416568476389,
+      "false_alerts_per_1000": 15.816187800235657,
+      "prevalence": 0.005030363455089277,
+      "confusion_matrix": [
+        [
+          43212,
+          698
+        ],
+        [
+          219,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 2,
+    "severity": "warn",
+    "horizon": 3,
+    "positives": {
+      "train": 1418,
+      "validation": 478,
+      "outer": 678
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5262972495796457,
+      "n": 43755,
+      "positives": 478,
+      "TP": 11,
+      "TN": 42513,
+      "FP": 764,
+      "FN": 467,
+      "precision": 0.014193548387096775,
+      "total_alerts": 775,
+      "false_alerts": 764,
+      "recall": 0.02301255230125523,
+      "f1": 0.017557861133280128,
+      "accuracy": 0.971866072448863,
+      "roc_auc": 0.4827363921988189,
+      "average_precision": 0.010623024763066723,
+      "alerts_per_1000": 17.712261455833616,
+      "false_alerts_per_1000": 17.460861615815336,
+      "prevalence": 0.010924465775339962,
+      "confusion_matrix": [
+        [
+          42513,
+          764
+        ],
+        [
+          467,
+          11
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5262972495796457,
+      "n": 44132,
+      "positives": 678,
+      "TP": 13,
+      "TN": 42514,
+      "FP": 940,
+      "FN": 665,
+      "precision": 0.013641133263378805,
+      "total_alerts": 953,
+      "false_alerts": 940,
+      "recall": 0.019174041297935103,
+      "f1": 0.01594114040465972,
+      "accuracy": 0.9636318317773951,
+      "roc_auc": 0.5036383030344502,
+      "average_precision": 0.015416875180821465,
+      "alerts_per_1000": 21.5943079851355,
+      "false_alerts_per_1000": 21.299737152179823,
+      "prevalence": 0.015363001903380767,
+      "confusion_matrix": [
+        [
+          42514,
+          940
+        ],
+        [
+          665,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 2,
+    "severity": "warn",
+    "horizon": 7,
+    "positives": {
+      "train": 3259,
+      "validation": 1086,
+      "outer": 1416
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.53316203953711,
+      "n": 43755,
+      "positives": 1086,
+      "TP": 20,
+      "TN": 41830,
+      "FP": 839,
+      "FN": 1066,
+      "precision": 0.023282887077997673,
+      "total_alerts": 859,
+      "false_alerts": 839,
+      "recall": 0.01841620626151013,
+      "f1": 0.02056555269922879,
+      "accuracy": 0.9564621186150154,
+      "roc_auc": 0.5022271960524258,
+      "average_precision": 0.02505998409763643,
+      "alerts_per_1000": 19.632042052336878,
+      "false_alerts_per_1000": 19.174951434121816,
+      "prevalence": 0.02482002056907782,
+      "confusion_matrix": [
+        [
+          41830,
+          839
+        ],
+        [
+          1066,
+          20
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.53316203953711,
+      "n": 44132,
+      "positives": 1416,
+      "TP": 28,
+      "TN": 42004,
+      "FP": 712,
+      "FN": 1388,
+      "precision": 0.03783783783783784,
+      "total_alerts": 740,
+      "false_alerts": 712,
+      "recall": 0.01977401129943503,
+      "f1": 0.025974025974025976,
+      "accuracy": 0.9524154808302365,
+      "roc_auc": 0.5066197459452338,
+      "average_precision": 0.033815186550102,
+      "alerts_per_1000": 16.767878183630927,
+      "false_alerts_per_1000": 16.13341792803408,
+      "prevalence": 0.03208556149732621,
+      "confusion_matrix": [
+        [
+          42004,
+          712
+        ],
+        [
+          1388,
+          28
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 2,
+    "severity": "error",
+    "horizon": 1,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 2,
+    "severity": "error",
+    "horizon": 3,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 2,
+    "severity": "error",
+    "horizon": 7,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 3,
+    "severity": "combined",
+    "horizon": 1,
+    "positives": {
+      "train": 680,
+      "validation": 155,
+      "outer": 125
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5705847067772718,
+      "n": 42825,
+      "positives": 155,
+      "TP": 1,
+      "TN": 41865,
+      "FP": 805,
+      "FN": 154,
+      "precision": 0.0012406947890818859,
+      "total_alerts": 806,
+      "false_alerts": 805,
+      "recall": 0.0064516129032258064,
+      "f1": 0.002081165452653486,
+      "accuracy": 0.977606538237011,
+      "roc_auc": 0.508126431654785,
+      "average_precision": 0.0038683993420497017,
+      "alerts_per_1000": 18.820782253356683,
+      "false_alerts_per_1000": 18.7974314068885,
+      "prevalence": 0.003619381202568593,
+      "confusion_matrix": [
+        [
+          41865,
+          805
+        ],
+        [
+          154,
+          1
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5705847067772718,
+      "n": 44121,
+      "positives": 125,
+      "TP": 1,
+      "TN": 43057,
+      "FP": 939,
+      "FN": 124,
+      "precision": 0.0010638297872340426,
+      "total_alerts": 940,
+      "false_alerts": 939,
+      "recall": 0.008,
+      "f1": 0.0018779342723004694,
+      "accuracy": 0.9759071643888397,
+      "roc_auc": 0.5419090826438767,
+      "average_precision": 0.0032007178918490144,
+      "alerts_per_1000": 21.305047483057955,
+      "false_alerts_per_1000": 21.282382538927042,
+      "prevalence": 0.0028331180163640897,
+      "confusion_matrix": [
+        [
+          43057,
+          939
+        ],
+        [
+          124,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 3,
+    "severity": "combined",
+    "horizon": 3,
+    "positives": {
+      "train": 2089,
+      "validation": 615,
+      "outer": 437
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5413110188923559,
+      "n": 42825,
+      "positives": 615,
+      "TP": 8,
+      "TN": 41401,
+      "FP": 809,
+      "FN": 607,
+      "precision": 0.009791921664626682,
+      "total_alerts": 817,
+      "false_alerts": 809,
+      "recall": 0.013008130081300813,
+      "f1": 0.0111731843575419,
+      "accuracy": 0.9669352014010508,
+      "roc_auc": 0.5131603692724915,
+      "average_precision": 0.014801304216579037,
+      "alerts_per_1000": 19.077641564506717,
+      "false_alerts_per_1000": 18.890834792761236,
+      "prevalence": 0.01436077057793345,
+      "confusion_matrix": [
+        [
+          41401,
+          809
+        ],
+        [
+          607,
+          8
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5413110188923559,
+      "n": 44121,
+      "positives": 437,
+      "TP": 8,
+      "TN": 42324,
+      "FP": 1360,
+      "FN": 429,
+      "precision": 0.005847953216374269,
+      "total_alerts": 1368,
+      "false_alerts": 1360,
+      "recall": 0.018306636155606407,
+      "f1": 0.00886426592797784,
+      "accuracy": 0.9594524149497972,
+      "roc_auc": 0.493488496644405,
+      "average_precision": 0.009376702164183357,
+      "alerts_per_1000": 31.005643571088594,
+      "false_alerts_per_1000": 30.824324018041295,
+      "prevalence": 0.009904580585208857,
+      "confusion_matrix": [
+        [
+          42324,
+          1360
+        ],
+        [
+          429,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 3,
+    "severity": "combined",
+    "horizon": 7,
+    "positives": {
+      "train": 4508,
+      "validation": 1416,
+      "outer": 1001
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5272767041306308,
+      "n": 42825,
+      "positives": 1416,
+      "TP": 35,
+      "TN": 40588,
+      "FP": 821,
+      "FN": 1381,
+      "precision": 0.04088785046728972,
+      "total_alerts": 856,
+      "false_alerts": 821,
+      "recall": 0.024717514124293787,
+      "f1": 0.030809859154929578,
+      "accuracy": 0.9485814360770578,
+      "roc_auc": 0.5207046136016994,
+      "average_precision": 0.035684097302758414,
+      "alerts_per_1000": 19.98832457676591,
+      "false_alerts_per_1000": 19.17104495037945,
+      "prevalence": 0.03306479859894921,
+      "confusion_matrix": [
+        [
+          40588,
+          821
+        ],
+        [
+          1381,
+          35
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5272767041306308,
+      "n": 44121,
+      "positives": 1001,
+      "TP": 20,
+      "TN": 42210,
+      "FP": 910,
+      "FN": 981,
+      "precision": 0.021505376344086023,
+      "total_alerts": 930,
+      "false_alerts": 910,
+      "recall": 0.01998001998001998,
+      "f1": 0.020714655618850338,
+      "accuracy": 0.957140590648444,
+      "roc_auc": 0.496281756277118,
+      "average_precision": 0.022448572752932286,
+      "alerts_per_1000": 21.078398041748827,
+      "false_alerts_per_1000": 20.625099159130574,
+      "prevalence": 0.02268760907504363,
+      "confusion_matrix": [
+        [
+          42210,
+          910
+        ],
+        [
+          981,
+          20
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 3,
+    "severity": "warn",
+    "horizon": 1,
+    "positives": {
+      "train": 680,
+      "validation": 155,
+      "outer": 125
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5705847067772718,
+      "n": 42825,
+      "positives": 155,
+      "TP": 1,
+      "TN": 41865,
+      "FP": 805,
+      "FN": 154,
+      "precision": 0.0012406947890818859,
+      "total_alerts": 806,
+      "false_alerts": 805,
+      "recall": 0.0064516129032258064,
+      "f1": 0.002081165452653486,
+      "accuracy": 0.977606538237011,
+      "roc_auc": 0.508126431654785,
+      "average_precision": 0.0038683993420497017,
+      "alerts_per_1000": 18.820782253356683,
+      "false_alerts_per_1000": 18.7974314068885,
+      "prevalence": 0.003619381202568593,
+      "confusion_matrix": [
+        [
+          41865,
+          805
+        ],
+        [
+          154,
+          1
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5705847067772718,
+      "n": 44121,
+      "positives": 125,
+      "TP": 1,
+      "TN": 43057,
+      "FP": 939,
+      "FN": 124,
+      "precision": 0.0010638297872340426,
+      "total_alerts": 940,
+      "false_alerts": 939,
+      "recall": 0.008,
+      "f1": 0.0018779342723004694,
+      "accuracy": 0.9759071643888397,
+      "roc_auc": 0.5419090826438767,
+      "average_precision": 0.0032007178918490144,
+      "alerts_per_1000": 21.305047483057955,
+      "false_alerts_per_1000": 21.282382538927042,
+      "prevalence": 0.0028331180163640897,
+      "confusion_matrix": [
+        [
+          43057,
+          939
+        ],
+        [
+          124,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 3,
+    "severity": "warn",
+    "horizon": 3,
+    "positives": {
+      "train": 2089,
+      "validation": 615,
+      "outer": 437
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5413110188923559,
+      "n": 42825,
+      "positives": 615,
+      "TP": 8,
+      "TN": 41401,
+      "FP": 809,
+      "FN": 607,
+      "precision": 0.009791921664626682,
+      "total_alerts": 817,
+      "false_alerts": 809,
+      "recall": 0.013008130081300813,
+      "f1": 0.0111731843575419,
+      "accuracy": 0.9669352014010508,
+      "roc_auc": 0.5131603692724915,
+      "average_precision": 0.014801304216579037,
+      "alerts_per_1000": 19.077641564506717,
+      "false_alerts_per_1000": 18.890834792761236,
+      "prevalence": 0.01436077057793345,
+      "confusion_matrix": [
+        [
+          41401,
+          809
+        ],
+        [
+          607,
+          8
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5413110188923559,
+      "n": 44121,
+      "positives": 437,
+      "TP": 8,
+      "TN": 42324,
+      "FP": 1360,
+      "FN": 429,
+      "precision": 0.005847953216374269,
+      "total_alerts": 1368,
+      "false_alerts": 1360,
+      "recall": 0.018306636155606407,
+      "f1": 0.00886426592797784,
+      "accuracy": 0.9594524149497972,
+      "roc_auc": 0.493488496644405,
+      "average_precision": 0.009376702164183357,
+      "alerts_per_1000": 31.005643571088594,
+      "false_alerts_per_1000": 30.824324018041295,
+      "prevalence": 0.009904580585208857,
+      "confusion_matrix": [
+        [
+          42324,
+          1360
+        ],
+        [
+          429,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 3,
+    "severity": "warn",
+    "horizon": 7,
+    "positives": {
+      "train": 4508,
+      "validation": 1416,
+      "outer": 1001
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5272767041306308,
+      "n": 42825,
+      "positives": 1416,
+      "TP": 35,
+      "TN": 40588,
+      "FP": 821,
+      "FN": 1381,
+      "precision": 0.04088785046728972,
+      "total_alerts": 856,
+      "false_alerts": 821,
+      "recall": 0.024717514124293787,
+      "f1": 0.030809859154929578,
+      "accuracy": 0.9485814360770578,
+      "roc_auc": 0.5207046136016994,
+      "average_precision": 0.035684097302758414,
+      "alerts_per_1000": 19.98832457676591,
+      "false_alerts_per_1000": 19.17104495037945,
+      "prevalence": 0.03306479859894921,
+      "confusion_matrix": [
+        [
+          40588,
+          821
+        ],
+        [
+          1381,
+          35
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5272767041306308,
+      "n": 44121,
+      "positives": 1001,
+      "TP": 20,
+      "TN": 42210,
+      "FP": 910,
+      "FN": 981,
+      "precision": 0.021505376344086023,
+      "total_alerts": 930,
+      "false_alerts": 910,
+      "recall": 0.01998001998001998,
+      "f1": 0.020714655618850338,
+      "accuracy": 0.957140590648444,
+      "roc_auc": 0.496281756277118,
+      "average_precision": 0.022448572752932286,
+      "alerts_per_1000": 21.078398041748827,
+      "false_alerts_per_1000": 20.625099159130574,
+      "prevalence": 0.02268760907504363,
+      "confusion_matrix": [
+        [
+          42210,
+          910
+        ],
+        [
+          981,
+          20
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 3,
+    "severity": "error",
+    "horizon": 1,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 3,
+    "severity": "error",
+    "horizon": 3,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 3,
+    "severity": "error",
+    "horizon": 7,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 4,
+    "severity": "combined",
+    "horizon": 1,
+    "positives": {
+      "train": 844,
+      "validation": 222,
+      "outer": 150
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5609760184178246,
+      "n": 44132,
+      "positives": 222,
+      "TP": 6,
+      "TN": 43120,
+      "FP": 790,
+      "FN": 216,
+      "precision": 0.007537688442211055,
+      "total_alerts": 796,
+      "false_alerts": 790,
+      "recall": 0.02702702702702703,
+      "f1": 0.011787819253438114,
+      "accuracy": 0.977204749388199,
+      "roc_auc": 0.5517897993643838,
+      "average_precision": 0.006169005900871988,
+      "alerts_per_1000": 18.03679869482462,
+      "false_alerts_per_1000": 17.90084292576815,
+      "prevalence": 0.005030363455089277,
+      "confusion_matrix": [
+        [
+          43120,
+          790
+        ],
+        [
+          216,
+          6
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5609760184178246,
+      "n": 42538,
+      "positives": 150,
+      "TP": 2,
+      "TN": 41832,
+      "FP": 556,
+      "FN": 148,
+      "precision": 0.0035842293906810036,
+      "total_alerts": 558,
+      "false_alerts": 556,
+      "recall": 0.013333333333333334,
+      "f1": 0.005649717514124294,
+      "accuracy": 0.9834500916827308,
+      "roc_auc": 0.5026263722437169,
+      "average_precision": 0.0037549350852321,
+      "alerts_per_1000": 13.117683012835583,
+      "false_alerts_per_1000": 13.07066622784334,
+      "prevalence": 0.003526258874418167,
+      "confusion_matrix": [
+        [
+          41832,
+          556
+        ],
+        [
+          148,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 4,
+    "severity": "combined",
+    "horizon": 3,
+    "positives": {
+      "train": 2567,
+      "validation": 678,
+      "outer": 483
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5369797464695177,
+      "n": 44132,
+      "positives": 678,
+      "TP": 17,
+      "TN": 42604,
+      "FP": 850,
+      "FN": 661,
+      "precision": 0.0196078431372549,
+      "total_alerts": 867,
+      "false_alerts": 850,
+      "recall": 0.025073746312684365,
+      "f1": 0.022006472491909384,
+      "accuracy": 0.965761805492613,
+      "roc_auc": 0.5110110335372448,
+      "average_precision": 0.016800316287674588,
+      "alerts_per_1000": 19.645608628659478,
+      "false_alerts_per_1000": 19.26040061633282,
+      "prevalence": 0.015363001903380767,
+      "confusion_matrix": [
+        [
+          42604,
+          850
+        ],
+        [
+          661,
+          17
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5369797464695177,
+      "n": 42538,
+      "positives": 483,
+      "TP": 3,
+      "TN": 41733,
+      "FP": 322,
+      "FN": 480,
+      "precision": 0.009230769230769232,
+      "total_alerts": 325,
+      "false_alerts": 322,
+      "recall": 0.006211180124223602,
+      "f1": 0.007425742574257425,
+      "accuracy": 0.9811462692181109,
+      "roc_auc": 0.4975357863470221,
+      "average_precision": 0.011416769633772956,
+      "alerts_per_1000": 7.640227561239363,
+      "false_alerts_per_1000": 7.569702383750999,
+      "prevalence": 0.0113545535756265,
+      "confusion_matrix": [
+        [
+          41733,
+          322
+        ],
+        [
+          480,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 4,
+    "severity": "combined",
+    "horizon": 7,
+    "positives": {
+      "train": 5594,
+      "validation": 1416,
+      "outer": 3369
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5209591856205179,
+      "n": 44132,
+      "positives": 1416,
+      "TP": 37,
+      "TN": 41875,
+      "FP": 841,
+      "FN": 1379,
+      "precision": 0.04214123006833713,
+      "total_alerts": 878,
+      "false_alerts": 841,
+      "recall": 0.026129943502824857,
+      "f1": 0.03225806451612903,
+      "accuracy": 0.9496963654491072,
+      "roc_auc": 0.5098590487005755,
+      "average_precision": 0.03384794789260137,
+      "alerts_per_1000": 19.894860871929666,
+      "false_alerts_per_1000": 19.056466962748118,
+      "prevalence": 0.03208556149732621,
+      "confusion_matrix": [
+        [
+          41875,
+          841
+        ],
+        [
+          1379,
+          37
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5209591856205179,
+      "n": 42538,
+      "positives": 3369,
+      "TP": 86,
+      "TN": 38201,
+      "FP": 968,
+      "FN": 3283,
+      "precision": 0.08159392789373814,
+      "total_alerts": 1054,
+      "false_alerts": 968,
+      "recall": 0.025526862570495697,
+      "f1": 0.038887632828397016,
+      "accuracy": 0.9000658234989891,
+      "roc_auc": 0.49640396179273866,
+      "average_precision": 0.07834012290842375,
+      "alerts_per_1000": 24.777845690911654,
+      "false_alerts_per_1000": 22.75612393624524,
+      "prevalence": 0.07919977431943204,
+      "confusion_matrix": [
+        [
+          38201,
+          968
+        ],
+        [
+          3283,
+          86
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 4,
+    "severity": "warn",
+    "horizon": 1,
+    "positives": {
+      "train": 844,
+      "validation": 222,
+      "outer": 150
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5609760184178246,
+      "n": 44132,
+      "positives": 222,
+      "TP": 6,
+      "TN": 43120,
+      "FP": 790,
+      "FN": 216,
+      "precision": 0.007537688442211055,
+      "total_alerts": 796,
+      "false_alerts": 790,
+      "recall": 0.02702702702702703,
+      "f1": 0.011787819253438114,
+      "accuracy": 0.977204749388199,
+      "roc_auc": 0.5517897993643838,
+      "average_precision": 0.006169005900871988,
+      "alerts_per_1000": 18.03679869482462,
+      "false_alerts_per_1000": 17.90084292576815,
+      "prevalence": 0.005030363455089277,
+      "confusion_matrix": [
+        [
+          43120,
+          790
+        ],
+        [
+          216,
+          6
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5609760184178246,
+      "n": 42538,
+      "positives": 150,
+      "TP": 2,
+      "TN": 41832,
+      "FP": 556,
+      "FN": 148,
+      "precision": 0.0035842293906810036,
+      "total_alerts": 558,
+      "false_alerts": 556,
+      "recall": 0.013333333333333334,
+      "f1": 0.005649717514124294,
+      "accuracy": 0.9834500916827308,
+      "roc_auc": 0.5026263722437169,
+      "average_precision": 0.0037549350852321,
+      "alerts_per_1000": 13.117683012835583,
+      "false_alerts_per_1000": 13.07066622784334,
+      "prevalence": 0.003526258874418167,
+      "confusion_matrix": [
+        [
+          41832,
+          556
+        ],
+        [
+          148,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 4,
+    "severity": "warn",
+    "horizon": 3,
+    "positives": {
+      "train": 2567,
+      "validation": 678,
+      "outer": 483
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5369797464695177,
+      "n": 44132,
+      "positives": 678,
+      "TP": 17,
+      "TN": 42604,
+      "FP": 850,
+      "FN": 661,
+      "precision": 0.0196078431372549,
+      "total_alerts": 867,
+      "false_alerts": 850,
+      "recall": 0.025073746312684365,
+      "f1": 0.022006472491909384,
+      "accuracy": 0.965761805492613,
+      "roc_auc": 0.5110110335372448,
+      "average_precision": 0.016800316287674588,
+      "alerts_per_1000": 19.645608628659478,
+      "false_alerts_per_1000": 19.26040061633282,
+      "prevalence": 0.015363001903380767,
+      "confusion_matrix": [
+        [
+          42604,
+          850
+        ],
+        [
+          661,
+          17
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5369797464695177,
+      "n": 42538,
+      "positives": 483,
+      "TP": 3,
+      "TN": 41733,
+      "FP": 322,
+      "FN": 480,
+      "precision": 0.009230769230769232,
+      "total_alerts": 325,
+      "false_alerts": 322,
+      "recall": 0.006211180124223602,
+      "f1": 0.007425742574257425,
+      "accuracy": 0.9811462692181109,
+      "roc_auc": 0.4975357863470221,
+      "average_precision": 0.011416769633772956,
+      "alerts_per_1000": 7.640227561239363,
+      "false_alerts_per_1000": 7.569702383750999,
+      "prevalence": 0.0113545535756265,
+      "confusion_matrix": [
+        [
+          41733,
+          322
+        ],
+        [
+          480,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 4,
+    "severity": "warn",
+    "horizon": 7,
+    "positives": {
+      "train": 5594,
+      "validation": 1416,
+      "outer": 956
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5209591856205179,
+      "n": 44132,
+      "positives": 1416,
+      "TP": 37,
+      "TN": 41875,
+      "FP": 841,
+      "FN": 1379,
+      "precision": 0.04214123006833713,
+      "total_alerts": 878,
+      "false_alerts": 841,
+      "recall": 0.026129943502824857,
+      "f1": 0.03225806451612903,
+      "accuracy": 0.9496963654491072,
+      "roc_auc": 0.5098590487005755,
+      "average_precision": 0.03384794789260137,
+      "alerts_per_1000": 19.894860871929666,
+      "false_alerts_per_1000": 19.056466962748118,
+      "prevalence": 0.03208556149732621,
+      "confusion_matrix": [
+        [
+          41875,
+          841
+        ],
+        [
+          1379,
+          37
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5209591856205179,
+      "n": 42538,
+      "positives": 956,
+      "TP": 25,
+      "TN": 40553,
+      "FP": 1029,
+      "FN": 931,
+      "precision": 0.023719165085388995,
+      "total_alerts": 1054,
+      "false_alerts": 1029,
+      "recall": 0.02615062761506276,
+      "f1": 0.024875621890547265,
+      "accuracy": 0.9539235507076026,
+      "roc_auc": 0.5093841900130186,
+      "average_precision": 0.022709121955818336,
+      "alerts_per_1000": 24.777845690911654,
+      "false_alerts_per_1000": 24.190135878508627,
+      "prevalence": 0.022474023226291787,
+      "confusion_matrix": [
+        [
+          40553,
+          1029
+        ],
+        [
+          931,
+          25
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 4,
+    "severity": "error",
+    "horizon": 1,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 4,
+    "severity": "error",
+    "horizon": 3,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 4,
+    "severity": "error",
+    "horizon": 7,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 2477
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 5,
+    "severity": "combined",
+    "horizon": 1,
+    "positives": {
+      "train": 999,
+      "validation": 125,
+      "outer": 145
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 1.0,
+      "n": 44121,
+      "positives": 125,
+      "TP": 0,
+      "TN": 43996,
+      "FP": 0,
+      "FN": 125,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9971668819836359,
+      "roc_auc": 0.5272813892172016,
+      "average_precision": 0.0029828271309060373,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0,
+      "prevalence": 0.0028331180163640897,
+      "confusion_matrix": [
+        [
+          43996,
+          0
+        ],
+        [
+          125,
+          0
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 1.0,
+      "n": 42144,
+      "positives": 145,
+      "TP": 0,
+      "TN": 41999,
+      "FP": 0,
+      "FN": 145,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9965594153378892,
+      "roc_auc": 0.4525830253758094,
+      "average_precision": 0.0029311097850321663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0,
+      "prevalence": 0.003440584662110858,
+      "confusion_matrix": [
+        [
+          41999,
+          0
+        ],
+        [
+          145,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 5,
+    "severity": "combined",
+    "horizon": 3,
+    "positives": {
+      "train": 3182,
+      "validation": 437,
+      "outer": 467
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5328775098159669,
+      "n": 44121,
+      "positives": 437,
+      "TP": 7,
+      "TN": 43004,
+      "FP": 680,
+      "FN": 430,
+      "precision": 0.010189228529839884,
+      "total_alerts": 687,
+      "false_alerts": 680,
+      "recall": 0.016018306636155607,
+      "f1": 0.012455516014234875,
+      "accuracy": 0.9748419120146868,
+      "roc_auc": 0.5010942430943093,
+      "average_precision": 0.009608117037997636,
+      "alerts_per_1000": 15.570816617937036,
+      "false_alerts_per_1000": 15.412162009020648,
+      "prevalence": 0.009904580585208857,
+      "confusion_matrix": [
+        [
+          43004,
+          680
+        ],
+        [
+          430,
+          7
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5328775098159669,
+      "n": 42144,
+      "positives": 467,
+      "TP": 27,
+      "TN": 38821,
+      "FP": 2856,
+      "FN": 440,
+      "precision": 0.009365244536940686,
+      "total_alerts": 2883,
+      "false_alerts": 2856,
+      "recall": 0.057815845824411134,
+      "f1": 0.016119402985074627,
+      "accuracy": 0.9217919514047077,
+      "roc_auc": 0.49669100478498895,
+      "average_precision": 0.010677344877289618,
+      "alerts_per_1000": 68.40831435079727,
+      "false_alerts_per_1000": 67.76765375854214,
+      "prevalence": 0.011081055429005315,
+      "confusion_matrix": [
+        [
+          38821,
+          2856
+        ],
+        [
+          440,
+          27
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 5,
+    "severity": "combined",
+    "horizon": 7,
+    "positives": {
+      "train": 7010,
+      "validation": 1001,
+      "outer": 1046
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5252042548464574,
+      "n": 44121,
+      "positives": 1001,
+      "TP": 18,
+      "TN": 42264,
+      "FP": 856,
+      "FN": 983,
+      "precision": 0.020594965675057208,
+      "total_alerts": 874,
+      "false_alerts": 856,
+      "recall": 0.017982017982017984,
+      "f1": 0.0192,
+      "accuracy": 0.9583191677432515,
+      "roc_auc": 0.49738712122756656,
+      "average_precision": 0.022537008377663804,
+      "alerts_per_1000": 19.809161170417713,
+      "false_alerts_per_1000": 19.401192176061286,
+      "prevalence": 0.02268760907504363,
+      "confusion_matrix": [
+        [
+          42264,
+          856
+        ],
+        [
+          983,
+          18
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5252042548464574,
+      "n": 42144,
+      "positives": 1046,
+      "TP": 72,
+      "TN": 37700,
+      "FP": 3398,
+      "FN": 974,
+      "precision": 0.0207492795389049,
+      "total_alerts": 3470,
+      "false_alerts": 3398,
+      "recall": 0.06883365200764818,
+      "f1": 0.03188662533215235,
+      "accuracy": 0.8962604403948368,
+      "roc_auc": 0.5020658079131288,
+      "average_precision": 0.024635870129156023,
+      "alerts_per_1000": 82.33675018982537,
+      "false_alerts_per_1000": 80.6283219438117,
+      "prevalence": 0.024819665907365222,
+      "confusion_matrix": [
+        [
+          37700,
+          3398
+        ],
+        [
+          974,
+          72
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 5,
+    "severity": "warn",
+    "horizon": 1,
+    "positives": {
+      "train": 999,
+      "validation": 125,
+      "outer": 145
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 1.0,
+      "n": 44121,
+      "positives": 125,
+      "TP": 0,
+      "TN": 43996,
+      "FP": 0,
+      "FN": 125,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9971668819836359,
+      "roc_auc": 0.5272813892172016,
+      "average_precision": 0.0029828271309060373,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0,
+      "prevalence": 0.0028331180163640897,
+      "confusion_matrix": [
+        [
+          43996,
+          0
+        ],
+        [
+          125,
+          0
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 1.0,
+      "n": 42144,
+      "positives": 145,
+      "TP": 0,
+      "TN": 41999,
+      "FP": 0,
+      "FN": 145,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9965594153378892,
+      "roc_auc": 0.4525830253758094,
+      "average_precision": 0.0029311097850321663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0,
+      "prevalence": 0.003440584662110858,
+      "confusion_matrix": [
+        [
+          41999,
+          0
+        ],
+        [
+          145,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 5,
+    "severity": "warn",
+    "horizon": 3,
+    "positives": {
+      "train": 3182,
+      "validation": 437,
+      "outer": 467
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5328775098159669,
+      "n": 44121,
+      "positives": 437,
+      "TP": 7,
+      "TN": 43004,
+      "FP": 680,
+      "FN": 430,
+      "precision": 0.010189228529839884,
+      "total_alerts": 687,
+      "false_alerts": 680,
+      "recall": 0.016018306636155607,
+      "f1": 0.012455516014234875,
+      "accuracy": 0.9748419120146868,
+      "roc_auc": 0.5010942430943093,
+      "average_precision": 0.009608117037997636,
+      "alerts_per_1000": 15.570816617937036,
+      "false_alerts_per_1000": 15.412162009020648,
+      "prevalence": 0.009904580585208857,
+      "confusion_matrix": [
+        [
+          43004,
+          680
+        ],
+        [
+          430,
+          7
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5328775098159669,
+      "n": 42144,
+      "positives": 467,
+      "TP": 27,
+      "TN": 38821,
+      "FP": 2856,
+      "FN": 440,
+      "precision": 0.009365244536940686,
+      "total_alerts": 2883,
+      "false_alerts": 2856,
+      "recall": 0.057815845824411134,
+      "f1": 0.016119402985074627,
+      "accuracy": 0.9217919514047077,
+      "roc_auc": 0.49669100478498895,
+      "average_precision": 0.010677344877289618,
+      "alerts_per_1000": 68.40831435079727,
+      "false_alerts_per_1000": 67.76765375854214,
+      "prevalence": 0.011081055429005315,
+      "confusion_matrix": [
+        [
+          38821,
+          2856
+        ],
+        [
+          440,
+          27
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 5,
+    "severity": "warn",
+    "horizon": 7,
+    "positives": {
+      "train": 7010,
+      "validation": 1001,
+      "outer": 1046
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5252042548464574,
+      "n": 44121,
+      "positives": 1001,
+      "TP": 18,
+      "TN": 42264,
+      "FP": 856,
+      "FN": 983,
+      "precision": 0.020594965675057208,
+      "total_alerts": 874,
+      "false_alerts": 856,
+      "recall": 0.017982017982017984,
+      "f1": 0.0192,
+      "accuracy": 0.9583191677432515,
+      "roc_auc": 0.49738712122756656,
+      "average_precision": 0.022537008377663804,
+      "alerts_per_1000": 19.809161170417713,
+      "false_alerts_per_1000": 19.401192176061286,
+      "prevalence": 0.02268760907504363,
+      "confusion_matrix": [
+        [
+          42264,
+          856
+        ],
+        [
+          983,
+          18
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5252042548464574,
+      "n": 42144,
+      "positives": 1046,
+      "TP": 72,
+      "TN": 37700,
+      "FP": 3398,
+      "FN": 974,
+      "precision": 0.0207492795389049,
+      "total_alerts": 3470,
+      "false_alerts": 3398,
+      "recall": 0.06883365200764818,
+      "f1": 0.03188662533215235,
+      "accuracy": 0.8962604403948368,
+      "roc_auc": 0.5020658079131288,
+      "average_precision": 0.024635870129156023,
+      "alerts_per_1000": 82.33675018982537,
+      "false_alerts_per_1000": 80.6283219438117,
+      "prevalence": 0.024819665907365222,
+      "confusion_matrix": [
+        [
+          37700,
+          3398
+        ],
+        [
+          974,
+          72
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 5,
+    "severity": "error",
+    "horizon": 1,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 5,
+    "severity": "error",
+    "horizon": 3,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 5,
+    "severity": "error",
+    "horizon": 7,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 6,
+    "severity": "combined",
+    "horizon": 1,
+    "positives": {
+      "train": 1221,
+      "validation": 150,
+      "outer": 152
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5649350626406603,
+      "n": 42538,
+      "positives": 150,
+      "TP": 4,
+      "TN": 41581,
+      "FP": 807,
+      "FN": 146,
+      "precision": 0.004932182490752158,
+      "total_alerts": 811,
+      "false_alerts": 807,
+      "recall": 0.02666666666666667,
+      "f1": 0.008324661810613945,
+      "accuracy": 0.9775965019511966,
+      "roc_auc": 0.49317149507722313,
+      "average_precision": 0.0038091876765265135,
+      "alerts_per_1000": 19.065306314354224,
+      "false_alerts_per_1000": 18.97127274436974,
+      "prevalence": 0.003526258874418167,
+      "confusion_matrix": [
+        [
+          41581,
+          807
+        ],
+        [
+          146,
+          4
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5649350626406603,
+      "n": 42837,
+      "positives": 152,
+      "TP": 3,
+      "TN": 41765,
+      "FP": 920,
+      "FN": 149,
+      "precision": 0.0032502708559046588,
+      "total_alerts": 923,
+      "false_alerts": 920,
+      "recall": 0.019736842105263157,
+      "f1": 0.005581395348837209,
+      "accuracy": 0.9750449377874267,
+      "roc_auc": 0.4904090861451391,
+      "average_precision": 0.0036128463269809938,
+      "alerts_per_1000": 21.54679365968672,
+      "false_alerts_per_1000": 21.47676074421645,
+      "prevalence": 0.0035483343838270654,
+      "confusion_matrix": [
+        [
+          41765,
+          920
+        ],
+        [
+          149,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 6,
+    "severity": "combined",
+    "horizon": 3,
+    "positives": {
+      "train": 3860,
+      "validation": 483,
+      "outer": 488
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5368700912939882,
+      "n": 42538,
+      "positives": 483,
+      "TP": 6,
+      "TN": 41377,
+      "FP": 678,
+      "FN": 477,
+      "precision": 0.008771929824561403,
+      "total_alerts": 684,
+      "false_alerts": 678,
+      "recall": 0.012422360248447204,
+      "f1": 0.010282776349614395,
+      "accuracy": 0.9728478066669801,
+      "roc_auc": 0.4984428111368505,
+      "average_precision": 0.011299191564354593,
+      "alerts_per_1000": 16.079740467346845,
+      "false_alerts_per_1000": 15.938690112370116,
+      "prevalence": 0.0113545535756265,
+      "confusion_matrix": [
+        [
+          41377,
+          678
+        ],
+        [
+          477,
+          6
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5368700912939882,
+      "n": 42837,
+      "positives": 488,
+      "TP": 13,
+      "TN": 41577,
+      "FP": 772,
+      "FN": 475,
+      "precision": 0.016560509554140127,
+      "total_alerts": 785,
+      "false_alerts": 772,
+      "recall": 0.02663934426229508,
+      "f1": 0.0204241948153967,
+      "accuracy": 0.970889651469524,
+      "roc_auc": 0.5075660814566236,
+      "average_precision": 0.011804555764054252,
+      "alerts_per_1000": 18.32527954805425,
+      "false_alerts_per_1000": 18.02180358101641,
+      "prevalence": 0.01139202091649742,
+      "confusion_matrix": [
+        [
+          41577,
+          772
+        ],
+        [
+          475,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 6,
+    "severity": "combined",
+    "horizon": 7,
+    "positives": {
+      "train": 8426,
+      "validation": 3369,
+      "outer": 1022
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5263346509171235,
+      "n": 42538,
+      "positives": 3369,
+      "TP": 64,
+      "TN": 38383,
+      "FP": 786,
+      "FN": 3305,
+      "precision": 0.07529411764705882,
+      "total_alerts": 850,
+      "false_alerts": 786,
+      "recall": 0.018996734936182844,
+      "f1": 0.030338942877459113,
+      "accuracy": 0.9038271662983686,
+      "roc_auc": 0.4959777732041821,
+      "average_precision": 0.0783371191584707,
+      "alerts_per_1000": 19.98213362170295,
+      "false_alerts_per_1000": 18.477596501951197,
+      "prevalence": 0.07919977431943204,
+      "confusion_matrix": [
+        [
+          38383,
+          786
+        ],
+        [
+          3305,
+          64
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5263346509171235,
+      "n": 42837,
+      "positives": 1022,
+      "TP": 17,
+      "TN": 40955,
+      "FP": 860,
+      "FN": 1005,
+      "precision": 0.019384264538198404,
+      "total_alerts": 877,
+      "false_alerts": 860,
+      "recall": 0.016634050880626222,
+      "f1": 0.01790416008425487,
+      "accuracy": 0.9564628708826481,
+      "roc_auc": 0.5116199558534436,
+      "average_precision": 0.024650602068520343,
+      "alerts_per_1000": 20.472955622475897,
+      "false_alerts_per_1000": 20.076102434811027,
+      "prevalence": 0.023857879870205663,
+      "confusion_matrix": [
+        [
+          40955,
+          860
+        ],
+        [
+          1005,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 6,
+    "severity": "warn",
+    "horizon": 1,
+    "positives": {
+      "train": 1221,
+      "validation": 150,
+      "outer": 152
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5649350626406603,
+      "n": 42538,
+      "positives": 150,
+      "TP": 4,
+      "TN": 41581,
+      "FP": 807,
+      "FN": 146,
+      "precision": 0.004932182490752158,
+      "total_alerts": 811,
+      "false_alerts": 807,
+      "recall": 0.02666666666666667,
+      "f1": 0.008324661810613945,
+      "accuracy": 0.9775965019511966,
+      "roc_auc": 0.49317149507722313,
+      "average_precision": 0.0038091876765265135,
+      "alerts_per_1000": 19.065306314354224,
+      "false_alerts_per_1000": 18.97127274436974,
+      "prevalence": 0.003526258874418167,
+      "confusion_matrix": [
+        [
+          41581,
+          807
+        ],
+        [
+          146,
+          4
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5649350626406603,
+      "n": 42837,
+      "positives": 152,
+      "TP": 3,
+      "TN": 41765,
+      "FP": 920,
+      "FN": 149,
+      "precision": 0.0032502708559046588,
+      "total_alerts": 923,
+      "false_alerts": 920,
+      "recall": 0.019736842105263157,
+      "f1": 0.005581395348837209,
+      "accuracy": 0.9750449377874267,
+      "roc_auc": 0.4904090861451391,
+      "average_precision": 0.0036128463269809938,
+      "alerts_per_1000": 21.54679365968672,
+      "false_alerts_per_1000": 21.47676074421645,
+      "prevalence": 0.0035483343838270654,
+      "confusion_matrix": [
+        [
+          41765,
+          920
+        ],
+        [
+          149,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 6,
+    "severity": "warn",
+    "horizon": 3,
+    "positives": {
+      "train": 3860,
+      "validation": 483,
+      "outer": 488
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5368700912939882,
+      "n": 42538,
+      "positives": 483,
+      "TP": 6,
+      "TN": 41377,
+      "FP": 678,
+      "FN": 477,
+      "precision": 0.008771929824561403,
+      "total_alerts": 684,
+      "false_alerts": 678,
+      "recall": 0.012422360248447204,
+      "f1": 0.010282776349614395,
+      "accuracy": 0.9728478066669801,
+      "roc_auc": 0.4984428111368505,
+      "average_precision": 0.011299191564354593,
+      "alerts_per_1000": 16.079740467346845,
+      "false_alerts_per_1000": 15.938690112370116,
+      "prevalence": 0.0113545535756265,
+      "confusion_matrix": [
+        [
+          41377,
+          678
+        ],
+        [
+          477,
+          6
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5368700912939882,
+      "n": 42837,
+      "positives": 488,
+      "TP": 13,
+      "TN": 41577,
+      "FP": 772,
+      "FN": 475,
+      "precision": 0.016560509554140127,
+      "total_alerts": 785,
+      "false_alerts": 772,
+      "recall": 0.02663934426229508,
+      "f1": 0.0204241948153967,
+      "accuracy": 0.970889651469524,
+      "roc_auc": 0.5075660814566236,
+      "average_precision": 0.011804555764054252,
+      "alerts_per_1000": 18.32527954805425,
+      "false_alerts_per_1000": 18.02180358101641,
+      "prevalence": 0.01139202091649742,
+      "confusion_matrix": [
+        [
+          41577,
+          772
+        ],
+        [
+          475,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 6,
+    "severity": "warn",
+    "horizon": 7,
+    "positives": {
+      "train": 8426,
+      "validation": 956,
+      "outer": 1022
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "SEPARATE TASK",
+    "validation": {
+      "threshold": 0.5263346509171235,
+      "n": 42538,
+      "positives": 956,
+      "TP": 16,
+      "TN": 40748,
+      "FP": 834,
+      "FN": 940,
+      "precision": 0.018823529411764704,
+      "total_alerts": 850,
+      "false_alerts": 834,
+      "recall": 0.016736401673640166,
+      "f1": 0.017718715393133997,
+      "accuracy": 0.9582961117118811,
+      "roc_auc": 0.508960190370431,
+      "average_precision": 0.022778690936579228,
+      "alerts_per_1000": 19.98213362170295,
+      "false_alerts_per_1000": 19.60599934176501,
+      "prevalence": 0.022474023226291787,
+      "confusion_matrix": [
+        [
+          40748,
+          834
+        ],
+        [
+          940,
+          16
+        ]
+      ]
+    },
+    "outer": {
+      "threshold": 0.5263346509171235,
+      "n": 42837,
+      "positives": 1022,
+      "TP": 17,
+      "TN": 40955,
+      "FP": 860,
+      "FN": 1005,
+      "precision": 0.019384264538198404,
+      "total_alerts": 877,
+      "false_alerts": 860,
+      "recall": 0.016634050880626222,
+      "f1": 0.01790416008425487,
+      "accuracy": 0.9564628708826481,
+      "roc_auc": 0.5116199558534436,
+      "average_precision": 0.024650602068520343,
+      "alerts_per_1000": 20.472955622475897,
+      "false_alerts_per_1000": 20.076102434811027,
+      "prevalence": 0.023857879870205663,
+      "confusion_matrix": [
+        [
+          40955,
+          860
+        ],
+        [
+          1005,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "fold": 6,
+    "severity": "error",
+    "horizon": 1,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 6,
+    "severity": "error",
+    "horizon": 3,
+    "positives": {
+      "train": 0,
+      "validation": 0,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  },
+  {
+    "fold": 6,
+    "severity": "error",
+    "horizon": 7,
+    "positives": {
+      "train": 0,
+      "validation": 2477,
+      "outer": 0
+    },
+    "fixed_model": "LR original C=.1, not selected by outer or horizon",
+    "status": "NOT RELIABLY EVALUABLE",
+    "reason": "fewer than20 positives in at least one split; no ROC-AUC reported"
+  }
+]

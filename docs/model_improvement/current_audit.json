@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-05",
+  "initial_state": "Existing uncommitted experiment and presentation work was present; preserved and independently rerun.",
+  "checks": {
+    "pytest": "PASS: 17 passed, 37 warnings in 3.08s",
+    "all_ten_candidates_retrained": "PASS: exact validation scores and selection reproduced",
+    "all_predictions_metrics_thresholds": "PASS: scripts/check_model_improvement.py + check_model_reproduction.py",
+    "strict_temporal_feature_contract": "PASS: schema and future-mutation tests",
+    "full_linux_baseline": "PASS: metrics exactly reproduce reference at matching thresholds",
+    "independent_future_holdout": "BLOCKED: only six days; historical test already inspected",
+    "ERROR_models": "BLOCKED: no positive labels in chronological splits",
+    "main_pipeline_promotion": "NOT RUN: criteria not met",
+    "docker_build_demo_full_repeat_database_dashboard": "PASS: 2 runs / 6 metrics / 85221 predictions; HTTP 200",
+    "DVC_local_restore": "PASS: original SHA-256 restored from local cache",
+    "DVC_cloud_push_pull": "NOT RUN: no publication; no data change",
+    "PPTX_PDF_PNG_overview": "PASS: 6 slides / 6 pages / 6 PNG / 6 overview tiles",
+    "footer_and_generator_rebuild": "PASS: slide XML, masters, layouts and PDF; title author/group retained",
+    "visual_overflow": "PASS: all six PNG and overview inspected; geometric checks passed",
+    "slide4_evidence": "PASS: numeric claims match real predictions",
+    "native_Office_export": "NOT RUN in current audit; previous attempt BLOCKED, PDF uses ReportLab common layout",
+    "hosted_CI": "NOT RUN",
+    "Git_index": "PASS: byte-identical SHA-256 to beginning of current audit",
+    "Git_operations": "NOT RUN: no add, commit, push or PR",
+    "secrets_scan": "PASS: new/modified text files and PPTX XML token scan; rendered images inspected"
+  },
+  "index_sha256_before_and_after": "5b4fae09b91c430e983cccd673ca47baa78205a0bf44325c026532a3ad0f5f85",
+  "secret_scan_files": 52,
+  "first_audit_issues_resolved": [
+    "Docker daemon initially unavailable: started Docker Desktop and ran isolated stack.",
+    "One permission review timed out; permitted retry succeeded.",
+    "Baseline comparison corrected to use threshold.test for validation-selected XGBoost threshold, rather than threshold 0.5.",
+    "BI reader intentionally returns at most 500 preview rows; SQL confirms all 84981 full predictions."
+  ],
+  "data_publication_required": false
+}

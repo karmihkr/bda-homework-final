@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "max_score_difference": 0.0,
+  "meaning": "Independent repeated fixed-config fitting reproduces newly trained local baseline predictions"
+}

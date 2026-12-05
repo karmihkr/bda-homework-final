@@ -9,5 +9,6 @@ RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked \
 COPY telemetry_failure_modeling.py telemetry_hw.py config.json ./
 COPY final_bda ./final_bda
 COPY generator ./generator
+COPY experiments ./experiments
 RUN mkdir -p /app/data /app/outputs
 CMD ["python", "-m", "final_bda.pipeline"]

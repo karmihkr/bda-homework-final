@@ -1,0 +1,1064 @@
+[
+  {
+    "seed": 71201,
+    "name": "lr_C1",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 133,
+      "TP": 7,
+      "TN": 5857,
+      "FP": 10,
+      "FN": 126,
+      "precision": 0.4117647058823529,
+      "total_alerts": 17,
+      "false_alerts": 10,
+      "recall": 0.05263157894736842,
+      "f1": 0.09333333333333334,
+      "accuracy": 0.9773333333333334,
+      "roc_auc": 0.7694752476897032,
+      "average_precision": 0.20605981464415238,
+      "alerts_per_1000": 2.8333333333333335,
+      "false_alerts_per_1000": 1.6666666666666667,
+      "prevalence": 0.022166666666666668,
+      "confusion_matrix": [
+        [
+          5857,
+          10
+        ],
+        [
+          126,
+          7
+        ]
+      ]
+    },
+    "seconds": 0.15203779200055578,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(C=1, max_iter=1500, random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(C=1, max_iter=1500, random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 1,
+      "logisticregression__class_weight": null,
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    }
+  },
+  {
+    "seed": 71201,
+    "name": "lr_C01",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 133,
+      "TP": 2,
+      "TN": 5861,
+      "FP": 6,
+      "FN": 131,
+      "precision": 0.25,
+      "total_alerts": 8,
+      "false_alerts": 6,
+      "recall": 0.015037593984962405,
+      "f1": 0.028368794326241134,
+      "accuracy": 0.9771666666666666,
+      "roc_auc": 0.7669518948214238,
+      "average_precision": 0.1724388348639134,
+      "alerts_per_1000": 1.3333333333333333,
+      "false_alerts_per_1000": 1.0,
+      "prevalence": 0.022166666666666668,
+      "confusion_matrix": [
+        [
+          5861,
+          6
+        ],
+        [
+          131,
+          2
+        ]
+      ]
+    },
+    "seconds": 0.06314325000130339,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(C=0.1, max_iter=1500, random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(C=0.1, max_iter=1500, random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 0.1,
+      "logisticregression__class_weight": null,
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    }
+  },
+  {
+    "seed": 71201,
+    "name": "xgb_default",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 133,
+      "TP": 8,
+      "TN": 5865,
+      "FP": 2,
+      "FN": 125,
+      "precision": 0.8,
+      "total_alerts": 10,
+      "false_alerts": 2,
+      "recall": 0.06015037593984962,
+      "f1": 0.11188811188811189,
+      "accuracy": 0.9788333333333333,
+      "roc_auc": 0.7712501810175686,
+      "average_precision": 0.25154972136910636,
+      "alerts_per_1000": 1.6666666666666667,
+      "false_alerts_per_1000": 0.3333333333333333,
+      "prevalence": 0.022166666666666668,
+      "confusion_matrix": [
+        [
+          5865,
+          2
+        ],
+        [
+          125,
+          8
+        ]
+      ]
+    },
+    "seconds": 0.13968829099940194,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "xgbclassifier",
+          "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.1, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=3,\n              max_leaves=None, min_child_weight=1, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=80,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+      "xgbclassifier": "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.1, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=3,\n              max_leaves=None, min_child_weight=1, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=80,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)",
+      "simpleimputer__add_indicator": false,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "xgbclassifier__objective": "binary:logistic",
+      "xgbclassifier__base_score": null,
+      "xgbclassifier__booster": null,
+      "xgbclassifier__callbacks": null,
+      "xgbclassifier__colsample_bylevel": null,
+      "xgbclassifier__colsample_bynode": null,
+      "xgbclassifier__colsample_bytree": 0.85,
+      "xgbclassifier__device": null,
+      "xgbclassifier__early_stopping_rounds": null,
+      "xgbclassifier__enable_categorical": false,
+      "xgbclassifier__eval_metric": "logloss",
+      "xgbclassifier__feature_types": null,
+      "xgbclassifier__gamma": null,
+      "xgbclassifier__grow_policy": null,
+      "xgbclassifier__importance_type": null,
+      "xgbclassifier__interaction_constraints": null,
+      "xgbclassifier__learning_rate": 0.1,
+      "xgbclassifier__max_bin": null,
+      "xgbclassifier__max_cat_threshold": null,
+      "xgbclassifier__max_cat_to_onehot": null,
+      "xgbclassifier__max_delta_step": null,
+      "xgbclassifier__max_depth": 3,
+      "xgbclassifier__max_leaves": null,
+      "xgbclassifier__min_child_weight": 1,
+      "xgbclassifier__missing": null,
+      "xgbclassifier__monotone_constraints": null,
+      "xgbclassifier__multi_strategy": null,
+      "xgbclassifier__n_estimators": 80,
+      "xgbclassifier__n_jobs": 4,
+      "xgbclassifier__num_parallel_tree": null,
+      "xgbclassifier__random_state": 42,
+      "xgbclassifier__reg_alpha": null,
+      "xgbclassifier__reg_lambda": 1,
+      "xgbclassifier__sampling_method": null,
+      "xgbclassifier__scale_pos_weight": null,
+      "xgbclassifier__subsample": 0.85,
+      "xgbclassifier__tree_method": "hist",
+      "xgbclassifier__validate_parameters": null,
+      "xgbclassifier__verbosity": null
+    }
+  },
+  {
+    "seed": 71201,
+    "name": "xgb_regularized",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 133,
+      "TP": 0,
+      "TN": 5867,
+      "FP": 0,
+      "FN": 133,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9778333333333333,
+      "roc_auc": 0.7688633121921901,
+      "average_precision": 0.21527960951872793,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0,
+      "prevalence": 0.022166666666666668,
+      "confusion_matrix": [
+        [
+          5867,
+          0
+        ],
+        [
+          133,
+          0
+        ]
+      ]
+    },
+    "seconds": 0.1214904580010625,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "xgbclassifier",
+          "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.05, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=2,\n              max_leaves=None, min_child_weight=40, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=120,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+      "xgbclassifier": "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.05, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=2,\n              max_leaves=None, min_child_weight=40, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=120,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)",
+      "simpleimputer__add_indicator": false,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "xgbclassifier__objective": "binary:logistic",
+      "xgbclassifier__base_score": null,
+      "xgbclassifier__booster": null,
+      "xgbclassifier__callbacks": null,
+      "xgbclassifier__colsample_bylevel": null,
+      "xgbclassifier__colsample_bynode": null,
+      "xgbclassifier__colsample_bytree": 0.85,
+      "xgbclassifier__device": null,
+      "xgbclassifier__early_stopping_rounds": null,
+      "xgbclassifier__enable_categorical": false,
+      "xgbclassifier__eval_metric": "logloss",
+      "xgbclassifier__feature_types": null,
+      "xgbclassifier__gamma": null,
+      "xgbclassifier__grow_policy": null,
+      "xgbclassifier__importance_type": null,
+      "xgbclassifier__interaction_constraints": null,
+      "xgbclassifier__learning_rate": 0.05,
+      "xgbclassifier__max_bin": null,
+      "xgbclassifier__max_cat_threshold": null,
+      "xgbclassifier__max_cat_to_onehot": null,
+      "xgbclassifier__max_delta_step": null,
+      "xgbclassifier__max_depth": 2,
+      "xgbclassifier__max_leaves": null,
+      "xgbclassifier__min_child_weight": 40,
+      "xgbclassifier__missing": null,
+      "xgbclassifier__monotone_constraints": null,
+      "xgbclassifier__multi_strategy": null,
+      "xgbclassifier__n_estimators": 120,
+      "xgbclassifier__n_jobs": 4,
+      "xgbclassifier__num_parallel_tree": null,
+      "xgbclassifier__random_state": 42,
+      "xgbclassifier__reg_alpha": null,
+      "xgbclassifier__reg_lambda": 15,
+      "xgbclassifier__sampling_method": null,
+      "xgbclassifier__scale_pos_weight": null,
+      "xgbclassifier__subsample": 0.85,
+      "xgbclassifier__tree_method": "hist",
+      "xgbclassifier__validate_parameters": null,
+      "xgbclassifier__verbosity": null
+    }
+  },
+  {
+    "seed": 71202,
+    "name": "lr_C1",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 129,
+      "TP": 8,
+      "TN": 5867,
+      "FP": 4,
+      "FN": 121,
+      "precision": 0.6666666666666666,
+      "total_alerts": 12,
+      "false_alerts": 4,
+      "recall": 0.06201550387596899,
+      "f1": 0.11347517730496454,
+      "accuracy": 0.9791666666666666,
+      "roc_auc": 0.7748861504253597,
+      "average_precision": 0.23547610318044254,
+      "alerts_per_1000": 2.0,
+      "false_alerts_per_1000": 0.6666666666666666,
+      "prevalence": 0.0215,
+      "confusion_matrix": [
+        [
+          5867,
+          4
+        ],
+        [
+          121,
+          8
+        ]
+      ]
+    },
+    "seconds": 0.07373962500059861,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(C=1, max_iter=1500, random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(C=1, max_iter=1500, random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 1,
+      "logisticregression__class_weight": null,
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    }
+  },
+  {
+    "seed": 71202,
+    "name": "lr_C01",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 129,
+      "TP": 6,
+      "TN": 5871,
+      "FP": 0,
+      "FN": 123,
+      "precision": 1.0,
+      "total_alerts": 6,
+      "false_alerts": 0,
+      "recall": 0.046511627906976744,
+      "f1": 0.08888888888888889,
+      "accuracy": 0.9795,
+      "roc_auc": 0.7691372255429724,
+      "average_precision": 0.21200562382611562,
+      "alerts_per_1000": 1.0,
+      "false_alerts_per_1000": 0.0,
+      "prevalence": 0.0215,
+      "confusion_matrix": [
+        [
+          5871,
+          0
+        ],
+        [
+          123,
+          6
+        ]
+      ]
+    },
+    "seconds": 0.06478483400132973,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(C=0.1, max_iter=1500, random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(C=0.1, max_iter=1500, random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 0.1,
+      "logisticregression__class_weight": null,
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    }
+  },
+  {
+    "seed": 71202,
+    "name": "xgb_default",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 129,
+      "TP": 8,
+      "TN": 5861,
+      "FP": 10,
+      "FN": 121,
+      "precision": 0.4444444444444444,
+      "total_alerts": 18,
+      "false_alerts": 10,
+      "recall": 0.06201550387596899,
+      "f1": 0.10884353741496598,
+      "accuracy": 0.9781666666666666,
+      "roc_auc": 0.7652777612730556,
+      "average_precision": 0.22836851891768642,
+      "alerts_per_1000": 3.0,
+      "false_alerts_per_1000": 1.6666666666666667,
+      "prevalence": 0.0215,
+      "confusion_matrix": [
+        [
+          5861,
+          10
+        ],
+        [
+          121,
+          8
+        ]
+      ]
+    },
+    "seconds": 0.15012891699916509,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "xgbclassifier",
+          "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.1, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=3,\n              max_leaves=None, min_child_weight=1, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=80,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+      "xgbclassifier": "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.1, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=3,\n              max_leaves=None, min_child_weight=1, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=80,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)",
+      "simpleimputer__add_indicator": false,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "xgbclassifier__objective": "binary:logistic",
+      "xgbclassifier__base_score": null,
+      "xgbclassifier__booster": null,
+      "xgbclassifier__callbacks": null,
+      "xgbclassifier__colsample_bylevel": null,
+      "xgbclassifier__colsample_bynode": null,
+      "xgbclassifier__colsample_bytree": 0.85,
+      "xgbclassifier__device": null,
+      "xgbclassifier__early_stopping_rounds": null,
+      "xgbclassifier__enable_categorical": false,
+      "xgbclassifier__eval_metric": "logloss",
+      "xgbclassifier__feature_types": null,
+      "xgbclassifier__gamma": null,
+      "xgbclassifier__grow_policy": null,
+      "xgbclassifier__importance_type": null,
+      "xgbclassifier__interaction_constraints": null,
+      "xgbclassifier__learning_rate": 0.1,
+      "xgbclassifier__max_bin": null,
+      "xgbclassifier__max_cat_threshold": null,
+      "xgbclassifier__max_cat_to_onehot": null,
+      "xgbclassifier__max_delta_step": null,
+      "xgbclassifier__max_depth": 3,
+      "xgbclassifier__max_leaves": null,
+      "xgbclassifier__min_child_weight": 1,
+      "xgbclassifier__missing": null,
+      "xgbclassifier__monotone_constraints": null,
+      "xgbclassifier__multi_strategy": null,
+      "xgbclassifier__n_estimators": 80,
+      "xgbclassifier__n_jobs": 4,
+      "xgbclassifier__num_parallel_tree": null,
+      "xgbclassifier__random_state": 42,
+      "xgbclassifier__reg_alpha": null,
+      "xgbclassifier__reg_lambda": 1,
+      "xgbclassifier__sampling_method": null,
+      "xgbclassifier__scale_pos_weight": null,
+      "xgbclassifier__subsample": 0.85,
+      "xgbclassifier__tree_method": "hist",
+      "xgbclassifier__validate_parameters": null,
+      "xgbclassifier__verbosity": null
+    }
+  },
+  {
+    "seed": 71202,
+    "name": "xgb_regularized",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 129,
+      "TP": 0,
+      "TN": 5871,
+      "FP": 0,
+      "FN": 129,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9785,
+      "roc_auc": 0.7732884933037041,
+      "average_precision": 0.25458988184421555,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0,
+      "prevalence": 0.0215,
+      "confusion_matrix": [
+        [
+          5871,
+          0
+        ],
+        [
+          129,
+          0
+        ]
+      ]
+    },
+    "seconds": 0.20705016700048873,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "xgbclassifier",
+          "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.05, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=2,\n              max_leaves=None, min_child_weight=40, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=120,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+      "xgbclassifier": "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.05, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=2,\n              max_leaves=None, min_child_weight=40, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=120,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)",
+      "simpleimputer__add_indicator": false,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "xgbclassifier__objective": "binary:logistic",
+      "xgbclassifier__base_score": null,
+      "xgbclassifier__booster": null,
+      "xgbclassifier__callbacks": null,
+      "xgbclassifier__colsample_bylevel": null,
+      "xgbclassifier__colsample_bynode": null,
+      "xgbclassifier__colsample_bytree": 0.85,
+      "xgbclassifier__device": null,
+      "xgbclassifier__early_stopping_rounds": null,
+      "xgbclassifier__enable_categorical": false,
+      "xgbclassifier__eval_metric": "logloss",
+      "xgbclassifier__feature_types": null,
+      "xgbclassifier__gamma": null,
+      "xgbclassifier__grow_policy": null,
+      "xgbclassifier__importance_type": null,
+      "xgbclassifier__interaction_constraints": null,
+      "xgbclassifier__learning_rate": 0.05,
+      "xgbclassifier__max_bin": null,
+      "xgbclassifier__max_cat_threshold": null,
+      "xgbclassifier__max_cat_to_onehot": null,
+      "xgbclassifier__max_delta_step": null,
+      "xgbclassifier__max_depth": 2,
+      "xgbclassifier__max_leaves": null,
+      "xgbclassifier__min_child_weight": 40,
+      "xgbclassifier__missing": null,
+      "xgbclassifier__monotone_constraints": null,
+      "xgbclassifier__multi_strategy": null,
+      "xgbclassifier__n_estimators": 120,
+      "xgbclassifier__n_jobs": 4,
+      "xgbclassifier__num_parallel_tree": null,
+      "xgbclassifier__random_state": 42,
+      "xgbclassifier__reg_alpha": null,
+      "xgbclassifier__reg_lambda": 15,
+      "xgbclassifier__sampling_method": null,
+      "xgbclassifier__scale_pos_weight": null,
+      "xgbclassifier__subsample": 0.85,
+      "xgbclassifier__tree_method": "hist",
+      "xgbclassifier__validate_parameters": null,
+      "xgbclassifier__verbosity": null
+    }
+  },
+  {
+    "seed": 71203,
+    "name": "lr_C1",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 131,
+      "TP": 6,
+      "TN": 5861,
+      "FP": 8,
+      "FN": 125,
+      "precision": 0.42857142857142855,
+      "total_alerts": 14,
+      "false_alerts": 8,
+      "recall": 0.04580152671755725,
+      "f1": 0.08275862068965517,
+      "accuracy": 0.9778333333333333,
+      "roc_auc": 0.7772485526878841,
+      "average_precision": 0.19181632217834638,
+      "alerts_per_1000": 2.3333333333333335,
+      "false_alerts_per_1000": 1.3333333333333333,
+      "prevalence": 0.021833333333333333,
+      "confusion_matrix": [
+        [
+          5861,
+          8
+        ],
+        [
+          125,
+          6
+        ]
+      ]
+    },
+    "seconds": 0.07266633300059766,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(C=1, max_iter=1500, random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(C=1, max_iter=1500, random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 1,
+      "logisticregression__class_weight": null,
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    }
+  },
+  {
+    "seed": 71203,
+    "name": "lr_C01",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 131,
+      "TP": 4,
+      "TN": 5864,
+      "FP": 5,
+      "FN": 127,
+      "precision": 0.4444444444444444,
+      "total_alerts": 9,
+      "false_alerts": 5,
+      "recall": 0.030534351145038167,
+      "f1": 0.05714285714285714,
+      "accuracy": 0.978,
+      "roc_auc": 0.7763289843517303,
+      "average_precision": 0.16569049779002348,
+      "alerts_per_1000": 1.5,
+      "false_alerts_per_1000": 0.8333333333333334,
+      "prevalence": 0.021833333333333333,
+      "confusion_matrix": [
+        [
+          5864,
+          5
+        ],
+        [
+          127,
+          4
+        ]
+      ]
+    },
+    "seconds": 0.06440258300062851,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(C=0.1, max_iter=1500, random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(C=0.1, max_iter=1500, random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 0.1,
+      "logisticregression__class_weight": null,
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    }
+  },
+  {
+    "seed": 71203,
+    "name": "xgb_default",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 131,
+      "TP": 12,
+      "TN": 5859,
+      "FP": 10,
+      "FN": 119,
+      "precision": 0.5454545454545454,
+      "total_alerts": 22,
+      "false_alerts": 10,
+      "recall": 0.0916030534351145,
+      "f1": 0.1568627450980392,
+      "accuracy": 0.9785,
+      "roc_auc": 0.7712420935982695,
+      "average_precision": 0.2653239787873737,
+      "alerts_per_1000": 3.6666666666666665,
+      "false_alerts_per_1000": 1.6666666666666667,
+      "prevalence": 0.021833333333333333,
+      "confusion_matrix": [
+        [
+          5859,
+          10
+        ],
+        [
+          119,
+          12
+        ]
+      ]
+    },
+    "seconds": 0.1136789169995609,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "xgbclassifier",
+          "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.1, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=3,\n              max_leaves=None, min_child_weight=1, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=80,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+      "xgbclassifier": "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.1, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=3,\n              max_leaves=None, min_child_weight=1, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=80,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)",
+      "simpleimputer__add_indicator": false,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "xgbclassifier__objective": "binary:logistic",
+      "xgbclassifier__base_score": null,
+      "xgbclassifier__booster": null,
+      "xgbclassifier__callbacks": null,
+      "xgbclassifier__colsample_bylevel": null,
+      "xgbclassifier__colsample_bynode": null,
+      "xgbclassifier__colsample_bytree": 0.85,
+      "xgbclassifier__device": null,
+      "xgbclassifier__early_stopping_rounds": null,
+      "xgbclassifier__enable_categorical": false,
+      "xgbclassifier__eval_metric": "logloss",
+      "xgbclassifier__feature_types": null,
+      "xgbclassifier__gamma": null,
+      "xgbclassifier__grow_policy": null,
+      "xgbclassifier__importance_type": null,
+      "xgbclassifier__interaction_constraints": null,
+      "xgbclassifier__learning_rate": 0.1,
+      "xgbclassifier__max_bin": null,
+      "xgbclassifier__max_cat_threshold": null,
+      "xgbclassifier__max_cat_to_onehot": null,
+      "xgbclassifier__max_delta_step": null,
+      "xgbclassifier__max_depth": 3,
+      "xgbclassifier__max_leaves": null,
+      "xgbclassifier__min_child_weight": 1,
+      "xgbclassifier__missing": null,
+      "xgbclassifier__monotone_constraints": null,
+      "xgbclassifier__multi_strategy": null,
+      "xgbclassifier__n_estimators": 80,
+      "xgbclassifier__n_jobs": 4,
+      "xgbclassifier__num_parallel_tree": null,
+      "xgbclassifier__random_state": 42,
+      "xgbclassifier__reg_alpha": null,
+      "xgbclassifier__reg_lambda": 1,
+      "xgbclassifier__sampling_method": null,
+      "xgbclassifier__scale_pos_weight": null,
+      "xgbclassifier__subsample": 0.85,
+      "xgbclassifier__tree_method": "hist",
+      "xgbclassifier__validate_parameters": null,
+      "xgbclassifier__verbosity": null
+    }
+  },
+  {
+    "seed": 71203,
+    "name": "xgb_regularized",
+    "validation": {
+      "threshold": 0.5,
+      "n": 6000,
+      "positives": 131,
+      "TP": 0,
+      "TN": 5869,
+      "FP": 0,
+      "FN": 131,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9781666666666666,
+      "roc_auc": 0.7892588695422579,
+      "average_precision": 0.20831514302247428,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0,
+      "prevalence": 0.021833333333333333,
+      "confusion_matrix": [
+        [
+          5869,
+          0
+        ],
+        [
+          131,
+          0
+        ]
+      ]
+    },
+    "seconds": 0.12274004100072489,
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "xgbclassifier",
+          "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.05, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=2,\n              max_leaves=None, min_child_weight=40, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=120,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(keep_empty_features=True, strategy='median')",
+      "xgbclassifier": "XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=None,\n              colsample_bytree=0.85, device=None, early_stopping_rounds=None,\n              enable_categorical=False, eval_metric='logloss',\n              feature_types=None, gamma=None, grow_policy=None,\n              importance_type=None, interaction_constraints=None,\n              learning_rate=0.05, max_bin=None, max_cat_threshold=None,\n              max_cat_to_onehot=None, max_delta_step=None, max_depth=2,\n              max_leaves=None, min_child_weight=40, missing=nan,\n              monotone_constraints=None, multi_strategy=None, n_estimators=120,\n              n_jobs=4, num_parallel_tree=None, random_state=42, ...)",
+      "simpleimputer__add_indicator": false,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "xgbclassifier__objective": "binary:logistic",
+      "xgbclassifier__base_score": null,
+      "xgbclassifier__booster": null,
+      "xgbclassifier__callbacks": null,
+      "xgbclassifier__colsample_bylevel": null,
+      "xgbclassifier__colsample_bynode": null,
+      "xgbclassifier__colsample_bytree": 0.85,
+      "xgbclassifier__device": null,
+      "xgbclassifier__early_stopping_rounds": null,
+      "xgbclassifier__enable_categorical": false,
+      "xgbclassifier__eval_metric": "logloss",
+      "xgbclassifier__feature_types": null,
+      "xgbclassifier__gamma": null,
+      "xgbclassifier__grow_policy": null,
+      "xgbclassifier__importance_type": null,
+      "xgbclassifier__interaction_constraints": null,
+      "xgbclassifier__learning_rate": 0.05,
+      "xgbclassifier__max_bin": null,
+      "xgbclassifier__max_cat_threshold": null,
+      "xgbclassifier__max_cat_to_onehot": null,
+      "xgbclassifier__max_delta_step": null,
+      "xgbclassifier__max_depth": 2,
+      "xgbclassifier__max_leaves": null,
+      "xgbclassifier__min_child_weight": 40,
+      "xgbclassifier__missing": null,
+      "xgbclassifier__monotone_constraints": null,
+      "xgbclassifier__multi_strategy": null,
+      "xgbclassifier__n_estimators": 120,
+      "xgbclassifier__n_jobs": 4,
+      "xgbclassifier__num_parallel_tree": null,
+      "xgbclassifier__random_state": 42,
+      "xgbclassifier__reg_alpha": null,
+      "xgbclassifier__reg_lambda": 15,
+      "xgbclassifier__sampling_method": null,
+      "xgbclassifier__scale_pos_weight": null,
+      "xgbclassifier__subsample": 0.85,
+      "xgbclassifier__tree_method": "hist",
+      "xgbclassifier__validate_parameters": null,
+      "xgbclassifier__verbosity": null
+    }
+  }
+]

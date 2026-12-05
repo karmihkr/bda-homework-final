@@ -1,0 +1,13 @@
+{
+  "saved_model_prediction_match": "PASS",
+  "baseline_metrics_reproduced": "PASS",
+  "baseline_all_operational_policies_recomputed": "PASS",
+  "artifact_manifest_hashes": "PASS",
+  "fresh_baseline_predictions_and_metrics": "PASS",
+  "feature_schema_and_temporal_guards": "PASS",
+  "frozen_validation_only_selection": "PASS",
+  "thresholds_and_operational_counts": "PASS",
+  "historical_artifact_hashes_unchanged": "PASS",
+  "no_new_untouched_7day_holdout": "BLOCKED: only 6 future days available; original test already inspected",
+  "main_pipeline_model_change": "NOT RUN: promotion criteria unmet; original pipeline retained"
+}

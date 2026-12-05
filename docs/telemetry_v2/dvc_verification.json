@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "local_restore": "all canonical SHA-256 match",
+  "target": "data/telemetry_v2/canonical.dvc",
+  "remote_upload": "NOT RUN: pending author dvc push",
+  "canonical_bytes": 69527706
+}

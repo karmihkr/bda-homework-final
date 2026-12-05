@@ -1,0 +1,8 @@
+{
+  "final_bda/model_improvement.py": "6ad81895035f31d933aa1d006cd6702f49d9ef464342bb4ac17fd5bd913e3511",
+  "final_bda/experimental_features.py": "77c58e959649c7f67844676e42a68d7ed9caf9a1c7ca8e13e74faf46eeef1ada",
+  "scripts/check_model_improvement.py": "b385e1fc08e4c006ad7fc1ef9bad55567206246339f831f1d18d8cc1e00a387f",
+  "tests/test_model_improvement.py": "08d11dd5d40c7b065ab1e29bb08b0b694c6576e209d261f7fc778aa0a9b503fd",
+  "scripts/build_presentation.py": "6091d6a60a879612c8904c646ee2bae4e2ec9e6f7db186dfbe60e7b75a58f98f",
+  "scripts/check_model_reproduction.py": "ce73e5a60b95a900b2b60662f20b54a16a73785d209d71a5f453ddb0f417de74"
+}

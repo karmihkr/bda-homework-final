@@ -1,0 +1,193 @@
+{
+  "selected": {
+    "name": "lr_original_C01",
+    "feature_group": "original",
+    "features": [
+      "mean_load",
+      "max_load",
+      "std_load",
+      "mean_latency",
+      "max_latency",
+      "std_latency",
+      "mean_error_rate",
+      "max_error_rate",
+      "error_rate_slope",
+      "error_count",
+      "warning_count",
+      "measurement_count",
+      "days_since_error",
+      "days_since_measurement",
+      "observed_days"
+    ],
+    "fit_seconds": 0.2524709590002203,
+    "validation": {
+      "threshold": 0.5,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 1316,
+      "TN": 39040,
+      "FP": 46796,
+      "FN": 1101,
+      "precision": 0.027352843365480547,
+      "total_alerts": 48112,
+      "false_alerts": 46796,
+      "recall": 0.5444766239139429,
+      "f1": 0.05208889944388371,
+      "accuracy": 0.45727623990119315,
+      "roc_auc": 0.5019898574805737,
+      "average_precision": 0.027965292176009893,
+      "alerts_per_1000": 545.1599379057935,
+      "false_alerts_per_1000": 530.2482635151213,
+      "prevalence": 0.027387170974357812,
+      "confusion_matrix": [
+        [
+          39040,
+          46796
+        ],
+        [
+          1101,
+          1316
+        ]
+      ]
+    },
+    "validation_dates": [
+      {
+        "cutoff": "2025-11-19 00:00:00+00:00",
+        "threshold": 0.5,
+        "n": 44132,
+        "positives": 1416,
+        "TP": 778,
+        "TN": 19597,
+        "FP": 23119,
+        "FN": 638,
+        "precision": 0.03255638783110851,
+        "total_alerts": 23897,
+        "false_alerts": 23119,
+        "recall": 0.5494350282485876,
+        "f1": 0.061470390708331685,
+        "accuracy": 0.4616831324209191,
+        "roc_auc": 0.5098590487005755,
+        "average_precision": 0.03384794789260137,
+        "alerts_per_1000": 541.4891688570652,
+        "false_alerts_per_1000": 523.86023746941,
+        "prevalence": 0.03208556149732621,
+        "confusion_matrix": [
+          [
+            19597,
+            23119
+          ],
+          [
+            638,
+            778
+          ]
+        ]
+      },
+      {
+        "cutoff": "2025-11-26 00:00:00+00:00",
+        "threshold": 0.5,
+        "n": 44121,
+        "positives": 1001,
+        "TP": 538,
+        "TN": 19443,
+        "FP": 23677,
+        "FN": 463,
+        "precision": 0.022217633698121,
+        "total_alerts": 24215,
+        "false_alerts": 23677,
+        "recall": 0.5374625374625375,
+        "f1": 0.042671319796954314,
+        "accuracy": 0.452868248679767,
+        "roc_auc": 0.49228554376977385,
+        "average_precision": 0.022362104375719553,
+        "alerts_per_1000": 548.8316221300514,
+        "false_alerts_per_1000": 536.6378821876204,
+        "prevalence": 0.02268760907504363,
+        "confusion_matrix": [
+          [
+            19443,
+            23677
+          ],
+          [
+            463,
+            538
+          ]
+        ]
+      }
+    ],
+    "parameters": {
+      "memory": null,
+      "steps": [
+        [
+          "simpleimputer",
+          "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')"
+        ],
+        [
+          "standardscaler",
+          "StandardScaler()"
+        ],
+        [
+          "logisticregression",
+          "LogisticRegression(C=0.1, class_weight='balanced', max_iter=1500,\n                   random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "simpleimputer": "SimpleImputer(add_indicator=True, keep_empty_features=True, strategy='median')",
+      "standardscaler": "StandardScaler()",
+      "logisticregression": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=1500,\n                   random_state=42)",
+      "simpleimputer__add_indicator": true,
+      "simpleimputer__copy": true,
+      "simpleimputer__fill_value": null,
+      "simpleimputer__keep_empty_features": true,
+      "simpleimputer__missing_values": null,
+      "simpleimputer__strategy": "median",
+      "standardscaler__copy": true,
+      "standardscaler__with_mean": true,
+      "standardscaler__with_std": true,
+      "logisticregression__C": 0.1,
+      "logisticregression__class_weight": "balanced",
+      "logisticregression__dual": false,
+      "logisticregression__fit_intercept": true,
+      "logisticregression__intercept_scaling": 1,
+      "logisticregression__l1_ratio": 0.0,
+      "logisticregression__max_iter": 1500,
+      "logisticregression__n_jobs": null,
+      "logisticregression__penalty": "deprecated",
+      "logisticregression__random_state": 42,
+      "logisticregression__solver": "lbfgs",
+      "logisticregression__tol": 0.0001,
+      "logisticregression__verbose": 0,
+      "logisticregression__warm_start": false
+    }
+  },
+  "thresholds": {
+    "10": 0.5259652512706497,
+    "20": 0.5210586738831877,
+    "50": 0.5162173142244701
+  },
+  "protocol": {
+    "experiment": "model_improvement_v1",
+    "seed": 42,
+    "primary_task": "future WARN or ERROR within 7 days; original population and splits unchanged",
+    "feature_history": "7 days; optional 1/3 day changes and past-only 30 day baselines",
+    "selection": "maximum pooled validation Average Precision; deterministic candidate order resolves ties",
+    "search_budget": "10 prespecified challengers + original 3-model baseline with 2 XGBoost search candidates",
+    "test_access": "evaluate only the single validation-selected challenger after writing selection_frozen.json; no candidate test leaderboard",
+    "secondary_tasks": "WARN and ERROR, horizons 1/3/7; fixed LogisticRegression C=0.1, original features, no horizon selection",
+    "thresholds": "0.5 and validation-selected thresholds at 10/20/50 alerts per 1000; no test threshold selection",
+    "capacity_policy": "separately apply fixed top-K capacity per cutoff, ranked by scores; tie break row_id, never y",
+    "cooldown": "compare 0 and 14 days; report removed FP and lost TP; do not select policy using test",
+    "uncertainty": "100 paired bootstrap resamples clustered by node for selected versus saved baseline; only 2 test dates limit generalization",
+    "promotion": "require validation AP gain, positive lower bounds of paired test delta ROC-AUC and AP, and genuinely unseen 7-day future holdout; otherwise retain existing pipeline",
+    "test_limitation": "original test was inspected historically; never call it untouched",
+    "preserve": "do not modify original data/features.parquet or historical results; never publish DVC data"
+  },
+  "test_used_for_selection": false,
+  "model_fit_splits": [
+    "train"
+  ],
+  "selected_on": [
+    "validation"
+  ],
+  "selection_metric": "average_precision"
+}

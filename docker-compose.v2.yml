@@ -1,0 +1,18 @@
+services:
+  v2:
+    image: bda-final:local
+    build: .
+    profiles: [v2]
+    command: [python, -m, final_bda.pipeline_v2]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-bda}:${POSTGRES_PASSWORD:-bda_local_only}@db:5432/${POSTGRES_DB:-bda}
+    depends_on:
+      db:
+        condition: service_healthy
+      pipeline:
+        condition: service_completed_successfully
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts/telemetry_v2:/app/artifacts/telemetry_v2:ro
+      - ./docs/telemetry_v2:/app/docs/telemetry_v2:ro
+    restart: 'no'

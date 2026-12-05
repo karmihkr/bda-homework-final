@@ -1,0 +1,6 @@
+{
+  "71201": "PASS: actual models → saved validation/test predictions → metrics and thresholds",
+  "71202": "PASS: actual models → saved validation/test predictions → metrics and thresholds",
+  "71203": "PASS: actual models → saved validation/test predictions → metrics and thresholds",
+  "artifacts": "PASS: hashes match"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "project": "bda-improvement-check",
+  "image_build": "PASS",
+  "pipeline_exit_code": 0,
+  "postgresql_health": "healthy",
+  "bi_health": "healthy",
+  "http_health_status": 200,
+  "before_repeat": {
+    "runs": 1,
+    "model_metrics": 3,
+    "predictions": 240
+  },
+  "after_repeat": {
+    "runs": 1,
+    "model_metrics": 3,
+    "predictions": 240
+  },
+  "read_dashboard": "PASS: 1 run, 3 metrics, 240 test rows",
+  "main_postgres_volume": "preserved; separate project/volume",
+  "full_dataset_runtime": "NOT RUN in current session; historical full Compose evidence retained"
+}

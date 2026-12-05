@@ -1,0 +1,75 @@
+{
+  "version": "telemetry_v2_b1",
+  "seeds": [
+    71201,
+    71202,
+    71203
+  ],
+  "pilot_seed": 71000,
+  "pilot_nodes": 1000,
+  "pilot_days": 126,
+  "nodes": 1200,
+  "days": 252,
+  "start": "2026-01-01",
+  "degradation_start_daily": 0.008,
+  "degradation_recovery_daily": 0.045,
+  "health_increment": 0.13,
+  "base_hazard": 0.0007,
+  "sudden_hazard": 0.0006,
+  "health_hazard_coefficient": 1.1,
+  "false_spike_daily": 0.025,
+  "missing_daily": 0.1,
+  "gap_start_daily": 0.008,
+  "recovery_days_min": 1,
+  "recovery_days_max": 6,
+  "train_cutoff_days": [
+    35,
+    42,
+    49,
+    56,
+    63,
+    70,
+    77,
+    84,
+    91,
+    98,
+    105,
+    112,
+    119
+  ],
+  "validation_cutoff_days": [
+    140,
+    147,
+    154,
+    161,
+    168
+  ],
+  "test_cutoff_days": [
+    189,
+    196,
+    203,
+    210,
+    217,
+    224,
+    231,
+    238
+  ],
+  "selection": "maximum validation ROC-AUC; AP tie-break; fixed candidate order",
+  "candidate_names": [
+    "lr_C1",
+    "lr_C01",
+    "xgb_default",
+    "xgb_regularized"
+  ],
+  "negative_controls": "fixed LR: shuffled training labels, and independently permuted train/validation/test features; no selection on controls",
+  "test_rule": "freeze winner and thresholds for ALL seeds before reading ANY test predictions; never change simulator after test",
+  "alert_budgets": [
+    10,
+    20,
+    50
+  ],
+  "threshold_rule": "maximum validation recall under budget, then fewer FP; separate label-free fixed top-K policy",
+  "label": "simulated incident onset in [cutoff,cutoff+7days)",
+  "feature_history": "observable telemetry timestamp<cutoff, maximum28days; operational incident registry available at onset+1day",
+  "model_seed": 42
+}

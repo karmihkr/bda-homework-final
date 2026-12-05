@@ -21,7 +21,8 @@ for slide in prs.slides:
         assert shape.top+shape.height <= prs.slide_height+10
 pdf=PdfReader(root/'presentation/BDA_Final_Defense.pdf')
 assert len(pdf.pages)==6
-for page in pdf.pages:
-    assert 'Карина' in page.extract_text()
+assert 'Карина' in pdf.pages[0].extract_text()
+for page in pdf.pages[1:]:
+    assert 'Карина' not in page.extract_text() and 'B24-CBS-01' not in page.extract_text()
 assert Image.open(root/'architecture.png').width >= 1200
 print('PASS: ссылки README/architecture, PPTX 6 слайдов + notes, PDF 6 страниц, границы объектов, PNG')

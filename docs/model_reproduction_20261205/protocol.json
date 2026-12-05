@@ -1,0 +1,17 @@
+{
+  "experiment": "model_improvement_v1",
+  "seed": 42,
+  "primary_task": "future WARN or ERROR within 7 days; original population and splits unchanged",
+  "feature_history": "7 days; optional 1/3 day changes and past-only 30 day baselines",
+  "selection": "maximum pooled validation Average Precision; deterministic candidate order resolves ties",
+  "search_budget": "10 prespecified challengers + original 3-model baseline with 2 XGBoost search candidates",
+  "test_access": "evaluate only the single validation-selected challenger after writing selection_frozen.json; no candidate test leaderboard",
+  "secondary_tasks": "WARN and ERROR, horizons 1/3/7; fixed LogisticRegression C=0.1, original features, no horizon selection",
+  "thresholds": "0.5 and validation-selected thresholds at 10/20/50 alerts per 1000; no test threshold selection",
+  "capacity_policy": "separately apply fixed top-K capacity per cutoff, ranked by scores; tie break row_id, never y",
+  "cooldown": "compare 0 and 14 days; report removed FP and lost TP; do not select policy using test",
+  "uncertainty": "100 paired bootstrap resamples clustered by node for selected versus saved baseline; only 2 test dates limit generalization",
+  "promotion": "require validation AP gain, positive lower bounds of paired test delta ROC-AUC and AP, and genuinely unseen 7-day future holdout; otherwise retain existing pipeline",
+  "test_limitation": "original test was inspected historically; never call it untouched",
+  "preserve": "do not modify original data/features.parquet or historical results; never publish DVC data"
+}
