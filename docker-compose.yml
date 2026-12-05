@@ -1,0 +1,45 @@
+name: bda-final
+x-app: &app
+  image: bda-final:local
+  build: .
+  environment: &environment
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-bda}:${POSTGRES_PASSWORD:-bda_local_only}@db:5432/${POSTGRES_DB:-bda}
+    PIPELINE_MODE: ${PIPELINE_MODE:-demo}
+    SEARCH_COUNT: ${SEARCH_COUNT:-2}
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bda}
+      POSTGRES_USER: ${POSTGRES_USER:-bda}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bda_local_only}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  pipeline:
+    <<: *app
+    volumes:
+      - ./data:/app/data:ro
+      - ./outputs:/app/outputs
+    restart: 'no'
+  bi:
+    <<: *app
+    command: [python, -m, streamlit, run, final_bda/dashboard.py, --server.address=0.0.0.0, --server.port=8501, --server.headless=true]
+    ports:
+      - '127.0.0.1:${BI_PORT:-8501}:8501'
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  postgres_data:

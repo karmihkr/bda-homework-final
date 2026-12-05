@@ -1,0 +1,359 @@
+{
+  "rows": 388622,
+  "columns": 29,
+  "schema": {
+    "node_id": "string",
+    "mean_load": "float64",
+    "max_load": "float64",
+    "std_load": "float64",
+    "mean_latency": "float64",
+    "max_latency": "float64",
+    "std_latency": "float64",
+    "mean_error_rate": "float64",
+    "max_error_rate": "float64",
+    "error_count": "int64",
+    "warning_count": "int64",
+    "measurement_count": "int64",
+    "hist_min": "datetime64[ns, UTC]",
+    "hist_max": "datetime64[ns, UTC]",
+    "observed_days": "int64",
+    "error_rate_slope": "float64",
+    "days_since_error": "float64",
+    "days_since_measurement": "float64",
+    "future_events": "int64",
+    "label_min": "datetime64[ns, UTC]",
+    "label_max": "datetime64[ns, UTC]",
+    "future_measurements": "int64",
+    "target": "int8",
+    "cutoff": "datetime64[ns, UTC]",
+    "history_start": "datetime64[ns, UTC]",
+    "label_end": "datetime64[ns, UTC]",
+    "node_code": "object",
+    "row_id": "object",
+    "split": "object"
+  },
+  "sha256": "d165e58c35c5574668e806ceb44c314078b9bc9974121b674e75fd4bc99a0418",
+  "provenance": {
+    "mode": "full",
+    "fingerprint": "30c047c5482328431d4087957d56d551c23de9d0ff3dff4928d44d5c45545b1e",
+    "inputs": {
+      "config": {
+        "project_name": "telemetry-future-warning-risk",
+        "random_state": 42,
+        "history_window_days": 7,
+        "prediction_horizon_days": 7,
+        "split_days": {
+          "train": [
+            7,
+            14,
+            21,
+            28,
+            35
+          ],
+          "validation": [
+            49,
+            56
+          ],
+          "test": [
+            70,
+            77
+          ]
+        },
+        "features": [
+          "mean_load",
+          "max_load",
+          "std_load",
+          "mean_latency",
+          "max_latency",
+          "std_latency",
+          "mean_error_rate",
+          "max_error_rate",
+          "error_rate_slope",
+          "error_count",
+          "warning_count",
+          "measurement_count",
+          "days_since_error",
+          "days_since_measurement",
+          "observed_days"
+        ],
+        "search_count": 16,
+        "xgboost_search_space": {
+          "n_estimators": [
+            60,
+            120,
+            200
+          ],
+          "max_depth": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "learning_rate": [
+            0.025,
+            0.06,
+            0.15
+          ],
+          "subsample": [
+            0.65,
+            0.85,
+            1.0
+          ],
+          "colsample_bytree": [
+            0.65,
+            0.85,
+            1.0
+          ],
+          "min_child_weight": [
+            5,
+            20,
+            80
+          ],
+          "reg_alpha": [
+            0.0,
+            1.0,
+            5.0
+          ],
+          "reg_lambda": [
+            1.0,
+            10.0,
+            40.0
+          ]
+        },
+        "baseline_xgboost": {
+          "n_estimators": 120,
+          "max_depth": 3,
+          "learning_rate": 0.06,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "min_child_weight": 20,
+          "reg_alpha": 1.0,
+          "reg_lambda": 10.0
+        },
+        "logistic_regression": {
+          "max_iter": 1500,
+          "class_weight": "balanced"
+        },
+        "xgboost_runtime": {
+          "n_jobs": 4,
+          "tree_method": "hist"
+        },
+        "alert_policy": {
+          "max_alerts_per_1000": 20.0,
+          "desired_recall": 0.6,
+          "criterion": "Максимальная полнота при <=20 тревог на 1000; затем меньше FP, затем больший порог",
+          "status": "Гипотетическая ёмкость; при недостижении полноты — только теневой пилот"
+        },
+        "cooldown_days": 14,
+        "shap_sample_size": 1600,
+        "paths": {
+          "dataset": "dataset",
+          "output": "processed/telemetry_failure"
+        }
+      },
+      "data": {
+        "late_delivery/telemetry/dt=2025-11-07/telemetry.jsonl": "bb4582ca2de4d4f1d239baefc1aa33e596e182215b7efc741bb61953563128a7",
+        "late_delivery/telemetry/dt=2025-11-19/telemetry.jsonl": "f02951ecc0c0897ae37d37187bb34010462091156b07c27edd24a70f83873754",
+        "late_delivery/telemetry/dt=2025-12-11/telemetry.jsonl": "2d8ed7b5227b1ecd61f58ae36f4f9f7efbd348a76cf89b4271ff07cd553e61c3",
+        "raw/telemetry/dt=2025-10-01/telemetry.jsonl": "4528af8d9996050f964e4c2a59e43ce165d92175dbca718ac18c5df1172aeb5c",
+        "raw/telemetry/dt=2025-10-02/telemetry.jsonl": "ddab935f683bb33cd8bf250ef501914441bfcfa009a941c749a7134c7c8371a1",
+        "raw/telemetry/dt=2025-10-03/telemetry.jsonl": "ac4d7316a83589daa17d4c70e8040db18c5badfab16098dcec2a3b602977f8ca",
+        "raw/telemetry/dt=2025-10-04/telemetry.jsonl": "4a87f3c59e5ccd5f9dfee6fbbfc0a79735e0b4e953c3169a18a1d6877a29a545",
+        "raw/telemetry/dt=2025-10-05/telemetry.jsonl": "4494d7edc6a8d7c41d559bc05e9975032aa7c1dffc0ce7ffd92d4c26a14842c0",
+        "raw/telemetry/dt=2025-10-06/telemetry.jsonl": "429f646fe184b4bbac3f7f614fb8b60c6ab3f53dc5a8ff124b61f7c0fd91d884",
+        "raw/telemetry/dt=2025-10-07/telemetry.jsonl": "5f0983b93645d08cd61939e1c58c8a391b7d549e14fee3cd8c1bc46523986ff4",
+        "raw/telemetry/dt=2025-10-08/telemetry.jsonl": "b88f0ab01907f8237f0e2c1c33abc8729121d91fc9c68f7640cc8b85207b7669",
+        "raw/telemetry/dt=2025-10-09/telemetry.jsonl": "96e09f0e13886cd4fbf5e48bbdef56fa4af56d5a74f774234cf164a1c2285cd1",
+        "raw/telemetry/dt=2025-10-10/telemetry.jsonl": "089e28d244e34e0bd19b4ee25849c941946b5f1b4eeb330b54780cba915a6776",
+        "raw/telemetry/dt=2025-10-11/telemetry.jsonl": "787c86e21c824674b1c410f8e2618ccb9b78d01ea4936baff41561664e44cb01",
+        "raw/telemetry/dt=2025-10-12/telemetry.jsonl": "9339706551a03e6e92f34410e354cdea47bcea3009df038aa5e6f6000822dce0",
+        "raw/telemetry/dt=2025-10-13/telemetry.jsonl": "e08271db879ed8f93b1e4908f4c76d51a84d0861df10fbc637516b0962621df2",
+        "raw/telemetry/dt=2025-10-14/telemetry.jsonl": "4ad5d38149ddc827d8bf17a803d82818702ec0ab7911f7570aa72bde79df9c83",
+        "raw/telemetry/dt=2025-10-15/telemetry.jsonl": "43ad459306118ceee764a700a3b20ace80a67b0a121beabdc31b4ca6b6a52c15",
+        "raw/telemetry/dt=2025-10-16/telemetry.jsonl": "c34cd471a3900600c8ebc466e1055d6b573abdd953d12d3ecdec2cc470c53ff0",
+        "raw/telemetry/dt=2025-10-17/telemetry.jsonl": "7e9c428cdad3dedff5bba3706e5248e94e3967cdddc0498c6ac99c0b74441646",
+        "raw/telemetry/dt=2025-10-18/telemetry.jsonl": "4449d1d4adff05bd2be0dbafd0913780e3a6226a1d7a6d1dcee9eb258461eab0",
+        "raw/telemetry/dt=2025-10-19/telemetry.jsonl": "1e4dc4912a63ff275d6a999ee1e68298fd8fd9154c68c5b8fa911a23d3927fa5",
+        "raw/telemetry/dt=2025-10-20/telemetry.jsonl": "0d97d5732556fc94246bb438cdd17540e71c92c1e5c232de2dfd8cb8603b1756",
+        "raw/telemetry/dt=2025-10-21/telemetry.jsonl": "0cb6c987fc443586049288c89480979f1142dd830f2a24afa515aed193a4e61e",
+        "raw/telemetry/dt=2025-10-22/telemetry.jsonl": "bba4ae0b90983121fb39d21c91ca429d3abaa41b0d97a744bee28ee558384d0d",
+        "raw/telemetry/dt=2025-10-23/telemetry.jsonl": "ea22a51ada284bd228fd08ba2b1e1c33af6081a4613b40f941c6fb0b17acf1cd",
+        "raw/telemetry/dt=2025-10-24/telemetry.jsonl": "6ba5719be7527eaddb5ccbd234c1c7d8b0b097f8630b5c00d68f311387d2bd65",
+        "raw/telemetry/dt=2025-10-25/telemetry.jsonl": "2d7c602fc87757a532b8f3383a18a7d036065c92870175993164900a6e75352f",
+        "raw/telemetry/dt=2025-10-26/telemetry.jsonl": "57ad2902e89d89c3c50f14a2548ef653057d61fddb31628481947b0326023e48",
+        "raw/telemetry/dt=2025-10-27/telemetry.jsonl": "42d358c1c5c4c3788150835e41e9d328947da1f24d92f38f8182523f6d9da2da",
+        "raw/telemetry/dt=2025-10-28/telemetry.jsonl": "a89272889e64a23489860058e247c7b5fba36f0dbf4fd4becd9281c57fc4bdce",
+        "raw/telemetry/dt=2025-10-29/telemetry.jsonl": "3955c56cda9063a4e4da8641c3f5ed542d78378a1947c39bbd9aed07d262e033",
+        "raw/telemetry/dt=2025-10-30/telemetry.jsonl": "239c44423297474966c46faf22120b901ddebfa766c2f56a77004697bb1ad33c",
+        "raw/telemetry/dt=2025-10-31/telemetry.jsonl": "af40b33b1081410a0138624f156a87132eba1afdf2baf2760bce93c885842568",
+        "raw/telemetry/dt=2025-11-01/telemetry.jsonl": "ff1bfa84f481ff5fd3befe50c3c0a97e01c0f7c0309f5d46db2001bd2ce97532",
+        "raw/telemetry/dt=2025-11-02/telemetry.jsonl": "40b958c61e51318ea3a4173bb0073315912dca7273347be6312f66bf2beb73f7",
+        "raw/telemetry/dt=2025-11-03/telemetry.jsonl": "23c852c66c3215d5e1de2c5915d6fea3dbfc6ecb64fe11e5eb0b0bc816618358",
+        "raw/telemetry/dt=2025-11-04/telemetry.jsonl": "70689e5a3d0df382c1fd190f8f12442ac73963cca317e10034f00a36ae8a732c",
+        "raw/telemetry/dt=2025-11-05/telemetry.jsonl": "0aec66358e831fb35c60f918cfcc1c1cb74abb13263743bee415f0cee97f7a08",
+        "raw/telemetry/dt=2025-11-06/telemetry.jsonl": "25ffa770b1f431fed25ec4b144b43fa047e1bf496692b62338124b1e4f91394a",
+        "raw/telemetry/dt=2025-11-08/telemetry.jsonl": "451b1eb41f7bb9ec31fbdf51e584b8746ccfd39545a266641d1d8048236895c6",
+        "raw/telemetry/dt=2025-11-09/telemetry.jsonl": "887dd710da1bc34d6c090c95f230c6197d589027f988ee658261837743a223eb",
+        "raw/telemetry/dt=2025-11-10/telemetry.jsonl": "3d91808cb5f9f5529f0fbad4b28e823de8d100f35232b103bb0c2fb076bcff70",
+        "raw/telemetry/dt=2025-11-11/telemetry.jsonl": "1457a33c60c8e91f86904a6cd36729b369f1021a5fe3a4087e1c3332bac17147",
+        "raw/telemetry/dt=2025-11-12/telemetry.jsonl": "0444236bff0000d46598f980c658826cf525791b0217b6d73656cb48561bd546",
+        "raw/telemetry/dt=2025-11-13/telemetry.jsonl": "36dce7e879fc71cb109824dce12b3eedfa23dad50e3a7fde7b8744b360ca4409",
+        "raw/telemetry/dt=2025-11-14/telemetry.jsonl": "6383c399efad91041ed573a568afe3a4c4fb81254dd357c4ecbf9b11dd941f90",
+        "raw/telemetry/dt=2025-11-15/telemetry.jsonl": "90fa14588a13241223bc0a721e30df5747d83a74d9e18dab629fb4fc10a2db15",
+        "raw/telemetry/dt=2025-11-16/telemetry.jsonl": "10e9158eb39e64698d9c7f003fcc2009c601dfeee71d9ab2fee1965e19d5aa39",
+        "raw/telemetry/dt=2025-11-17/telemetry.jsonl": "ea6058128a78ac58ddeeee295e1e104e84767317c849f23573e9963aa4d1b489",
+        "raw/telemetry/dt=2025-11-18/telemetry.jsonl": "e02f1ab666027c83b2d7ce56c5e3e625ae13fc598bfbb3e6b4e13b615996b729",
+        "raw/telemetry/dt=2025-11-20/telemetry.jsonl": "f808469a0a0b624b3deeeb8ab24627e81c976e9019fc283783c464b635e7b4e2",
+        "raw/telemetry/dt=2025-11-21/telemetry.jsonl": "c7a49ed68ab501e2acafe0f4133fd96a77cea3b0c32ed22c359cf50923277b79",
+        "raw/telemetry/dt=2025-11-22/telemetry.jsonl": "c87f4fd198164e2a05cad64c2d59ab25f80a8854a5d121ed205da96764660358",
+        "raw/telemetry/dt=2025-11-23/telemetry.jsonl": "ab4ce85dd5be75a001b4345af494455c5557a3465b30217ff1bdcb092f0297d0",
+        "raw/telemetry/dt=2025-11-24/telemetry.jsonl": "80e7248dac910480d3770b8ba53a82043469ce36d15e92648292c93650995712",
+        "raw/telemetry/dt=2025-11-25/telemetry.jsonl": "27ac22fb3681225b9d613122c4013bf78361c7bca543d49ca45e861ce652db6e",
+        "raw/telemetry/dt=2025-11-26/telemetry.jsonl": "53eee4439fc1fa93da508ad423f5fc826e75051c7f75a3562028d506712d8a68",
+        "raw/telemetry/dt=2025-11-27/telemetry.jsonl": "20f36e2b15cf0d8977bbff70dd9c7faf9064cb71e2153bcd5d773316dc2e328a",
+        "raw/telemetry/dt=2025-11-28/telemetry.jsonl": "2d95f7cb2c42652c361b56eb128169741256a756f774e44d8f40353d1c430256",
+        "raw/telemetry/dt=2025-11-29/telemetry.jsonl": "ce85279913fb8d527ab18f8041ab66cf403084bc7885d8bed18b09a9e0ee5e35",
+        "raw/telemetry/dt=2025-11-30/telemetry.jsonl": "459124b1e643b1a3ee9f1a27111ef7be0ef508b530b9038bc469920d7d90756c",
+        "raw/telemetry/dt=2025-12-01/telemetry.jsonl": "28dcf2025d0ead81e29732ac2587d5640a36dc3ede4dc8ed423c4be345eaa6d4",
+        "raw/telemetry/dt=2025-12-02/telemetry.jsonl": "0bd00eeb3abe878072fb5829854514cefb5a6e86c1411745a4a13311cd1701f9",
+        "raw/telemetry/dt=2025-12-03/telemetry.jsonl": "623b08c9a46e4a626ae587e6dab0e3802019549276beb07c92915968a6d5a0d0",
+        "raw/telemetry/dt=2025-12-04/telemetry.jsonl": "cf32bba1e96f018467daf39ee0d543c59921f21a094234e0f50e38cfe38c7496",
+        "raw/telemetry/dt=2025-12-05/telemetry.jsonl": "4c4cd812692bf19f1c4402fded54f6ce1d4f0235450f4fada14a2746ded2da07",
+        "raw/telemetry/dt=2025-12-06/telemetry.jsonl": "3753c5199ec47557c0df41b3135e58d4f1cea5ef7e8b8cb518551d668db76f17",
+        "raw/telemetry/dt=2025-12-07/telemetry.jsonl": "e1c6d8c90062b34dd9e343b6b5cab32451955e426f940dfd23bafcdb8454b376",
+        "raw/telemetry/dt=2025-12-08/telemetry.jsonl": "6276edc1d21edc787c8f0a6f33e56cdbd94446b3c7721b9e542af2a58b96663e",
+        "raw/telemetry/dt=2025-12-09/telemetry.jsonl": "1ffed4dfe11919347c903b53c88e64e7b41a27a3138e8c9e2a160c1c8f936369",
+        "raw/telemetry/dt=2025-12-10/telemetry.jsonl": "56445a799bf6750bfb13a1322441873f82c56dbf09b058420f0bb7acd888b6ab",
+        "raw/telemetry/dt=2025-12-12/telemetry.jsonl": "d61797f842aaf7e3d6046052c0540199bcea4841870adb0dd81a553dc2c3a655",
+        "raw/telemetry/dt=2025-12-13/telemetry.jsonl": "70c85993b3980fe471d501caad8f33f3e11098ff430a465b921decb9a6c9661f",
+        "raw/telemetry/dt=2025-12-14/telemetry.jsonl": "cdf50a2c60e40a4b0849dbc9707c6ff90e69a5786681738f3dd20bb2efa557f2",
+        "raw/telemetry/dt=2025-12-15/telemetry.jsonl": "aabcd1743b7ed850d3802fa5d3960c1ce7c53cd2b3b9b1109a07157807b82fb6",
+        "raw/telemetry/dt=2025-12-16/telemetry.jsonl": "070fa4633acdec812641cc8e3107b2353b115972108b15c4e25ffb7bfe5003b3",
+        "raw/telemetry/dt=2025-12-17/telemetry.jsonl": "e6c8fc876530ab2803849d457926e1fe3f19ed935008349c161ea34d80bf99b4",
+        "raw/telemetry/dt=2025-12-18/telemetry.jsonl": "78da8e4d648bcb9e303e4576bd3cd3a0cc3cdf38c6ad2d7c31be435d86a24264",
+        "raw/telemetry/dt=2025-12-19/telemetry.jsonl": "b6e22347d4ccfe3cd35601331bfa681655ff82295e1c19a6db67d7507b4354f5",
+        "raw/telemetry/dt=2025-12-20/telemetry.jsonl": "f1b7c4eecc553e908421c49bbc8a7863c52268cb4c82faa75a9e5bbdd8b172ba",
+        "raw/telemetry/dt=2025-12-21/telemetry.jsonl": "e975a7e15cb5b834d0a357a566fba0c69127d1ba3f194261773cc97b83018b4c",
+        "raw/telemetry/dt=2025-12-22/telemetry.jsonl": "fba5fcca12e824a54b9f093eaa39179d81d2c6438df19a5af2e388294478387d",
+        "raw/telemetry/dt=2025-12-23/telemetry.jsonl": "855f0c170d567643621bc60ec53fb6bc1e7ae0487d326258c59fdd2c1b91886f",
+        "raw/telemetry/dt=2025-12-24/telemetry.jsonl": "7d9d9aa1ebb8d403e9f5ada618e0c281a15148a97042c2b808f318df5cbc95cf",
+        "raw/telemetry/dt=2025-12-25/telemetry.jsonl": "8f9131a70852ebe9ba225fc0b315244a590fca30a604c83f01ac34b354c960eb",
+        "raw/telemetry/dt=2025-12-26/telemetry.jsonl": "f080915cc73d5e75256c988e24aa2f4d9235e4e388c96e03b7707994a0e18b8c",
+        "raw/telemetry/dt=2025-12-27/telemetry.jsonl": "13eaa8ac15292ac1f2f67ba75500fbc80aba025425b7cf539c197ab2dc5b9f4b",
+        "raw/telemetry/dt=2025-12-28/telemetry.jsonl": "c04fb65d258936115096aafb1e6b1f1e0572d601e3013d07bf288b79cb2204aa",
+        "raw/telemetry/dt=2025-12-29/telemetry.jsonl": "25ef407a6b4f76607a2bff9b419ab0d351e3b4b8aafb1f2226616e59ba1fcf23"
+      },
+      "code": {
+        "telemetry_failure_modeling.py": "bd762aca3cd80ccfb7cfeb7f9c860e464af9caa770db2566e7b96f43d4844c7d",
+        "telemetry_hw.py": "89923d40c2b79ab3274e22faea6644b215e53b611c6d73e3855eb4c5045cd2d8"
+      }
+    },
+    "source": {
+      "files": 90,
+      "physical_lines": 1849246,
+      "accepted": 1849246,
+      "rejected": 0,
+      "usable_records": 1849246,
+      "nodes": 45000,
+      "schema": [
+        "ts",
+        "node_id",
+        "level",
+        "load_pct",
+        "active_sessions",
+        "error_rate",
+        "latency_ms",
+        "temperature_c",
+        "message"
+      ],
+      "exact_duplicates": 0,
+      "duplicate_node_times": 6,
+      "start": "2025-10-01 00:00:04+00:00",
+      "end": "2025-12-29 23:59:55+00:00",
+      "timezone": "UTC (допущение для наивных дат)",
+      "normalization": {
+        "missing_columns": [],
+        "timestamp_column": "ts",
+        "source_timezone": "UTC",
+        "node_pattern": "ND[0-9]{6}",
+        "missing_node_id": 0,
+        "invalid_node_id": 0,
+        "numeric": {
+          "load_pct": {
+            "source_missing": 0,
+            "malformed": 0,
+            "nonfinite": 0,
+            "domain_invalid": 0,
+            "usable": 1849246
+          },
+          "latency_ms": {
+            "source_missing": 0,
+            "malformed": 0,
+            "nonfinite": 0,
+            "domain_invalid": 0,
+            "usable": 1849246
+          },
+          "error_rate": {
+            "source_missing": 0,
+            "malformed": 0,
+            "nonfinite": 0,
+            "domain_invalid": 0,
+            "usable": 1849246
+          }
+        },
+        "missing_timestamp": 0,
+        "invalid_timestamp": 0
+      },
+      "levels": {
+        "info": 1831239,
+        "warn": 15310,
+        "error": 2697
+      },
+      "level_messages": [
+        {
+          "level": "ERROR",
+          "message": "port flap detected, sessions dropped",
+          "count": 2697
+        },
+        {
+          "level": "INFO",
+          "message": "periodic counters collected",
+          "count": 1831239
+        },
+        {
+          "level": "WARN",
+          "message": "error rate above threshold",
+          "count": 15310
+        }
+      ],
+      "error_days": [
+        "2025-12-06 00:00:00+00:00"
+      ],
+      "late_files": 3,
+      "late_rows": 70079,
+      "label_search": {
+        "reference_files": [
+          "reference/aggregates_daily.csv",
+          "reference/churn_truth.csv",
+          "reference/defect_ledger.csv",
+          "reference/nodes_scd2_truth.csv",
+          "reference/passport.json",
+          "reference/subscribers_scd2_truth.csv"
+        ],
+        "ticket_schema": [
+          "ticket_id",
+          "created_ts",
+          "closed_ts",
+          "subscriber_key",
+          "channel",
+          "category",
+          "text",
+          "resolution_code",
+          "retention_contact"
+        ],
+        "independent_network_incidents": false,
+        "reason": "В reference нет журнала сетевых инцидентов; tickets привязаны к абонентам, не к узлам. passport.broken_day_index — сценарий генератора, не операционный журнал; не используется в X/y."
+      }
+    }
+  }
+}

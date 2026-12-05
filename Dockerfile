@@ -1,15 +1,13 @@
 FROM python:3.12-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
-
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY telemetry_failure_modeling.py telemetry_hw.py config.json README.md architecture.md refactoring_report.md ./
+COPY requirements*.txt constraints.txt ./
+RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked \
+    pip install --timeout 120 --retries 10 pip==26.2.1 && \
+    pip install --timeout 120 --retries 10 --resume-retries 10 -r requirements-app.txt
+COPY telemetry_failure_modeling.py telemetry_hw.py config.json ./
+COPY final_bda ./final_bda
 COPY generator ./generator
-
-ENTRYPOINT ["python", "telemetry_failure_modeling.py"]
-CMD ["--config", "/app/config.json", "--dataset", "/app/dataset", "--output", "/app/processed/telemetry_failure"]
+RUN mkdir -p /app/data /app/outputs
+CMD ["python", "-m", "final_bda.pipeline"]

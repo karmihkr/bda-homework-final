@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "outage_detected_in_browser": true,
+  "recovered_without_bi_restart": true,
+  "preserved_runs": 2
+}

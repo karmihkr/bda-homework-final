@@ -1,0 +1,35 @@
+name: Проверка BDA
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Установить зависимости
+        run: pip install -r requirements-dev.txt
+      - name: Проверить Python
+        run: python -m pytest -q
+      - name: Проверить конфигурацию Compose
+        run: docker compose config --quiet
+      - name: Собрать образ
+        run: docker build -t bda-final:local .
+      - name: Проверить три сервиса и повторный запуск
+        run: python scripts/check_compose.py
+      - name: Журналы и остановка
+        if: always()
+        run: |
+          docker compose logs --no-color
+          docker compose down

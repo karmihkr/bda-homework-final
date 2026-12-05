@@ -1,0 +1,160 @@
+{
+  "threshold": {
+    "threshold": 0.028900453820824623,
+    "policy": {
+      "max_alerts_per_1000": 20.0,
+      "desired_recall": 0.6,
+      "criterion": "Максимальная полнота при <=20 тревог на 1000; затем меньше FP, затем больший порог",
+      "status": "Гипотетическая ёмкость; при недостижении полноты — только теневой пилот"
+    },
+    "desired_recall_reached": false,
+    "selection_split": "validation",
+    "test_used": false,
+    "model_training_split": "train",
+    "validation": {
+      "threshold": 0.028900453820824623,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 43,
+      "TN": 84128,
+      "FP": 1708,
+      "FN": 2374,
+      "precision": 0.024557395773843516,
+      "total_alerts": 1751,
+      "false_alerts": 1708,
+      "recall": 0.01779064956557716,
+      "f1": 0.020633397312859885,
+      "accuracy": 0.9537466148459542,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 19.840685302482637,
+      "false_alerts_per_1000": 19.35344974108529
+    },
+    "f1_threshold": 0.022972429171204567
+  },
+  "search": {
+    "space": {
+      "n_estimators": [
+        60,
+        120,
+        200
+      ],
+      "max_depth": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "learning_rate": [
+        0.025,
+        0.06,
+        0.15
+      ],
+      "subsample": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "min_child_weight": [
+        5,
+        20,
+        80
+      ],
+      "reg_alpha": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "reg_lambda": [
+        1.0,
+        10.0,
+        40.0
+      ],
+      "scale_pos_weight": [
+        1.0,
+        6.124001673435922,
+        37.503396496245976
+      ]
+    },
+    "attempts": 2,
+    "seed": 42,
+    "metric": "validation_average_precision",
+    "strategy": "Фиксированный chronological holdout; train не расширяется validation; refit=False внутри поиска",
+    "selection_splits": [
+      "train",
+      "validation"
+    ],
+    "test_used": false,
+    "search_seconds": 0.777753375004977,
+    "sum_candidate_fit_seconds": 0.7186893329999293,
+    "refit_in_search": false,
+    "best": {
+      "attempt": 1,
+      "params": {
+        "subsample": 1.0,
+        "scale_pos_weight": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "n_estimators": 120,
+        "min_child_weight": 20,
+        "max_depth": 1,
+        "learning_rate": 0.15,
+        "colsample_bytree": 1.0
+      },
+      "fit_seconds": 0.3715504579959088,
+      "validation_ap": 0.027858200287898663,
+      "validation_roc_auc": 0.5034009322952279
+    }
+  },
+  "features": [
+    "mean_load",
+    "max_load",
+    "std_load",
+    "mean_latency",
+    "max_latency",
+    "std_latency",
+    "mean_error_rate",
+    "max_error_rate",
+    "error_rate_slope",
+    "error_count",
+    "warning_count",
+    "measurement_count",
+    "days_since_error",
+    "days_since_measurement",
+    "observed_days"
+  ],
+  "split_days": {
+    "train": [
+      7,
+      14,
+      21,
+      28,
+      35
+    ],
+    "validation": [
+      49,
+      56
+    ],
+    "test": [
+      70,
+      77
+    ]
+  },
+  "baseline_winner": "LogisticRegression",
+  "baseline_params": {
+    "n_estimators": 120,
+    "max_depth": 3,
+    "learning_rate": 0.06,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "min_child_weight": 20,
+    "reg_alpha": 1.0,
+    "reg_lambda": 10.0,
+    "scale_pos_weight": 37.503396496245976
+  }
+}

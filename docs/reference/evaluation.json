@@ -1,0 +1,1825 @@
+{
+  "source": {
+    "files": 90,
+    "physical_lines": 1849246,
+    "accepted": 1849246,
+    "rejected": 0,
+    "usable_records": 1849246,
+    "nodes": 45000,
+    "schema": [
+      "ts",
+      "node_id",
+      "level",
+      "load_pct",
+      "active_sessions",
+      "error_rate",
+      "latency_ms",
+      "temperature_c",
+      "message"
+    ],
+    "exact_duplicates": 0,
+    "duplicate_node_times": 6,
+    "start": "2025-10-01 00:00:04+00:00",
+    "end": "2025-12-29 23:59:55+00:00",
+    "timezone": "UTC (допущение для наивных дат)",
+    "normalization": {
+      "missing_columns": [],
+      "timestamp_column": "ts",
+      "source_timezone": "UTC",
+      "node_pattern": "ND[0-9]{6}",
+      "missing_node_id": 0,
+      "invalid_node_id": 0,
+      "numeric": {
+        "load_pct": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        },
+        "latency_ms": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        },
+        "error_rate": {
+          "source_missing": 0,
+          "malformed": 0,
+          "nonfinite": 0,
+          "domain_invalid": 0,
+          "usable": 1849246
+        }
+      },
+      "missing_timestamp": 0,
+      "invalid_timestamp": 0
+    },
+    "levels": {
+      "info": 1831239,
+      "warn": 15310,
+      "error": 2697
+    },
+    "level_messages": [
+      {
+        "level": "ERROR",
+        "message": "port flap detected, sessions dropped",
+        "count": 2697
+      },
+      {
+        "level": "INFO",
+        "message": "periodic counters collected",
+        "count": 1831239
+      },
+      {
+        "level": "WARN",
+        "message": "error rate above threshold",
+        "count": 15310
+      }
+    ],
+    "error_days": [
+      "2025-12-06 00:00:00+00:00"
+    ],
+    "late_files": 3,
+    "late_rows": 70079,
+    "label_search": {
+      "reference_files": [
+        "reference/aggregates_daily.csv",
+        "reference/churn_truth.csv",
+        "reference/defect_ledger.csv",
+        "reference/nodes_scd2_truth.csv",
+        "reference/passport.json",
+        "reference/subscribers_scd2_truth.csv"
+      ],
+      "ticket_schema": [
+        "ticket_id",
+        "created_ts",
+        "closed_ts",
+        "subscriber_key",
+        "channel",
+        "category",
+        "text",
+        "resolution_code",
+        "retention_contact"
+      ],
+      "independent_network_incidents": false,
+      "reason": "В reference нет журнала сетевых инцидентов; tickets привязаны к абонентам, не к узлам. passport.broken_day_index — сценарий генератора, не операционный журнал; не используется в X/y."
+    }
+  },
+  "splits": [
+    {
+      "split": "train",
+      "first_cutoff": "2025-10-08 00:00:00+00:00",
+      "last_cutoff": "2025-11-05 00:00:00+00:00",
+      "history_start": "2025-10-01 00:00:00+00:00",
+      "label_end": "2025-11-12 00:00:00+00:00",
+      "observations": 215388,
+      "positives": 5594,
+      "positive_rate": 0.025971734729882817,
+      "nodes": 45000,
+      "no_future_measurements": 9266,
+      "unseen_nodes": 0
+    },
+    {
+      "split": "validation",
+      "first_cutoff": "2025-11-19 00:00:00+00:00",
+      "last_cutoff": "2025-11-26 00:00:00+00:00",
+      "history_start": "2025-11-12 00:00:00+00:00",
+      "label_end": "2025-12-03 00:00:00+00:00",
+      "observations": 88253,
+      "positives": 2417,
+      "positive_rate": 0.027387170974357812,
+      "nodes": 44988,
+      "no_future_measurements": 3276,
+      "unseen_nodes": 0
+    },
+    {
+      "split": "test",
+      "first_cutoff": "2025-12-10 00:00:00+00:00",
+      "last_cutoff": "2025-12-17 00:00:00+00:00",
+      "history_start": "2025-12-03 00:00:00+00:00",
+      "label_end": "2025-12-24 00:00:00+00:00",
+      "observations": 84981,
+      "positives": 2068,
+      "positive_rate": 0.02433485131970676,
+      "nodes": 44854,
+      "no_future_measurements": 4285,
+      "unseen_nodes": 0
+    }
+  ],
+  "window_days": 7,
+  "horizon_days": 7,
+  "features": [
+    "mean_load",
+    "max_load",
+    "std_load",
+    "mean_latency",
+    "max_latency",
+    "std_latency",
+    "mean_error_rate",
+    "max_error_rate",
+    "error_rate_slope",
+    "error_count",
+    "warning_count",
+    "measurement_count",
+    "days_since_error",
+    "days_since_measurement",
+    "observed_days"
+  ],
+  "definitions": {
+    "mean_load": [
+      "Средняя загрузка",
+      "load_pct",
+      "Среднее за исторические 7 суток, %"
+    ],
+    "max_load": [
+      "Максимальная загрузка",
+      "load_pct",
+      "Максимум за исторические 7 суток, %"
+    ],
+    "std_load": [
+      "Изменчивость загрузки",
+      "load_pct",
+      "Выборочное стандартное отклонение, %"
+    ],
+    "mean_latency": [
+      "Средняя задержка",
+      "latency_ms",
+      "Среднее за 7 суток, мс"
+    ],
+    "max_latency": [
+      "Максимальная задержка",
+      "latency_ms",
+      "Максимум за 7 суток, мс"
+    ],
+    "std_latency": [
+      "Изменчивость задержки",
+      "latency_ms",
+      "Выборочное стандартное отклонение, мс"
+    ],
+    "mean_error_rate": [
+      "Средняя доля ошибок",
+      "error_rate",
+      "Среднее за 7 суток, доля 0…1"
+    ],
+    "max_error_rate": [
+      "Максимальная доля ошибок",
+      "error_rate",
+      "Максимум за 7 суток, доля 0…1"
+    ],
+    "error_rate_slope": [
+      "Тренд доли ошибок",
+      "error_rate, ts",
+      "Наклон МНК по времени, доля за сутки; NaN при <2 различных времён"
+    ],
+    "error_count": [
+      "Исторические ERROR",
+      "level",
+      "Число ERROR строго до cutoff в 7-дневном окне"
+    ],
+    "warning_count": [
+      "Исторические WARN",
+      "level",
+      "Число WARN строго до cutoff в 7-дневном окне"
+    ],
+    "measurement_count": [
+      "Число измерений",
+      "ts",
+      "Число записей в историческом окне"
+    ],
+    "days_since_error": [
+      "Давность ERROR в окне",
+      "level, ts",
+      "Сутки от последнего ERROR в окне; 8 при отсутствии ERROR"
+    ],
+    "days_since_measurement": [
+      "Давность измерения",
+      "ts",
+      "Сутки от последнего исторического измерения"
+    ],
+    "observed_days": [
+      "Сутки с измерениями",
+      "ts",
+      "Число различных календарных суток в историческом окне"
+    ]
+  },
+  "seed": 42,
+  "observations": 388622,
+  "positives": 10079,
+  "positive_rate": 0.02593522754759123,
+  "validation_metrics": {
+    "LogisticRegression": {
+      "threshold": 0.5,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 1317,
+      "TN": 39046,
+      "FP": 46790,
+      "FN": 1100,
+      "precision": 0.027376473278317087,
+      "total_alerts": 48107,
+      "false_alerts": 46790,
+      "recall": 0.5448903599503516,
+      "f1": 0.05213363945847518,
+      "accuracy": 0.4573555573181648,
+      "roc_auc": 0.5019853073289081,
+      "average_precision": 0.027966375281638575,
+      "alerts_per_1000": 545.1032826079567,
+      "false_alerts_per_1000": 530.180277157717
+    },
+    "XGBoost baseline": {
+      "threshold": 0.5,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 1099,
+      "TN": 47525,
+      "FP": 38311,
+      "FN": 1318,
+      "precision": 0.02788632326820604,
+      "total_alerts": 39410,
+      "false_alerts": 38311,
+      "recall": 0.45469590401323956,
+      "f1": 0.05254978841418223,
+      "accuracy": 0.5509614404042922,
+      "roc_auc": 0.5037434300196219,
+      "average_precision": 0.02764251008055981,
+      "alerts_per_1000": 446.55705755045153,
+      "false_alerts_per_1000": 434.10422308590074
+    },
+    "XGBoost tuned": {
+      "threshold": 0.5,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    }
+  },
+  "test_metrics": {
+    "LogisticRegression": {
+      "threshold": 0.5,
+      "n": 84981,
+      "positives": 2068,
+      "TP": 1017,
+      "TN": 42964,
+      "FP": 39949,
+      "FN": 1051,
+      "precision": 0.024825465019772494,
+      "total_alerts": 40966,
+      "false_alerts": 39949,
+      "recall": 0.49177949709864605,
+      "f1": 0.04726495329274527,
+      "accuracy": 0.5175392146479801,
+      "roc_auc": 0.501919696488741,
+      "average_precision": 0.02420624302024624,
+      "alerts_per_1000": 482.0606959202645,
+      "false_alerts_per_1000": 470.0933149762888
+    },
+    "XGBoost baseline": {
+      "threshold": 0.5,
+      "n": 84981,
+      "positives": 2068,
+      "TP": 829,
+      "TN": 49015,
+      "FP": 33898,
+      "FN": 1239,
+      "precision": 0.023871915224465114,
+      "total_alerts": 34727,
+      "false_alerts": 33898,
+      "recall": 0.4008704061895551,
+      "f1": 0.0450604701725778,
+      "accuracy": 0.586531106953319,
+      "roc_auc": 0.4899842319164637,
+      "average_precision": 0.02391110312232272,
+      "alerts_per_1000": 408.64428519316084,
+      "false_alerts_per_1000": 398.88916346006755
+    },
+    "XGBoost tuned": {
+      "threshold": 0.5,
+      "n": 84981,
+      "positives": 2068,
+      "TP": 0,
+      "TN": 82913,
+      "FP": 0,
+      "FN": 2068,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9756651486802932,
+      "roc_auc": 0.4905208836621435,
+      "average_precision": 0.023886680766025736,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    }
+  },
+  "timing": {
+    "LogisticRegression": {
+      "fit_seconds": 0.7538257919950411,
+      "test_prediction_seconds": 0.012318999994022306
+    },
+    "XGBoost baseline": {
+      "fit_seconds": 0.4410889999999199,
+      "test_prediction_seconds": 0.03007274999981746
+    },
+    "XGBoost tuned": {
+      "fit_seconds": 0.3536089580011321,
+      "validation_prediction_seconds": 0.01091995900060283,
+      "test_prediction_seconds": 0.010484665996045806
+    }
+  },
+  "search": {
+    "space": {
+      "n_estimators": [
+        60,
+        120,
+        200
+      ],
+      "max_depth": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "learning_rate": [
+        0.025,
+        0.06,
+        0.15
+      ],
+      "subsample": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "min_child_weight": [
+        5,
+        20,
+        80
+      ],
+      "reg_alpha": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "reg_lambda": [
+        1.0,
+        10.0,
+        40.0
+      ],
+      "scale_pos_weight": [
+        1.0,
+        6.124001673435922,
+        37.503396496245976
+      ]
+    },
+    "attempts": 2,
+    "seed": 42,
+    "metric": "validation_average_precision",
+    "strategy": "Фиксированный chronological holdout; train не расширяется validation; refit=False внутри поиска",
+    "selection_splits": [
+      "train",
+      "validation"
+    ],
+    "test_used": false,
+    "search_seconds": 0.777753375004977,
+    "sum_candidate_fit_seconds": 0.7186893329999293,
+    "refit_in_search": false,
+    "best": {
+      "attempt": 1,
+      "params": {
+        "subsample": 1.0,
+        "scale_pos_weight": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "n_estimators": 120,
+        "min_child_weight": 20,
+        "max_depth": 1,
+        "learning_rate": 0.15,
+        "colsample_bytree": 1.0
+      },
+      "fit_seconds": 0.3715504579959088,
+      "validation_ap": 0.027858200287898663,
+      "validation_roc_auc": 0.5034009322952279
+    }
+  },
+  "threshold": {
+    "threshold": 0.028900453820824623,
+    "policy": {
+      "max_alerts_per_1000": 20.0,
+      "desired_recall": 0.6,
+      "criterion": "Максимальная полнота при <=20 тревог на 1000; затем меньше FP, затем больший порог",
+      "status": "Гипотетическая ёмкость; при недостижении полноты — только теневой пилот"
+    },
+    "desired_recall_reached": false,
+    "selection_split": "validation",
+    "test_used": false,
+    "model_training_split": "train",
+    "validation": {
+      "threshold": 0.028900453820824623,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 43,
+      "TN": 84128,
+      "FP": 1708,
+      "FN": 2374,
+      "precision": 0.024557395773843516,
+      "total_alerts": 1751,
+      "false_alerts": 1708,
+      "recall": 0.01779064956557716,
+      "f1": 0.020633397312859885,
+      "accuracy": 0.9537466148459542,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 19.840685302482637,
+      "false_alerts_per_1000": 19.35344974108529
+    },
+    "f1_threshold": 0.022972429171204567,
+    "test": {
+      "threshold": 0.028900453820824623,
+      "n": 84981,
+      "positives": 2068,
+      "TP": 89,
+      "TN": 79183,
+      "FP": 3730,
+      "FN": 1979,
+      "precision": 0.023304529981670593,
+      "total_alerts": 3819,
+      "false_alerts": 3730,
+      "recall": 0.043036750483559,
+      "f1": 0.030236113470358417,
+      "accuracy": 0.9328202774737883,
+      "roc_auc": 0.4905208836621435,
+      "average_precision": 0.023886680766025736,
+      "alerts_per_1000": 44.93945705510644,
+      "false_alerts_per_1000": 43.89216413080571
+    }
+  },
+  "baseline_params": {
+    "n_estimators": 120,
+    "max_depth": 3,
+    "learning_rate": 0.06,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "min_child_weight": 20,
+    "reg_alpha": 1.0,
+    "reg_lambda": 10.0,
+    "scale_pos_weight": 37.503396496245976
+  },
+  "baseline_winner": "LogisticRegression",
+  "train_class_ratio": 37.503396496245976,
+  "shap": {
+    "sample_size": 1600,
+    "positive_labels": 41,
+    "seed": 42,
+    "sample_method": "Простая случайная выборка test без балансировки, после фиксации модели и порога",
+    "scale": "raw margin / логарифм шансов",
+    "perturbation": "tree_path_dependent",
+    "max_additivity_error": 2.1457672119140625e-06,
+    "top3": [
+      "max_latency",
+      "days_since_measurement",
+      "mean_load"
+    ],
+    "importance": [
+      {
+        "feature": "max_latency",
+        "name": "Максимальная задержка",
+        "mean_abs_shap": 0.018086116760969162
+      },
+      {
+        "feature": "days_since_measurement",
+        "name": "Давность измерения",
+        "mean_abs_shap": 0.015069825574755669
+      },
+      {
+        "feature": "mean_load",
+        "name": "Средняя загрузка",
+        "mean_abs_shap": 0.013846002519130707
+      },
+      {
+        "feature": "std_load",
+        "name": "Изменчивость загрузки",
+        "mean_abs_shap": 0.013400283642113209
+      },
+      {
+        "feature": "error_rate_slope",
+        "name": "Тренд доли ошибок",
+        "mean_abs_shap": 0.011418472975492477
+      },
+      {
+        "feature": "std_latency",
+        "name": "Изменчивость задержки",
+        "mean_abs_shap": 0.009593828581273556
+      },
+      {
+        "feature": "mean_latency",
+        "name": "Средняя задержка",
+        "mean_abs_shap": 0.006486840080469847
+      },
+      {
+        "feature": "max_error_rate",
+        "name": "Максимальная доля ошибок",
+        "mean_abs_shap": 0.006365054287016392
+      },
+      {
+        "feature": "mean_error_rate",
+        "name": "Средняя доля ошибок",
+        "mean_abs_shap": 0.00526780029758811
+      },
+      {
+        "feature": "max_load",
+        "name": "Максимальная загрузка",
+        "mean_abs_shap": 0.0029822003562003374
+      },
+      {
+        "feature": "observed_days",
+        "name": "Сутки с измерениями",
+        "mean_abs_shap": 0.0012399532133713365
+      },
+      {
+        "feature": "error_count",
+        "name": "Исторические ERROR",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "warning_count",
+        "name": "Исторические WARN",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "measurement_count",
+        "name": "Число измерений",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "days_since_error",
+        "name": "Давность ERROR в окне",
+        "mean_abs_shap": 0.0
+      }
+    ],
+    "local": {
+      "row_id": "УЗ-f54bbdb866fd/2025-12-17",
+      "target": 0,
+      "score": 0.035331569612026215,
+      "base": -3.62479305267334,
+      "margin": -3.307009220123291,
+      "contributions": [
+        {
+          "feature": "mean_load",
+          "value": 25.18,
+          "shap": 0.014127185568213463
+        },
+        {
+          "feature": "max_load",
+          "value": 26.34,
+          "shap": 0.01966618187725544
+        },
+        {
+          "feature": "std_load",
+          "value": 1.6404877323527904,
+          "shap": 0.10014443844556808
+        },
+        {
+          "feature": "mean_latency",
+          "value": 46.55,
+          "shap": -0.0033351676538586617
+        },
+        {
+          "feature": "max_latency",
+          "value": 58.2,
+          "shap": 0.1457814872264862
+        },
+        {
+          "feature": "std_latency",
+          "value": 16.475588001646557,
+          "shap": 0.007640395779162645
+        },
+        {
+          "feature": "mean_error_rate",
+          "value": 0.007345,
+          "shap": 0.006264504510909319
+        },
+        {
+          "feature": "max_error_rate",
+          "value": 0.00941,
+          "shap": 0.002026909263804555
+        },
+        {
+          "feature": "error_rate_slope",
+          "value": -0.0029098263067764904,
+          "shap": 0.008306961506605148
+        },
+        {
+          "feature": "error_count",
+          "value": 0.0,
+          "shap": 0.0
+        },
+        {
+          "feature": "warning_count",
+          "value": 0.0,
+          "shap": 0.0
+        },
+        {
+          "feature": "measurement_count",
+          "value": 2.0,
+          "shap": 0.0
+        },
+        {
+          "feature": "days_since_error",
+          "value": 8.0,
+          "shap": 0.0
+        },
+        {
+          "feature": "days_since_measurement",
+          "value": 3.1684027777777777,
+          "shap": 0.01776030845940113
+        },
+        {
+          "feature": "observed_days",
+          "value": 2.0,
+          "shap": -0.0005992857622914016
+        }
+      ]
+    }
+  },
+  "associations": [
+    {
+      "feature": "mean_load",
+      "correlation": -0.0038576980410427427,
+      "n": 215388,
+      "mean_positive": 37.23564713765161,
+      "mean_negative": 37.51345914607115
+    },
+    {
+      "feature": "max_load",
+      "correlation": -0.0023055084693744954,
+      "n": 215388,
+      "mean_positive": 51.83374687164819,
+      "mean_negative": 52.07104593077019
+    },
+    {
+      "feature": "std_load",
+      "correlation": 8.321353999342064e-05,
+      "n": 185363,
+      "mean_positive": 15.953863485001527,
+      "mean_negative": 15.94972164113224
+    },
+    {
+      "feature": "mean_latency",
+      "correlation": 0.0022404556255042436,
+      "n": 215388,
+      "mean_positive": 20.077726952862815,
+      "mean_negative": 20.000766966964427
+    },
+    {
+      "feature": "max_latency",
+      "correlation": 0.0032539397265380445,
+      "n": 215388,
+      "mean_positive": 27.24365391490883,
+      "mean_negative": 27.04498794055121
+    },
+    {
+      "feature": "std_latency",
+      "correlation": 0.0047989521448839,
+      "n": 185363,
+      "mean_positive": 7.306922791073606,
+      "mean_negative": 7.169137839457102
+    },
+    {
+      "feature": "mean_error_rate",
+      "correlation": 0.0005153187731032386,
+      "n": 215388,
+      "mean_positive": 0.004598512449434331,
+      "mean_negative": 0.004589862654127841
+    },
+    {
+      "feature": "max_error_rate",
+      "correlation": 0.0008490290737208444,
+      "n": 215388,
+      "mean_positive": 0.008064229531641045,
+      "mean_negative": 0.008037263458440183
+    },
+    {
+      "feature": "error_rate_slope",
+      "correlation": -0.003232209497896825,
+      "n": 185362,
+      "mean_positive": -0.002305484135494521,
+      "mean_negative": 5.4978593345147735e-05
+    },
+    {
+      "feature": "error_count",
+      "correlation": null,
+      "n": 215388,
+      "mean_positive": 0.0,
+      "mean_negative": 0.0
+    },
+    {
+      "feature": "warning_count",
+      "correlation": 4.56837829871437e-05,
+      "n": 215388,
+      "mean_positive": 0.027708258848766536,
+      "mean_negative": 0.027660466934230722
+    },
+    {
+      "feature": "measurement_count",
+      "correlation": 0.0012617288678177922,
+      "n": 215388,
+      "mean_positive": 3.3296388988201646,
+      "mean_negative": 3.3161339218471455
+    },
+    {
+      "feature": "days_since_error",
+      "correlation": null,
+      "n": 215388,
+      "mean_positive": 8.0,
+      "mean_negative": 8.0
+    },
+    {
+      "feature": "days_since_measurement",
+      "correlation": 0.0010577029686063457,
+      "n": 215388,
+      "mean_positive": 2.133642396698182,
+      "mean_negative": 2.1227305584530187
+    },
+    {
+      "feature": "observed_days",
+      "correlation": 0.0016057082800576988,
+      "n": 215388,
+      "mean_positive": 2.6598140865212727,
+      "mean_negative": 2.6479260608025017
+    }
+  ],
+  "target_bins": [
+    {
+      "feature": "mean_load",
+      "bin": "(0.349, 30.09]",
+      "n": 53863,
+      "positive_rate": 0.02664166496481815
+    },
+    {
+      "feature": "mean_load",
+      "bin": "(30.09, 37.125]",
+      "n": 53837,
+      "positive_rate": 0.026338763304047403
+    },
+    {
+      "feature": "mean_load",
+      "bin": "(37.125, 44.4]",
+      "n": 53848,
+      "positive_rate": 0.025683405140395188
+    },
+    {
+      "feature": "mean_load",
+      "bin": "(44.4, 94.86]",
+      "n": 53840,
+      "positive_rate": 0.02522288261515602
+    },
+    {
+      "feature": "max_load",
+      "bin": "(0.349, 41.22]",
+      "n": 53850,
+      "positive_rate": 0.026332404828226554
+    },
+    {
+      "feature": "max_load",
+      "bin": "(41.22, 52.94]",
+      "n": 53856,
+      "positive_rate": 0.025920974450386214
+    },
+    {
+      "feature": "max_load",
+      "bin": "(52.94, 63.88]",
+      "n": 53873,
+      "positive_rate": 0.026098416646557644
+    },
+    {
+      "feature": "max_load",
+      "bin": "(63.88, 98.11]",
+      "n": 53809,
+      "positive_rate": 0.025534761842814398
+    },
+    {
+      "feature": "std_load",
+      "bin": "(-0.001, 10.387]",
+      "n": 46341,
+      "positive_rate": 0.02604604993418355
+    },
+    {
+      "feature": "std_load",
+      "bin": "(10.387, 15.646]",
+      "n": 46341,
+      "positive_rate": 0.02570078332362271
+    },
+    {
+      "feature": "std_load",
+      "bin": "(15.646, 20.899]",
+      "n": 46340,
+      "positive_rate": 0.02578765645230902
+    },
+    {
+      "feature": "std_load",
+      "bin": "(20.899, 59.362]",
+      "n": 46341,
+      "positive_rate": 0.02641289570790445
+    },
+    {
+      "feature": "mean_latency",
+      "bin": "(7.999, 16.35]",
+      "n": 53937,
+      "positive_rate": 0.025307302964569775
+    },
+    {
+      "feature": "mean_latency",
+      "bin": "(16.35, 19.3]",
+      "n": 53946,
+      "positive_rate": 0.02569235902569236
+    },
+    {
+      "feature": "mean_latency",
+      "bin": "(19.3, 22.767]",
+      "n": 53744,
+      "positive_rate": 0.02625409348020244
+    },
+    {
+      "feature": "mean_latency",
+      "bin": "(22.767, 106.8]",
+      "n": 53761,
+      "positive_rate": 0.026636409292981902
+    },
+    {
+      "feature": "max_latency",
+      "bin": "(7.999, 20.1]",
+      "n": 54108,
+      "positive_rate": 0.025245804686922453
+    },
+    {
+      "feature": "max_latency",
+      "bin": "(20.1, 25.7]",
+      "n": 53703,
+      "positive_rate": 0.025957581513137068
+    },
+    {
+      "feature": "max_latency",
+      "bin": "(25.7, 32.5]",
+      "n": 54070,
+      "positive_rate": 0.025725910856297392
+    },
+    {
+      "feature": "max_latency",
+      "bin": "(32.5, 109.1]",
+      "n": 53507,
+      "positive_rate": 0.0269684340366681
+    },
+    {
+      "feature": "std_latency",
+      "bin": "(-0.001, 3.96]",
+      "n": 46355,
+      "positive_rate": 0.025002696580735628
+    },
+    {
+      "feature": "std_latency",
+      "bin": "(3.96, 6.389]",
+      "n": 46327,
+      "positive_rate": 0.025816478511451205
+    },
+    {
+      "feature": "std_latency",
+      "bin": "(6.389, 9.452]",
+      "n": 46340,
+      "positive_rate": 0.026025032369443247
+    },
+    {
+      "feature": "std_latency",
+      "bin": "(9.452, 52.892]",
+      "n": 46341,
+      "positive_rate": 0.027103428929026133
+    },
+    {
+      "feature": "mean_error_rate",
+      "bin": "(-0.001, 0.00278]",
+      "n": 53857,
+      "positive_rate": 0.026106170042891362
+    },
+    {
+      "feature": "mean_error_rate",
+      "bin": "(0.00278, 0.00416]",
+      "n": 53869,
+      "positive_rate": 0.02595184614527836
+    },
+    {
+      "feature": "mean_error_rate",
+      "bin": "(0.00416, 0.00587]",
+      "n": 53817,
+      "positive_rate": 0.025475221584257763
+    },
+    {
+      "feature": "mean_error_rate",
+      "bin": "(0.00587, 0.0465]",
+      "n": 53845,
+      "positive_rate": 0.026353421859039838
+    },
+    {
+      "feature": "max_error_rate",
+      "bin": "(-0.001, 0.00438]",
+      "n": 53954,
+      "positive_rate": 0.026188975794195057
+    },
+    {
+      "feature": "max_error_rate",
+      "bin": "(0.00438, 0.00716]",
+      "n": 53897,
+      "positive_rate": 0.025103438039222964
+    },
+    {
+      "feature": "max_error_rate",
+      "bin": "(0.00716, 0.0107]",
+      "n": 53797,
+      "positive_rate": 0.026283993531237802
+    },
+    {
+      "feature": "max_error_rate",
+      "bin": "(0.0107, 0.0507]",
+      "n": 53740,
+      "positive_rate": 0.026311871976181615
+    },
+    {
+      "feature": "error_rate_slope",
+      "bin": "(-31.105, -0.000893]",
+      "n": 46341,
+      "positive_rate": 0.0260244707710235
+    },
+    {
+      "feature": "error_rate_slope",
+      "bin": "(-0.000893, -6.19e-06]",
+      "n": 46340,
+      "positive_rate": 0.025658178679326717
+    },
+    {
+      "feature": "error_rate_slope",
+      "bin": "(-6.19e-06, 0.000889]",
+      "n": 46340,
+      "positive_rate": 0.02574449719464825
+    },
+    {
+      "feature": "error_rate_slope",
+      "bin": "(0.000889, 17.053]",
+      "n": 46341,
+      "positive_rate": 0.02652079152370471
+    },
+    {
+      "feature": "warning_count",
+      "bin": "(-0.001, 2.0]",
+      "n": 215388,
+      "positive_rate": 0.025971734729882817
+    },
+    {
+      "feature": "measurement_count",
+      "bin": "(0.999, 2.0]",
+      "n": 77610,
+      "positive_rate": 0.02601468882875918
+    },
+    {
+      "feature": "measurement_count",
+      "bin": "(2.0, 3.0]",
+      "n": 49704,
+      "positive_rate": 0.025772573635924674
+    },
+    {
+      "feature": "measurement_count",
+      "bin": "(3.0, 4.0]",
+      "n": 39519,
+      "positive_rate": 0.02550671828740606
+    },
+    {
+      "feature": "measurement_count",
+      "bin": "(4.0, 17.0]",
+      "n": 48555,
+      "positive_rate": 0.02648542889506745
+    },
+    {
+      "feature": "days_since_measurement",
+      "bin": "(-0.0009769, 0.779]",
+      "n": 53847,
+      "positive_rate": 0.026018162571731014
+    },
+    {
+      "feature": "days_since_measurement",
+      "bin": "(0.779, 1.774]",
+      "n": 53848,
+      "positive_rate": 0.02516342296835537
+    },
+    {
+      "feature": "days_since_measurement",
+      "bin": "(1.774, 3.102]",
+      "n": 53846,
+      "positive_rate": 0.025925788359395314
+    },
+    {
+      "feature": "days_since_measurement",
+      "bin": "(3.102, 6.999]",
+      "n": 53847,
+      "positive_rate": 0.02677957917804149
+    },
+    {
+      "feature": "observed_days",
+      "bin": "(0.999, 2.0]",
+      "n": 103860,
+      "positive_rate": 0.025967648757943385
+    },
+    {
+      "feature": "observed_days",
+      "bin": "(2.0, 3.0]",
+      "n": 62019,
+      "positive_rate": 0.025459939695899644
+    },
+    {
+      "feature": "observed_days",
+      "bin": "(3.0, 7.0]",
+      "n": 49509,
+      "positive_rate": 0.026621422367650326
+    }
+  ],
+  "error_groups": [
+    {
+      "outcome": "FN",
+      "observations": 1979,
+      "mean_load": 37.94942119290793,
+      "mean_latency": 20.16841694278295,
+      "mean_error_rate": 0.005169943305865994,
+      "history_measurements": 3.0384032339565437,
+      "prior_WARN": 0.027286508337544216,
+      "prior_ERROR": 0.00606366851945427,
+      "no_future_measurements": 0
+    },
+    {
+      "outcome": "FP",
+      "observations": 3730,
+      "mean_load": 33.06466594216775,
+      "mean_latency": 40.22017140658922,
+      "mean_error_rate": 0.04406295080003404,
+      "history_measurements": 3.167828418230563,
+      "prior_WARN": 0.021179624664879357,
+      "prior_ERROR": 0.517426273458445,
+      "no_future_measurements": 217
+    },
+    {
+      "outcome": "TN",
+      "observations": 79183,
+      "mean_load": 37.731769900734236,
+      "mean_latency": 20.197372209952796,
+      "mean_error_rate": 0.005280458656582099,
+      "history_measurements": 3.0659990149400755,
+      "prior_WARN": 0.02525794678150613,
+      "prior_ERROR": 0.009054973921169948,
+      "no_future_measurements": 4068
+    },
+    {
+      "outcome": "TP",
+      "observations": 89,
+      "mean_load": 32.002840155163184,
+      "mean_latency": 37.50441715868809,
+      "mean_error_rate": 0.03670373555377207,
+      "history_measurements": 3.0898876404494384,
+      "prior_WARN": 0.0449438202247191,
+      "prior_ERROR": 0.42696629213483145,
+      "no_future_measurements": 0
+    }
+  ],
+  "error_slices": [
+    {
+      "slice": "Пик загрузки ≥80%",
+      "n": 2611,
+      "TP": 1,
+      "TN": 2477,
+      "FP": 73,
+      "FN": 60,
+      "precision": 0.013513513513513514,
+      "recall": 0.01639344262295082,
+      "f1": 0.014814814814814815,
+      "alerts_per_1000": 28.341631558789736,
+      "false_alerts_per_1000": 27.95863653772501
+    },
+    {
+      "slice": "Пик загрузки <80%",
+      "n": 82370,
+      "TP": 88,
+      "TN": 76706,
+      "FP": 3657,
+      "FN": 1919,
+      "precision": 0.02349799732977303,
+      "recall": 0.04384653712007972,
+      "f1": 0.030598052851182198,
+      "alerts_per_1000": 45.46558212941605,
+      "false_alerts_per_1000": 44.397232001942456
+    },
+    {
+      "slice": "Пик задержки ≥40 мс",
+      "n": 9994,
+      "TP": 59,
+      "TN": 7290,
+      "FP": 2481,
+      "FN": 164,
+      "precision": 0.023228346456692913,
+      "recall": 0.2645739910313901,
+      "f1": 0.042707202316322836,
+      "alerts_per_1000": 254.15249149489694,
+      "false_alerts_per_1000": 248.24894936962178
+    },
+    {
+      "slice": "Пик задержки <40 мс",
+      "n": 74987,
+      "TP": 30,
+      "TN": 71893,
+      "FP": 1249,
+      "FN": 1815,
+      "precision": 0.023455824863174355,
+      "recall": 0.016260162601626018,
+      "f1": 0.019206145966709345,
+      "alerts_per_1000": 17.056289756891193,
+      "false_alerts_per_1000": 16.656220411538
+    },
+    {
+      "slice": "Средняя доля ошибок ≥0,01",
+      "n": 6218,
+      "TP": 42,
+      "TN": 4106,
+      "FP": 1966,
+      "FN": 104,
+      "precision": 0.02091633466135458,
+      "recall": 0.2876712328767123,
+      "f1": 0.03899721448467967,
+      "alerts_per_1000": 322.93341910582177,
+      "false_alerts_per_1000": 316.17883563846897
+    },
+    {
+      "slice": "Средняя доля ошибок <0,01",
+      "n": 78763,
+      "TP": 47,
+      "TN": 75077,
+      "FP": 1764,
+      "FN": 1875,
+      "precision": 0.025952512424075095,
+      "recall": 0.02445369406867846,
+      "f1": 0.025180819716046077,
+      "alerts_per_1000": 22.993029722077626,
+      "false_alerts_per_1000": 22.396302832548276
+    },
+    {
+      "slice": "В прошлом были WARN",
+      "n": 2123,
+      "TP": 4,
+      "TN": 1986,
+      "FP": 79,
+      "FN": 54,
+      "precision": 0.04819277108433735,
+      "recall": 0.06896551724137931,
+      "f1": 0.05673758865248227,
+      "alerts_per_1000": 39.095619406500234,
+      "false_alerts_per_1000": 37.211493170042395
+    },
+    {
+      "slice": "В прошлом не было WARN",
+      "n": 82858,
+      "TP": 85,
+      "TN": 77197,
+      "FP": 3651,
+      "FN": 1925,
+      "precision": 0.022751605995717343,
+      "recall": 0.04228855721393035,
+      "f1": 0.029585798816568046,
+      "alerts_per_1000": 45.08918873253035,
+      "false_alerts_per_1000": 44.06333727582128
+    },
+    {
+      "slice": "История ≤2 измерений",
+      "n": 35154,
+      "TP": 39,
+      "TN": 32604,
+      "FP": 1677,
+      "FN": 834,
+      "precision": 0.022727272727272728,
+      "recall": 0.044673539518900345,
+      "f1": 0.030127462340672075,
+      "alerts_per_1000": 48.81379074927462,
+      "false_alerts_per_1000": 47.70438641406383
+    },
+    {
+      "slice": "История >2 измерений",
+      "n": 49827,
+      "TP": 50,
+      "TN": 46579,
+      "FP": 2053,
+      "FN": 1145,
+      "precision": 0.02377555872563005,
+      "recall": 0.04184100418410042,
+      "f1": 0.030321406913280776,
+      "alerts_per_1000": 42.206032873743155,
+      "false_alerts_per_1000": 41.2025608605776
+    },
+    {
+      "slice": "Нет будущих измерений",
+      "n": 4285,
+      "TP": 0,
+      "TN": 4068,
+      "FP": 217,
+      "FN": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "alerts_per_1000": 50.64177362893816,
+      "false_alerts_per_1000": 50.641773628938154
+    }
+  ],
+  "alert_load": [
+    {
+      "split": "validation",
+      "cutoff": "2025-11-19 00:00:00+00:00",
+      "n": 44132,
+      "alerts": 833,
+      "unique_nodes": 833,
+      "repeated_alert_rows_in_split": 11
+    },
+    {
+      "split": "validation",
+      "cutoff": "2025-11-26 00:00:00+00:00",
+      "n": 44121,
+      "alerts": 918,
+      "unique_nodes": 918,
+      "repeated_alert_rows_in_split": 11
+    },
+    {
+      "split": "test",
+      "cutoff": "2025-12-10 00:00:00+00:00",
+      "n": 42144,
+      "alerts": 2784,
+      "unique_nodes": 2784,
+      "repeated_alert_rows_in_split": 53
+    },
+    {
+      "split": "test",
+      "cutoff": "2025-12-17 00:00:00+00:00",
+      "n": 42837,
+      "alerts": 1035,
+      "unique_nodes": 1035,
+      "repeated_alert_rows_in_split": 53
+    }
+  ],
+  "suppression": [
+    {
+      "rule": "Без подавления",
+      "TP": 43,
+      "TN": 84128,
+      "FP": 1708,
+      "FN": 2374,
+      "precision": 0.024557395773843516,
+      "recall": 0.01779064956557716,
+      "f1": 0.020633397312859885,
+      "alerts_per_1000": 19.840685302482637,
+      "false_alerts_per_1000": 19.35344974108529
+    },
+    {
+      "rule": "Cooldown 14 суток",
+      "TP": 43,
+      "TN": 84139,
+      "FP": 1697,
+      "FN": 2374,
+      "precision": 0.02471264367816092,
+      "recall": 0.01779064956557716,
+      "f1": 0.020687996151070483,
+      "alerts_per_1000": 19.716043647241452,
+      "false_alerts_per_1000": 19.228808085844108
+    },
+    {
+      "rule": "Не менее двух измерений в истории",
+      "TP": 39,
+      "TN": 84327,
+      "FP": 1509,
+      "FN": 2378,
+      "precision": 0.025193798449612403,
+      "recall": 0.016135705419942078,
+      "f1": 0.019672131147540985,
+      "alerts_per_1000": 17.540480210304466,
+      "false_alerts_per_1000": 17.09856888717664
+    }
+  ],
+  "threshold_candidates": [
+    {
+      "threshold": 0.0,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 2417,
+      "TN": 0,
+      "FP": 85836,
+      "FN": 0,
+      "precision": 0.027387170974357812,
+      "total_alerts": 88253,
+      "false_alerts": 85836,
+      "recall": 1.0,
+      "f1": 0.053314216389103344,
+      "accuracy": 0.027387170974357812,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 1000.0,
+      "false_alerts_per_1000": 972.6128290256422
+    },
+    {
+      "threshold": 0.01,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 2417,
+      "TN": 0,
+      "FP": 85836,
+      "FN": 0,
+      "precision": 0.027387170974357812,
+      "total_alerts": 88253,
+      "false_alerts": 85836,
+      "recall": 1.0,
+      "f1": 0.053314216389103344,
+      "accuracy": 0.027387170974357812,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 1000.0,
+      "false_alerts_per_1000": 972.6128290256422
+    },
+    {
+      "threshold": 0.02,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 2417,
+      "TN": 5,
+      "FP": 85831,
+      "FN": 0,
+      "precision": 0.02738872269059922,
+      "total_alerts": 88248,
+      "false_alerts": 85831,
+      "recall": 1.0,
+      "f1": 0.05331715656537804,
+      "accuracy": 0.027443826272194712,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 999.943344702163,
+      "false_alerts_per_1000": 972.5561737278052
+    },
+    {
+      "threshold": 0.022972429171204567,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 2411,
+      "TN": 484,
+      "FP": 85352,
+      "FN": 6,
+      "precision": 0.02747171359228832,
+      "total_alerts": 87763,
+      "false_alerts": 85352,
+      "recall": 0.9975175837815474,
+      "f1": 0.053470836105566646,
+      "accuracy": 0.03280341744756552,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 994.4477808119838,
+      "false_alerts_per_1000": 967.1285961950302
+    },
+    {
+      "threshold": 0.028900453820824623,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 43,
+      "TN": 84128,
+      "FP": 1708,
+      "FN": 2374,
+      "precision": 0.024557395773843516,
+      "total_alerts": 1751,
+      "false_alerts": 1708,
+      "recall": 0.01779064956557716,
+      "f1": 0.020633397312859885,
+      "accuracy": 0.9537466148459542,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 19.840685302482637,
+      "false_alerts_per_1000": 19.35344974108529
+    },
+    {
+      "threshold": 0.05,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 0.1,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 0.2,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 0.3,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    },
+    {
+      "threshold": 1.0,
+      "n": 88253,
+      "positives": 2417,
+      "TP": 0,
+      "TN": 85836,
+      "FP": 0,
+      "FN": 2417,
+      "precision": 0.0,
+      "total_alerts": 0,
+      "false_alerts": 0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9726128290256422,
+      "roc_auc": 0.5034009322952279,
+      "average_precision": 0.027858200287898663,
+      "alerts_per_1000": 0.0,
+      "false_alerts_per_1000": 0.0
+    }
+  ],
+  "calibration": {
+    "validation": {
+      "n": 88253,
+      "brier": 0.02663978467551065,
+      "train_prior_brier": 0.026639117300141273,
+      "train_prevalence": 0.025971734729882817,
+      "mean_score": 0.026023747435856757,
+      "event_rate": 0.027387170974357812,
+      "bins": [
+        {
+          "bin": "(0.0184, 0.0246]",
+          "n": 8826,
+          "mean_score": 0.02408471109280977,
+          "event_rate": 0.02787219578518015
+        },
+        {
+          "bin": "(0.0246, 0.0251]",
+          "n": 8825,
+          "mean_score": 0.02487610755261382,
+          "event_rate": 0.027875354107648725
+        },
+        {
+          "bin": "(0.0251, 0.0254]",
+          "n": 8825,
+          "mean_score": 0.025244323528522135,
+          "event_rate": 0.024589235127478754
+        },
+        {
+          "bin": "(0.0254, 0.0257]",
+          "n": 8839,
+          "mean_score": 0.0255421036389726,
+          "event_rate": 0.028170607534789
+        },
+        {
+          "bin": "(0.0257, 0.0259]",
+          "n": 8812,
+          "mean_score": 0.02581208196218805,
+          "event_rate": 0.027802995914661826
+        },
+        {
+          "bin": "(0.0259, 0.0262]",
+          "n": 8836,
+          "mean_score": 0.026082519833091268,
+          "event_rate": 0.02761430511543685
+        },
+        {
+          "bin": "(0.0262, 0.0265]",
+          "n": 8814,
+          "mean_score": 0.02637247381985884,
+          "event_rate": 0.02427955525300658
+        },
+        {
+          "bin": "(0.0265, 0.0269]",
+          "n": 8834,
+          "mean_score": 0.026710947085731112,
+          "event_rate": 0.027167760923703873
+        },
+        {
+          "bin": "(0.0269, 0.0275]",
+          "n": 8838,
+          "mean_score": 0.027167148491682565,
+          "event_rate": 0.028965829373161348
+        },
+        {
+          "bin": "(0.0275, 0.0351]",
+          "n": 8804,
+          "mean_score": 0.02834923936012643,
+          "event_rate": 0.029532030895047707
+        }
+      ],
+      "purpose": "Диагностика после фиксации; калибратор не обучен, настройки не меняются"
+    },
+    "test": {
+      "n": 84981,
+      "brier": 0.023749613804701662,
+      "train_prior_brier": 0.023745345718253028,
+      "train_prevalence": 0.025971734729882817,
+      "mean_score": 0.02604803852230197,
+      "event_rate": 0.02433485131970676,
+      "bins": [
+        {
+          "bin": "(0.018199999999999997, 0.0245]",
+          "n": 8516,
+          "mean_score": 0.023908545304668963,
+          "event_rate": 0.026890558947862846
+        },
+        {
+          "bin": "(0.0245, 0.025]",
+          "n": 8481,
+          "mean_score": 0.024757392000586635,
+          "event_rate": 0.02535078410564792
+        },
+        {
+          "bin": "(0.025, 0.0253]",
+          "n": 8559,
+          "mean_score": 0.025145883795223457,
+          "event_rate": 0.026288117770767613
+        },
+        {
+          "bin": "(0.0253, 0.0256]",
+          "n": 8442,
+          "mean_score": 0.025459151486677527,
+          "event_rate": 0.021321961620469083
+        },
+        {
+          "bin": "(0.0256, 0.0259]",
+          "n": 8510,
+          "mean_score": 0.02575311874565871,
+          "event_rate": 0.02373678025851939
+        },
+        {
+          "bin": "(0.0259, 0.0262]",
+          "n": 8482,
+          "mean_score": 0.02604502832318949,
+          "event_rate": 0.02558358877623202
+        },
+        {
+          "bin": "(0.0262, 0.0265]",
+          "n": 8510,
+          "mean_score": 0.02636333790779569,
+          "event_rate": 0.0236192714453584
+        },
+        {
+          "bin": "(0.0265, 0.027]",
+          "n": 8500,
+          "mean_score": 0.02674159721854855,
+          "event_rate": 0.022
+        },
+        {
+          "bin": "(0.027, 0.0278]",
+          "n": 8485,
+          "mean_score": 0.02731729249393652,
+          "event_rate": 0.02498526812021214
+        },
+        {
+          "bin": "(0.0278, 0.0353]",
+          "n": 8496,
+          "mean_score": 0.0289960207758303,
+          "event_rate": 0.023540489642184557
+        }
+      ],
+      "purpose": "Диагностика после фиксации; калибратор не обучен, настройки не меняются"
+    }
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "2.1.4",
+    "shap": "0.54.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "joblib": "1.6.0",
+    "pyarrow": "24.0.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "pytest": "8.4.2"
+  },
+  "preprocessing_seconds": 27.028699971000606,
+  "shap_seconds": 0.11562891699577449,
+  "total_model_fit_seconds": 2.2672130829960224,
+  "xgb_tuned_workflow_seconds": 1.131362333006109,
+  "total_analysis_seconds": 31.080891389996395,
+  "completed_at_utc": "2026-11-22T12:02:21.175749+00:00",
+  "leakage_checks": {
+    "features_strictly_before_cutoff": true,
+    "label_windows_disjoint": true,
+    "cross_split_history_and_labels_disjoint": true,
+    "preprocessing_fit_train_only": true,
+    "hyperparameters_test_used": false,
+    "threshold_test_used": false,
+    "node_id_in_features": false,
+    "event_availability_verified": false
+  },
+  "test_sample_sha256": "869d85892091bff88a03cad38113cb7425c10a871e0072385ebc10c2721a52a1"
+}

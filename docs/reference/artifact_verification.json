@@ -1,0 +1,14 @@
+{
+  "LogisticRegression": {
+    "model_sha256": "4bcfe2170396889ede215a7d37dd7aea748006167764a4033143b6d198e80fb4",
+    "max_probability_difference": 2.220446049250313e-16
+  },
+  "XGBoost baseline": {
+    "model_sha256": "8ef682de6612f95c40488b9a8425d266ec496a095fc30da078489130b65f42ae",
+    "max_probability_difference": 5.960464477539063e-08
+  },
+  "XGBoost tuned": {
+    "model_sha256": "af2da8a4b686e250f492991a95fb539068945aa6c723e97303457d6b16936636",
+    "max_probability_difference": 3.725290298461914e-09
+  }
+}

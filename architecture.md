@@ -1,32 +1,58 @@
-# Архитектура конвейера
+# Архитектура итоговой системы
+
+Сплошные стрелки — данные; пунктир — управление, версии и инфраструктура.
+Основной путь использует телеметрию. CDR и обращения есть в исходном наборе,
+но не включаются в признаки: нет проверенного сопоставления абонента и сетевого узла.
+Google Drive показан как требуемое хранилище, ожидающее личную OAuth-авторизацию.
 
 ```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: Arial
+    fontSize: 20px
+    primaryColor: "#f2edff"
+    primaryBorderColor: "#6b3cf0"
+    lineColor: "#596176"
+  flowchart:
+    wrappingWidth: 150
+    nodeSpacing: 30
+    rankSpacing: 30
+---
 flowchart LR
-    A["JSONL телеметрия: raw + late_delivery"] --> B["load_data: чтение и аудит"]
-    B --> C["preprocess: признаки и временные срезы"]
-    C --> D["train_model: LR + XGBoost + поиск"]
-    D --> E["Validation AP: выбор параметров и порога"]
-    E --> F["evaluate: независимый test, SHAP, FP"]
-    F --> G["processed/telemetry_failure: артефакты"]
-    H["config.json"] -. "окна, признаки, модели, порог" .-> B
-    H -. параметры .-> C
-    H -. параметры .-> D
-    H -. параметры .-> E
-    I["Docker image"] --> B
+  T["Телеметрия<br/>raw + late JSONL"] --> V["Проверка<br/>ETL · UTC"]
+  V --> F["Признаки 7 суток<br/>data/<br/>features.parquet"]
+  subgraph Runtime["Docker Compose"]
+    M["pipeline<br/>LR / XGBoost<br/>модели + метрики"]
+    DB[("db<br/>PostgreSQL")]
+    BI["bi · Streamlit<br/>localhost:8501"]
+    M --> DB --> BI
+  end
+  F --> M
+  F -.-> DV["DVC<br/>metadata + cache"]
+  DV -.-> G["Google Drive<br/>ID настроен<br/>OAuth BLOCKED"]
+  D["Demo: те же<br/>признаки<br/>outputs/demo/"] --> M
+  C["CDR + обращения<br/>есть в dataset;<br/>вне модели"]
+  CI["GitHub Actions<br/>push → pytest<br/>build + smoke"] -.-> Runtime
 ```
 
-## Слои, зависимости и хранение
 
-| Слой | Компонент | Вход → выход | Хранение |
-|---|---|---|---|
-| Источник | JSONL по датам, включая опоздавшую доставку | Сырые события → аудит файлов и нормализованная таблица | `dataset/` на хосте; не включается в Git или Docker image |
-| Конфигурация | `config.json` + CLI overrides | Окна, split, параметры моделей, бюджет тревог → эффективная конфигурация | Корень репозитория; копируется в контейнер |
-| Загрузка | `load_data` и `telemetry_hw.load_telemetry/normalize` | JSONL → записи, профиль источника, rejected rows | Память; аудит JSON в `processed/telemetry_failure/` |
-| Подготовка | `preprocess`, `build_snapshot` | История до cutoff и события будущего горизонта → признаки и метка | Parquet `node_time_dataset.parquet` |
-| Обучение | `train_model` | Train → логистическая регрессия, базовая и настроенная XGBoost | Сохранённые joblib/UBJ модели |
-| Выбор | Validation AP и политика тревог | Validation → гиперпараметры и фиксированный порог | `selection_frozen.json`, `validation_thresholds.csv` |
-| Оценка | `evaluate` + диагностика/SHAP | Фиксированные модели и порог + test → метрики, прогнозы, объяснения | `evaluation.json`, Parquet, CSV, NPZ |
-| Повторный запуск | Fingerprint входов, конфига и кода | Совпадающий fingerprint → повторное использование выходов | `run_manifest.json` |
-| Контейнер | Dockerfile | Python + зависимости + код → тот же CLI | Данные/результаты подключаются bind mount-ами |
+[PNG-версия](architecture.png) создаётся из этого Mermaid-блока командой
+`python scripts/render_architecture.py`. Проверен Mermaid CLI 12.2.0 (для его установки нужен Node.js) и Chromium/Chrome;
+параметры передаются через `MMDC` и `CHROME_BIN`.
 
-Поток направлен слева направо. Порог и гиперпараметры выбираются на validation до обращения к test. Если изменился входной файл, конфигурация или код, fingerprint меняется и обучение запускается заново. Флаг `--force` отключает повторное использование даже при совпавшем fingerprint.
+## Контракты
+
+- История `[cutoff − 7 суток, cutoff)`, метка WARN/ERROR в `[cutoff, cutoff + 7 суток)`.
+- LR и два XGBoost обучаются на train. Параметры XGBoost и порог выбираются на validation.
+  Test используется только для оценки. Утечка по времени доставки не исключена: нет ingest_ts.
+- Полный набор DVC восстанавливается через `dvc pull` после настройки доступа либо пересчитывается из JSONL.
+- Demo генерирует независимые синтетические события и использует те же функции признаков и моделей.
+  Его результаты не подтверждают качество полного эксперимента.
+- `run_id` включает SHA-256 Parquet, код, конфигурацию и версии библиотек.
+  Повторная запись одного запуска атомарно заменяет его строки. В PostgreSQL используется
+  advisory lock; ключи таблиц не допускают дублей. Другие версии запусков сохраняются отдельно.
+- Схема создаётся pipeline. База имеет healthcheck и постоянный volume. BI повторяет чтение
+  каждые 10 секунд, в том числе после временной недоступности БД.
+- CI не получает DVC/Google credentials и не публикует образ. Проверяет demo на малом наборе.

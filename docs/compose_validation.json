@@ -1,0 +1,260 @@
+{
+  "status": "PASS",
+  "demo_before_repeat": "1|3|240",
+  "demo_after_repeat": "1|3|240",
+  "bi_test_rows": 240,
+  "bi_health_url": "http://127.0.0.1:8501/_stcore/health",
+  "full": {
+    "before_repeat": "2|6|85221",
+    "after_repeat": "2|6|85221",
+    "summary": {
+      "mode": "full",
+      "observations": 388622,
+      "test_rows": 84981,
+      "positives": 2068,
+      "prevalence": 0.02433485131970676,
+      "features": [
+        "mean_load",
+        "max_load",
+        "std_load",
+        "mean_latency",
+        "max_latency",
+        "std_latency",
+        "mean_error_rate",
+        "max_error_rate",
+        "error_rate_slope",
+        "error_count",
+        "warning_count",
+        "measurement_count",
+        "days_since_error",
+        "days_since_measurement",
+        "observed_days"
+      ],
+      "threshold": 0.028900453820824623,
+      "identity": {
+        "data_sha256": "d165e58c35c5574668e806ceb44c314078b9bc9974121b674e75fd4bc99a0418",
+        "config": {
+          "project_name": "telemetry-future-warning-risk",
+          "random_state": 42,
+          "history_window_days": 7,
+          "prediction_horizon_days": 7,
+          "split_days": {
+            "train": [
+              7,
+              14,
+              21,
+              28,
+              35
+            ],
+            "validation": [
+              49,
+              56
+            ],
+            "test": [
+              70,
+              77
+            ]
+          },
+          "features": [
+            "mean_load",
+            "max_load",
+            "std_load",
+            "mean_latency",
+            "max_latency",
+            "std_latency",
+            "mean_error_rate",
+            "max_error_rate",
+            "error_rate_slope",
+            "error_count",
+            "warning_count",
+            "measurement_count",
+            "days_since_error",
+            "days_since_measurement",
+            "observed_days"
+          ],
+          "search_count": 2,
+          "xgboost_search_space": {
+            "n_estimators": [
+              60,
+              120,
+              200
+            ],
+            "max_depth": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "learning_rate": [
+              0.025,
+              0.06,
+              0.15
+            ],
+            "subsample": [
+              0.65,
+              0.85,
+              1.0
+            ],
+            "colsample_bytree": [
+              0.65,
+              0.85,
+              1.0
+            ],
+            "min_child_weight": [
+              5,
+              20,
+              80
+            ],
+            "reg_alpha": [
+              0.0,
+              1.0,
+              5.0
+            ],
+            "reg_lambda": [
+              1.0,
+              10.0,
+              40.0
+            ]
+          },
+          "baseline_xgboost": {
+            "n_estimators": 120,
+            "max_depth": 3,
+            "learning_rate": 0.06,
+            "subsample": 0.85,
+            "colsample_bytree": 0.85,
+            "min_child_weight": 20,
+            "reg_alpha": 1.0,
+            "reg_lambda": 10.0
+          },
+          "logistic_regression": {
+            "max_iter": 1500,
+            "class_weight": "balanced"
+          },
+          "xgboost_runtime": {
+            "n_jobs": 4,
+            "tree_method": "hist"
+          },
+          "alert_policy": {
+            "max_alerts_per_1000": 20.0,
+            "desired_recall": 0.6,
+            "criterion": "Максимальная полнота при <=20 тревог на 1000; затем меньше FP, затем больший порог",
+            "status": "Гипотетическая ёмкость; при недостижении полноты — только теневой пилот"
+          },
+          "cooldown_days": 14,
+          "shap_sample_size": 1600,
+          "paths": {
+            "dataset": "dataset",
+            "output": "processed/telemetry_failure"
+          }
+        },
+        "versions": {
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.9.1",
+          "xgboost": "2.1.4",
+          "pyarrow": "24.0.0"
+        },
+        "code": {
+          "pipeline.py": "241e6ad2624ef45fff8bed0eb80a039f6db9028b701d36a83bfeb9404dbd3666",
+          "features.py": "9b6d9d6fc0fc0179660b9ea95f4af0122005a8288c357d4f824575e4f853bfe2",
+          "database.py": "2be1046cf64f4c860ac90f773a5e50d748deae9bcf076fe83cdd4ece4576f0a9",
+          "telemetry_failure_modeling.py": "bd762aca3cd80ccfb7cfeb7f9c860e464af9caa770db2566e7b96f43d4844c7d",
+          "telemetry_hw.py": "89923d40c2b79ab3274e22faea6644b215e53b611c6d73e3855eb4c5045cd2d8"
+        },
+        "mode": "full",
+        "environment": {
+          "python": "3.12.16",
+          "platform": "Linux-7.0.12-linuxkit-aarch64-with-glibc2.41",
+          "machine": "aarch64"
+        }
+      },
+      "run_id": "eece0f2d14c13fe3e125eaf61ba96debafca44d91c2a24e77e4d9f1393c76855",
+      "metrics": {
+        "LogisticRegression": {
+          "threshold": 0.5,
+          "n": 84981,
+          "positives": 2068,
+          "TP": 1017,
+          "TN": 42964,
+          "FP": 39949,
+          "FN": 1051,
+          "precision": 0.024825465019772494,
+          "total_alerts": 40966,
+          "false_alerts": 39949,
+          "recall": 0.49177949709864605,
+          "f1": 0.04726495329274527,
+          "accuracy": 0.5175392146479801,
+          "roc_auc": 0.501919696488741,
+          "average_precision": 0.02420624302024624,
+          "alerts_per_1000": 482.0606959202645,
+          "false_alerts_per_1000": 470.0933149762888
+        },
+        "XGBoost baseline": {
+          "threshold": 0.5,
+          "n": 84981,
+          "positives": 2068,
+          "TP": 829,
+          "TN": 49015,
+          "FP": 33898,
+          "FN": 1239,
+          "precision": 0.023871915224465114,
+          "total_alerts": 34727,
+          "false_alerts": 33898,
+          "recall": 0.4008704061895551,
+          "f1": 0.0450604701725778,
+          "accuracy": 0.586531106953319,
+          "roc_auc": 0.4899842319164637,
+          "average_precision": 0.02391110312232272,
+          "alerts_per_1000": 408.64428519316084,
+          "false_alerts_per_1000": 398.88916346006755
+        },
+        "XGBoost tuned": {
+          "threshold": 0.028900453820824623,
+          "n": 84981,
+          "positives": 2068,
+          "TP": 89,
+          "TN": 79183,
+          "FP": 3730,
+          "FN": 1979,
+          "precision": 0.023304529981670593,
+          "total_alerts": 3819,
+          "false_alerts": 3730,
+          "recall": 0.043036750483559,
+          "f1": 0.030236113470358417,
+          "accuracy": 0.9328202774737883,
+          "roc_auc": 0.4905208836621435,
+          "average_precision": 0.023886680766025736,
+          "alerts_per_1000": 44.93945705510644,
+          "false_alerts_per_1000": 43.89216413080571
+        }
+      },
+      "limitation": "Синтетические данные; цель WARN/ERROR, не подтверждённые аварии."
+    }
+  },
+  "services": [
+    {
+      "Service": "bi",
+      "Image": "bda-final:local",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0,
+      "Ports": "127.0.0.1:8501->8501/tcp"
+    },
+    {
+      "Service": "db",
+      "Image": "postgres:16-alpine",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0,
+      "Ports": "5432/tcp"
+    },
+    {
+      "Service": "pipeline",
+      "Image": "bda-final:local",
+      "State": "exited",
+      "Health": "",
+      "ExitCode": 0,
+      "Ports": ""
+    }
+  ]
+}

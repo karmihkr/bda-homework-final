@@ -1,0 +1,422 @@
+{
+  "demo": {
+    "before": {
+      "runs": 1,
+      "model_metrics": 3,
+      "predictions": 240
+    },
+    "after": {
+      "runs": 1,
+      "model_metrics": 3,
+      "predictions": 240
+    },
+    "run_id": "c12a90a5d7a46febe3d07d8e8776282954afe499a708912b7983008e63d397da",
+    "metrics": {
+      "LogisticRegression": {
+        "threshold": 0.5,
+        "n": 240,
+        "positives": 31,
+        "TP": 15,
+        "TN": 128,
+        "FP": 81,
+        "FN": 16,
+        "precision": 0.15625,
+        "total_alerts": 96,
+        "false_alerts": 81,
+        "recall": 0.4838709677419355,
+        "f1": 0.23622047244094488,
+        "accuracy": 0.5958333333333333,
+        "roc_auc": 0.561815094922056,
+        "average_precision": 0.15053639018867437,
+        "alerts_per_1000": 400.0,
+        "false_alerts_per_1000": 337.5
+      },
+      "XGBoost baseline": {
+        "threshold": 0.5,
+        "n": 240,
+        "positives": 31,
+        "TP": 9,
+        "TN": 156,
+        "FP": 53,
+        "FN": 22,
+        "precision": 0.14516129032258066,
+        "total_alerts": 62,
+        "false_alerts": 53,
+        "recall": 0.2903225806451613,
+        "f1": 0.1935483870967742,
+        "accuracy": 0.6875,
+        "roc_auc": 0.4982250347275814,
+        "average_precision": 0.13268897886372388,
+        "alerts_per_1000": 258.33333333333337,
+        "false_alerts_per_1000": 220.83333333333334
+      },
+      "XGBoost tuned": {
+        "threshold": 1.0,
+        "n": 240,
+        "positives": 31,
+        "TP": 0,
+        "TN": 209,
+        "FP": 0,
+        "FN": 31,
+        "precision": 0.0,
+        "total_alerts": 0,
+        "false_alerts": 0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.8708333333333333,
+        "roc_auc": 0.5110356536502547,
+        "average_precision": 0.13553176134596828,
+        "alerts_per_1000": 0.0,
+        "false_alerts_per_1000": 0.0
+      }
+    },
+    "read_dashboard_rows": 240,
+    "identity": {
+      "data_sha256": "cefa18ae891a9e8ed0658e2ce3dcafbcc5a7628f943e2a371f9f20358d850c44",
+      "config": {
+        "project_name": "telemetry-future-warning-risk",
+        "random_state": 42,
+        "history_window_days": 7,
+        "prediction_horizon_days": 7,
+        "split_days": {
+          "train": [
+            7,
+            14,
+            21,
+            28,
+            35
+          ],
+          "validation": [
+            49,
+            56
+          ],
+          "test": [
+            70,
+            77
+          ]
+        },
+        "features": [
+          "mean_load",
+          "max_load",
+          "std_load",
+          "mean_latency",
+          "max_latency",
+          "std_latency",
+          "mean_error_rate",
+          "max_error_rate",
+          "error_rate_slope",
+          "error_count",
+          "warning_count",
+          "measurement_count",
+          "days_since_error",
+          "days_since_measurement",
+          "observed_days"
+        ],
+        "search_count": 2,
+        "xgboost_search_space": {
+          "n_estimators": [
+            60,
+            120,
+            200
+          ],
+          "max_depth": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "learning_rate": [
+            0.025,
+            0.06,
+            0.15
+          ],
+          "subsample": [
+            0.65,
+            0.85,
+            1.0
+          ],
+          "colsample_bytree": [
+            0.65,
+            0.85,
+            1.0
+          ],
+          "min_child_weight": [
+            5,
+            20,
+            80
+          ],
+          "reg_alpha": [
+            0.0,
+            1.0,
+            5.0
+          ],
+          "reg_lambda": [
+            1.0,
+            10.0,
+            40.0
+          ]
+        },
+        "baseline_xgboost": {
+          "n_estimators": 120,
+          "max_depth": 3,
+          "learning_rate": 0.06,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "min_child_weight": 20,
+          "reg_alpha": 1.0,
+          "reg_lambda": 10.0
+        },
+        "logistic_regression": {
+          "max_iter": 1500,
+          "class_weight": "balanced"
+        },
+        "xgboost_runtime": {
+          "n_jobs": 4,
+          "tree_method": "hist"
+        },
+        "alert_policy": {
+          "max_alerts_per_1000": 20.0,
+          "desired_recall": 0.6,
+          "criterion": "Максимальная полнота при <=20 тревог на 1000; затем меньше FP, затем больший порог",
+          "status": "Гипотетическая ёмкость; при недостижении полноты — только теневой пилот"
+        },
+        "cooldown_days": 14,
+        "shap_sample_size": 1600,
+        "paths": {
+          "dataset": "dataset",
+          "output": "processed/telemetry_failure"
+        }
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "xgboost": "2.1.4",
+        "pyarrow": "24.0.0"
+      },
+      "code": {
+        "pipeline.py": "241e6ad2624ef45fff8bed0eb80a039f6db9028b701d36a83bfeb9404dbd3666",
+        "features.py": "9b6d9d6fc0fc0179660b9ea95f4af0122005a8288c357d4f824575e4f853bfe2",
+        "database.py": "2be1046cf64f4c860ac90f773a5e50d748deae9bcf076fe83cdd4ece4576f0a9",
+        "telemetry_failure_modeling.py": "bd762aca3cd80ccfb7cfeb7f9c860e464af9caa770db2566e7b96f43d4844c7d",
+        "telemetry_hw.py": "89923d40c2b79ab3274e22faea6644b215e53b611c6d73e3855eb4c5045cd2d8"
+      },
+      "mode": "demo",
+      "environment": {
+        "python": "3.12.15",
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "machine": "arm64"
+      }
+    }
+  },
+  "full": {
+    "before": {
+      "runs": 1,
+      "model_metrics": 3,
+      "predictions": 84981
+    },
+    "after": {
+      "runs": 1,
+      "model_metrics": 3,
+      "predictions": 84981
+    },
+    "run_id": "d1a41cc43c0010123381e77d0267d425abcd7c1423d09f08ed06e64b67522de1",
+    "metrics": {
+      "LogisticRegression": {
+        "threshold": 0.5,
+        "n": 84981,
+        "positives": 2068,
+        "TP": 1017,
+        "TN": 42964,
+        "FP": 39949,
+        "FN": 1051,
+        "precision": 0.024825465019772494,
+        "total_alerts": 40966,
+        "false_alerts": 39949,
+        "recall": 0.49177949709864605,
+        "f1": 0.04726495329274527,
+        "accuracy": 0.5175392146479801,
+        "roc_auc": 0.501919696488741,
+        "average_precision": 0.02420624302024624,
+        "alerts_per_1000": 482.0606959202645,
+        "false_alerts_per_1000": 470.0933149762888
+      },
+      "XGBoost baseline": {
+        "threshold": 0.5,
+        "n": 84981,
+        "positives": 2068,
+        "TP": 808,
+        "TN": 49296,
+        "FP": 33617,
+        "FN": 1260,
+        "precision": 0.02347131445170661,
+        "total_alerts": 34425,
+        "false_alerts": 33617,
+        "recall": 0.390715667311412,
+        "f1": 0.04428246513029896,
+        "accuracy": 0.5895906143726245,
+        "roc_auc": 0.48516384340874563,
+        "average_precision": 0.023669020574789965,
+        "alerts_per_1000": 405.0905496522752,
+        "false_alerts_per_1000": 395.582541979972
+      },
+      "XGBoost tuned": {
+        "threshold": 0.030437888577580452,
+        "n": 84981,
+        "positives": 2068,
+        "TP": 67,
+        "TN": 80352,
+        "FP": 2561,
+        "FN": 2001,
+        "precision": 0.025494672754946726,
+        "total_alerts": 2628,
+        "false_alerts": 2561,
+        "recall": 0.03239845261121857,
+        "f1": 0.028534923339011926,
+        "accuracy": 0.9463174121274167,
+        "roc_auc": 0.4850721040798258,
+        "average_precision": 0.023563869902813356,
+        "alerts_per_1000": 30.924559607441665,
+        "false_alerts_per_1000": 30.136148080159096
+      }
+    },
+    "read_dashboard_rows": 500,
+    "identity": {
+      "data_sha256": "d165e58c35c5574668e806ceb44c314078b9bc9974121b674e75fd4bc99a0418",
+      "config": {
+        "project_name": "telemetry-future-warning-risk",
+        "random_state": 42,
+        "history_window_days": 7,
+        "prediction_horizon_days": 7,
+        "split_days": {
+          "train": [
+            7,
+            14,
+            21,
+            28,
+            35
+          ],
+          "validation": [
+            49,
+            56
+          ],
+          "test": [
+            70,
+            77
+          ]
+        },
+        "features": [
+          "mean_load",
+          "max_load",
+          "std_load",
+          "mean_latency",
+          "max_latency",
+          "std_latency",
+          "mean_error_rate",
+          "max_error_rate",
+          "error_rate_slope",
+          "error_count",
+          "warning_count",
+          "measurement_count",
+          "days_since_error",
+          "days_since_measurement",
+          "observed_days"
+        ],
+        "search_count": 2,
+        "xgboost_search_space": {
+          "n_estimators": [
+            60,
+            120,
+            200
+          ],
+          "max_depth": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "learning_rate": [
+            0.025,
+            0.06,
+            0.15
+          ],
+          "subsample": [
+            0.65,
+            0.85,
+            1.0
+          ],
+          "colsample_bytree": [
+            0.65,
+            0.85,
+            1.0
+          ],
+          "min_child_weight": [
+            5,
+            20,
+            80
+          ],
+          "reg_alpha": [
+            0.0,
+            1.0,
+            5.0
+          ],
+          "reg_lambda": [
+            1.0,
+            10.0,
+            40.0
+          ]
+        },
+        "baseline_xgboost": {
+          "n_estimators": 120,
+          "max_depth": 3,
+          "learning_rate": 0.06,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "min_child_weight": 20,
+          "reg_alpha": 1.0,
+          "reg_lambda": 10.0
+        },
+        "logistic_regression": {
+          "max_iter": 1500,
+          "class_weight": "balanced"
+        },
+        "xgboost_runtime": {
+          "n_jobs": 4,
+          "tree_method": "hist"
+        },
+        "alert_policy": {
+          "max_alerts_per_1000": 20.0,
+          "desired_recall": 0.6,
+          "criterion": "Максимальная полнота при <=20 тревог на 1000; затем меньше FP, затем больший порог",
+          "status": "Гипотетическая ёмкость; при недостижении полноты — только теневой пилот"
+        },
+        "cooldown_days": 14,
+        "shap_sample_size": 1600,
+        "paths": {
+          "dataset": "dataset",
+          "output": "processed/telemetry_failure"
+        }
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "xgboost": "2.1.4",
+        "pyarrow": "24.0.0"
+      },
+      "code": {
+        "pipeline.py": "241e6ad2624ef45fff8bed0eb80a039f6db9028b701d36a83bfeb9404dbd3666",
+        "features.py": "9b6d9d6fc0fc0179660b9ea95f4af0122005a8288c357d4f824575e4f853bfe2",
+        "database.py": "2be1046cf64f4c860ac90f773a5e50d748deae9bcf076fe83cdd4ece4576f0a9",
+        "telemetry_failure_modeling.py": "bd762aca3cd80ccfb7cfeb7f9c860e464af9caa770db2566e7b96f43d4844c7d",
+        "telemetry_hw.py": "89923d40c2b79ab3274e22faea6644b215e53b611c6d73e3855eb4c5045cd2d8"
+      },
+      "mode": "full",
+      "environment": {
+        "python": "3.12.15",
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "machine": "arm64"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "before_down": "2|6|85221",
+  "after_restart_without_pipeline": "2|6|85221",
+  "retained_volume": "bda-final_postgres_data",
+  "image_id": "sha256:ae355e6e35660d53de27e180026aa804cb703734777198efcad1232948aea8c7",
+  "all_services_stopped": true
+}

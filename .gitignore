@@ -12,3 +12,15 @@ smoke_outputs/
 out/
 processed/
 *.log
+.env
+.env.*
+!.env.example
+outputs/
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+*.pem
+*.key
+*token*.json
+*credentials*.json
+.DS_Store

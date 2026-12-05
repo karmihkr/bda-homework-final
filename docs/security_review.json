@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "reviewed_changed_files": 63,
+  "modified_files": 5,
+  "new_files": 58,
+  "staged_files": 0,
+  "secret_pattern_findings": [],
+  "local_account_paths_in_public_text": 0,
+  "max_file_bytes": 415646,
+  "relative_markdown_links_checked": 103,
+  "ignored_paths_verified": [
+    "!! .dvc/cache/",
+    "!! .dvc/config.local",
+    "!! .dvc/tmp/",
+    "!! .venv/",
+    "!! data/audit_full/",
+    "!! data/features.parquet",
+    "!! dataset/",
+    "!! outputs/",
+    "!! processed/"
+  ],
+  "note": "Автоматический поиск шаблонов не заменяет личный просмотр перед staging."
+}

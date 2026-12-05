@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "historical_code_sha256": {
+    "telemetry_failure_modeling.py": "bd762aca3cd80ccfb7cfeb7f9c860e464af9caa770db2566e7b96f43d4844c7d",
+    "telemetry_hw.py": "89923d40c2b79ab3274e22faea6644b215e53b611c6d73e3855eb4c5045cd2d8"
+  },
+  "historical_reports_copied_without_changes": [
+    "evaluation.json",
+    "split_summary.json",
+    "selection_frozen.json",
+    "package_versions.json"
+  ],
+  "original_processed_files": {
+    "shap_summary.json": "55286f52bbbb636fe85c4a86eaa0f50e4066fefdd8fbe711fadfeb32824d6e20",
+    "source_profile.json": "d73cc4e12cbfdccba05fbf69903e0a86013aee77b568e650b3b11f9636b2eda7",
+    "input_manifest.json": "1bfd26f12b20b2d51818a7eae70c059e6d80491f0c3b303017383be2ba14a0d3",
+    "xgb_tuned.ubj": "efbe99ce14ebbdac7bb423a9b9aab64ba1b614d1e8ee836eb6b33d749e938284",
+    "calibration_diagnostics.json": "633db1214c4ed668fe99fe934ca7968e6380d75dd602c9de930eb671b990d2ac",
+    "previous_files.json": "242f541aff99eb9e4dab76e3e419fc0dabedbbeb160c744739c4a0d840549a5c",
+    "validation_thresholds.csv": "ff50bab0d341f65abae93fb45649108b63bde8ca23284f9fefd566948825792c",
+    "test_predictions.parquet": "9ecca65584a69b5135dbc1c24a46573bc1263a06753ba1b56f600a5b368d4139",
+    "threshold_candidates.json": "61e4778f204f7674ac3957b00c9539eb1aa27664b6b02765db5673a186afb2a2",
+    "shap_importance.csv": "c61e970f646b01c4392f32689dc6511a33708adae8f8becc04579080f302d411",
+    "shap_values.npz": "66c71831ca88004eb5878f1e73d874d0dd3e678312cd641f3716d8a721e1675b",
+    "error_slices.csv": "984c7ced9ac9b1d67afcdff4db1c1af2e00f2234ff3eb967d691c33d24d09844",
+    "validation_predictions.parquet": "55cde470e74870039013d813847bea014071b58d3fc319a1e2bd5418bd1fbec2",
+    "selection_frozen.json": "d39184ba2f225c26122b89243c5c2ff3ba0eb557691a64adddf49180f9217f86",
+    "pipeline.log": "7b0f0f0cc28d1889019d4dc642c9292b41ba5451a20f1727d6dc755f7b4db54c",
+    "events_by_day.csv": "80add39d76f19b614131cbc7f36ff6c6397b807e34ee377af15eb6c224901ebe",
+    "alert_load.json": "d7f49133c3dbd6ab0458b3677c40eea2564457b0830eabaec164aefa077bf78c",
+    "logistic.joblib": "4bcfe2170396889ede215a7d37dd7aea748006167764a4033143b6d198e80fb4",
+    "split_summary.json": "4e0cb3fca5c7f7c844342d5d9f3935b778220af5cb855e62e2b99fd0ee735437",
+    "validation_suppression.json": "46fd8dd856a871181a0be25f4fe12e7e2b633d83ac0d2f6e74427786b8360729",
+    "xgb_baseline.joblib": "8ef682de6612f95c40488b9a8425d266ec496a095fc30da078489130b65f42ae",
+    "false_positive_examples.csv": "0369fb5e43194b08fb6099df66d393012303ddf46c6b2d583ba6817707cf1a69",
+    "train_target_bins.csv": "5af8641efa7155c7d6073cd5834ee558962ca3c14ff7364c2b352350db639ab6",
+    "train_target_associations.csv": "d079f4b260ed185e947b481ea073c7b5897654f9782e92121db3db582622c13d",
+    "xgb_tuned.joblib": "af2da8a4b686e250f492991a95fb539068945aa6c723e97303457d6b16936636",
+    "telemetry_rejected_lines.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "package_versions.json": "d03973f2b4006f3031edeb83a493856e5cf1f65fba19b4653fcffd1a64ffa9af",
+    "search_results.json": "62d1ba6269a5944b933a3e0e26805749ddbaf636c7ad6b86512c727ad7a7ad1e",
+    "evaluation.json": "22d3ecd06609a7dad5c98ba4ed4b40c8af087abb3ec4e351add8d97752310d05",
+    "error_groups.csv": "dc525e4b4f45499e70a78a67445bb855cab635b3d5b094a90891bb5dac8903c2",
+    "run_manifest.json": "4d61519cacd7959d30a6ba26ee8272d0e80af8ef9fc1ea5852e1ba6c22cd81e1",
+    "node_time_dataset.parquet": "7744e9051f997c67dfb4ed5e47678899ec596bb496172ebae149cb0ac59b9a22"
+  }
+}
